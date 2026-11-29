@@ -1665,61 +1665,6 @@ img { display: block; max-width: 100%; }
     transform: none;
   }
 }
-
-
-/* MISTÉ-INSPIRED SCROLL HEADER — COFFEEWAY COLORS */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 76px;
-}
-
-.nav-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  margin-bottom: -60px;
-}
-
-.nav {
-  min-height: 60px;
-  background: rgba(32, 45, 37, .56);
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  box-shadow: 0 3px 18px rgba(20,30,22,.06);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  transition: background .35s ease, box-shadow .35s ease;
-}
-
-.nav .logo { color: #fff; }
-.nav .logo span { color: #c4d2c3; }
-
-.nav-links a,
-.nav-button {
-  color: rgba(255,255,255,.94);
-}
-
-.nav-links a:hover { color: #c4d2c3; }
-.nav-button:hover { background: rgba(255,255,255,.12); }
-.nav-button svg { stroke: currentColor; }
-.nav .cart-count {
-  background: #dce6dc;
-  color: #26382d;
-}
-
-@media (max-width: 620px) {
-  html { scroll-padding-top: 66px; }
-  .nav-wrap { margin-bottom: -56px; }
-  .nav { background: rgba(32,45,37,.68); }
-  #mobileMenu {
-    top: 64px !important;
-    background: rgba(32,45,37,.94) !important;
-    border-color: rgba(255,255,255,.14) !important;
-    color: white !important;
-  }
-  #mobileMenu a { color: white; }
-}
-
 </style>
 
   <link rel="stylesheet" href="style.css">
@@ -1737,7 +1682,6 @@ html {
       <a href="#story">ჩვენ შესახებ</a>
       <a href="#journal">ბლოგი</a>
       <a href="#delivery">მიწოდება</a>
-      <a href="#footer">კონტაქტი</a>
     </div>
 
     <div class="nav-actions">
@@ -3008,7 +2952,6 @@ $("mobileToggle").onclick = () => {
     <a href="#story">ჩვენ შესახებ</a>
     <a href="#journal">ბლოგი</a>
     <a href="#delivery">მიწოდება</a>
-    <a href="#footer">კონტაქტი</a>
   `;
 
   document.body.appendChild(menu);
