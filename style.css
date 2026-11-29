@@ -3051,9 +3051,8 @@ main .hero-image.media-empty {
   font-family: "CW Georgian";
   src: url("./BPG%20LE%20Studio%2002%20-%20Regular.ttf") format("truetype");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F;
 }
 
 :root {
