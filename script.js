@@ -905,9 +905,10 @@ $("mobileToggle").onclick = () => {
 
   menu.innerHTML = `
     <a href="#products">პროდუქცია</a>
-    <a href="#story">ჩვენ შესახებ</a>
+    <a href="#about">ჩვენ შესახებ</a>
     <a href="#journal">ბლოგი</a>
     <a href="#delivery">მიწოდება</a>
+    <a href="#contact">კონტაქტი</a>
   `;
 
   document.body.appendChild(menu);
