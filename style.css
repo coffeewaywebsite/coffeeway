@@ -2990,8 +2990,8 @@ main .hero .eyebrow {
 main .hero h1 {
   max-width: 760px;
   color: #fff;
-  font-size: clamp(44px, 6.2vw, 82px);
-  line-height: 1.25;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.18;
 }
 
 main .hero h1 span {
