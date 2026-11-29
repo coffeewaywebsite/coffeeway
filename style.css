@@ -3049,7 +3049,7 @@ main .hero-image.media-empty {
 /* CUSTOM GEORGIAN FONT — BPG LE Studio 02 */
 @font-face {
   font-family: "CW Georgian";
-  src: url("./BPG%20LE%20Studio%2002%20-%20Regular.ttf") format("truetype");
+  src: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/BPG%20LE%20Studio%2002%20-%20Regular.ttf?v=2") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
