@@ -2,910 +2,2567 @@
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COFFEEWAY — ყავა შენთან ერთად</title>
-<meta name="description" content="COFFEEWAY — პორტატული ყავის ტექნიკა და ახალი ყავის რიტუალი.">
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=FiraGO:wght@300;400;500;600;700;800&display=swap');
-
-:root {
-  --green: #263c30;
-  --green2: #344d3e;
-  --ink: #20251f;
-  --muted: #7d857d;
-  --paper: #ffffff;
-  --soft: #f3f5f1;
-  --line: #e8ebe6;
-  --font: 'FiraGO', sans-serif;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font-family: var(--font);
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-/* LIQUID LINE — FULL WIDTH, TOP */
-
-.liquid-line {
-  height: 48px;
-  width: 100%;
-  background: var(--green);
-  color: #f5f6f1;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
-}
-
-.liquid-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: liquidMove 34s linear infinite;
-}
-
-.liquid-track span {
-  display: inline-flex;
-  align-items: center;
-  gap: 34px;
-  padding: 0 22px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.liquid-track i {
-  font-style: normal;
-  color: #a9b9aa;
-  font-size: 15px;
-}
-
-@keyframes liquidMove {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* NAVIGATION */
-
-.header {
-  width: 100%;
-  padding: 23px 4.2%;
-  position: relative;
-  z-index: 10;
-  background: #fff;
-}
-
-.nav {
-  max-width: 1480px;
-  min-height: 74px;
-  margin: auto;
-  padding: 0 30px;
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 8px 35px rgba(30,45,33,.045);
-}
-
-.logo {
-  font-size: 26px;
-  letter-spacing: -1.8px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.logo span { color: #809182; }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 38px;
-  font-size: 13px;
-  color: #555e56;
-}
-
-.nav-links a {
-  transition: color .2s;
-}
-
-.nav-links a:hover { color: var(--green2); }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 13px;
-}
-
-.nav-icon {
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 20px;
-  padding: 5px;
-}
-
-.mobile-menu { display: none; }
-
-/* HERO */
-
-.hero {
-  max-width: 1580px;
-  margin: 26px auto 100px;
-  padding: 0 4.2%;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 610px;
-  border-radius: 34px;
-  overflow: hidden;
-  background: var(--soft);
-}
-
-.hero-copy {
-  padding: 90px 9%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.eyebrow {
-  color: #788b79;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  margin-bottom: 38px;
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(42px, 5.1vw, 76px);
-  line-height: 1.18;
-  letter-spacing: -3.5px;
-  font-weight: 700;
-  max-width: 650px;
-}
-
-.hero h1 span {
-  display: block;
-  color: #7d9280;
-  margin-top: 8px;
-}
-
-.hero-description {
-  margin: 36px 0 34px;
-  max-width: 440px;
-  color: #7b837b;
-  font-size: 14px;
-  line-height: 2.1;
-  font-weight: 300;
-}
-
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 58px;
-  padding: 0 32px;
-  background: var(--green);
-  color: white;
-  border-radius: 40px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background .25s, transform .25s;
-}
-
-.primary-button:hover {
-  background: #405c49;
-  transform: translateY(-2px);
-}
-
-/* IMAGE PLACEHOLDER — ADD YOUR OWN PHOTO LATER */
-
-.hero-visual {
-  min-height: 610px;
-  background: #e5e9e2;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.photo-placeholder {
-  color: #9aa49a;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* SECTION INTRO */
-
-.section {
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 95px 5%;
-}
-
-.section-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 30px;
-  margin-bottom: 46px;
-}
-
-.section-label {
-  color: #829182;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  margin-bottom: 18px;
-}
-
-.section h2 {
-  font-size: clamp(34px, 4vw, 58px);
-  line-height: 1.25;
-  letter-spacing: -2px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.section-note {
-  color: var(--muted);
-  max-width: 330px;
-  font-size: 13px;
-  line-height: 2;
-  font-weight: 300;
-}
-
-/* FEATURED PRODUCT */
-
-.product-section {
-  background: #f5f6f3;
-  padding: 105px 0;
-}
-
-.product-layout {
-  max-width: 1480px;
-  padding: 0 5%;
-  margin: auto;
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 8%;
-  align-items: center;
-}
-
-.product-copy h2 {
-  font-size: clamp(40px, 5vw, 68px);
-  letter-spacing: -3px;
-  line-height: 1.2;
-  margin: 18px 0 25px;
-}
-
-.product-copy p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2;
-  max-width: 430px;
-}
-
-.product-meta {
-  display: flex;
-  gap: 35px;
-  margin: 35px 0;
-}
-
-.meta-item small {
-  display: block;
-  color: #929a91;
-  font-size: 10px;
-  margin-bottom: 8px;
-  letter-spacing: 1px;
-}
-
-.meta-item strong {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.product-visual {
-  height: 540px;
-  border-radius: 28px;
-  background: #e7ebe5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #9aa49a;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-/* EDITORIAL STRIP */
-
-.editorial {
-  padding: 120px 5%;
-  background: #fff;
-}
-
-.editorial-inner {
-  max-width: 1480px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9%;
-  align-items: center;
-}
-
-.editorial-visual {
-  min-height: 470px;
-  background: #edf0eb;
-  border-radius: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9aa49a;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.editorial-copy h2 {
-  font-size: clamp(38px, 4.5vw, 64px);
-  line-height: 1.2;
-  letter-spacing: -2.5px;
-  margin: 18px 0 25px;
-}
-
-.editorial-copy p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2.1;
-  max-width: 440px;
-  margin-bottom: 30px;
-}
-
-/* BLOG */
-
-.blog {
-  background: #f5f6f3;
-  padding: 100px 5%;
-}
-
-.blog-inner {
-  max-width: 1480px;
-  margin: auto;
-}
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 45px;
-}
-
-.blog-card {
-  background: white;
-  border-radius: 22px;
-  overflow: hidden;
-}
-
-.blog-image {
-  height: 245px;
-  background: #e6eae4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9aa49a;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.blog-content {
-  padding: 25px;
-}
-
-.blog-content small {
-  color: #829182;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
-
-.blog-content h3 {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.5;
-  margin: 13px 0;
-}
-
-.blog-content p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-/* DELIVERY */
-
-.delivery {
-  padding: 100px 5%;
-}
-
-.delivery-inner {
-  max-width: 1480px;
-  margin: auto;
-}
-
-.delivery-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 45px;
-}
-
-.delivery-card {
-  padding: 38px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-}
-
-.delivery-card small {
-  color: #829182;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.delivery-card h3 {
-  font-size: 26px;
-  font-weight: 500;
-  margin: 18px 0 10px;
-}
-
-.delivery-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* NEWSLETTER */
-
-.newsletter {
-  width: 100%;
-  background: var(--green);
-  color: white;
-  padding: 90px 6%;
-}
-
-.newsletter-inner {
-  max-width: 1380px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 50px;
-}
-
-.newsletter small {
-  color: #b3c0b3;
-  letter-spacing: 3px;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.newsletter h2 {
-  font-size: clamp(32px, 4vw, 54px);
-  letter-spacing: -2px;
-  line-height: 1.3;
-  margin: 18px 0 12px;
-}
-
-.newsletter p {
-  color: #c0cbbf;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.newsletter-form {
-  display: flex;
-  border-bottom: 1px solid #89988b;
-  min-width: 340px;
-  padding: 12px 0;
-}
-
-.newsletter-form input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: white;
-  width: 100%;
-  font: inherit;
-  font-size: 13px;
-}
-
-.newsletter-form input::placeholder { color: #c0cbbf; }
-
-.newsletter-form button {
-  background: transparent;
-  color: white;
-  border: 0;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* LIVE CHAT TEXT — BOTTOM GREEN STRIP */
-
-.live-strip {
-  width: 100%;
-  min-height: 72px;
-  background: #1d3025;
-  color: #f5f6f1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
-  font-size: 12px;
-  letter-spacing: .4px;
-}
-
-.live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #a9c0a8;
-  box-shadow: 0 0 0 5px rgba(169,192,168,.12);
-}
-
-.live-strip a {
-  color: #d4dfd2;
-  border-bottom: 1px solid #829382;
-  padding-bottom: 3px;
-  margin-left: 8px;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 48px 5%;
-  background: #17271e;
-  color: #e9eee8;
-}
-
-.footer-inner {
-  max-width: 1480px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
-
-.footer-logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.footer-copy {
-  color: #9eaa9e;
-  font-size: 11px;
-}
-
-/* SCROLL REVEAL */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-  .nav { padding: 0 20px; }
-  .nav-links { display: none; }
-  .mobile-menu { display: block; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-copy { padding: 65px 8%; }
-  .hero-visual { min-height: 360px; }
-  .product-layout, .editorial-inner { grid-template-columns: 1fr; }
-  .product-visual { height: 390px; }
-  .blog-grid { grid-template-columns: 1fr 1fr; }
-  .newsletter-inner { flex-direction: column; align-items: flex-start; }
-}
-
-@media (max-width: 600px) {
-  .liquid-line { height: 40px; }
-  .liquid-track span { font-size: 9px; letter-spacing: 2px; }
-  .header { padding: 12px 4%; }
-  .nav { min-height: 60px; }
-  .logo { font-size: 22px; }
-  .nav-actions { gap: 12px; }
-  .nav-actions .account-label { display: none; }
-  .hero { margin-top: 12px; padding: 0 4%; }
-  .hero-grid { border-radius: 22px; }
-  .hero-copy { padding: 55px 7%; }
-  .hero h1 { font-size: 43px; letter-spacing: -2px; }
-  .hero-visual { min-height: 270px; }
-  .section { padding: 70px 6%; }
-  .section-top { display: block; }
-  .section-note { margin-top: 20px; }
-  .product-section, .editorial, .blog, .delivery { padding: 75px 0; }
-  .product-layout, .editorial-inner, .blog-inner, .delivery-inner { padding-left: 6%; padding-right: 6%; }
-  .product-visual { height: 300px; }
-  .editorial-visual { min-height: 300px; }
-  .blog-grid, .delivery-grid { grid-template-columns: 1fr; }
-  .newsletter { padding: 70px 7%; }
-  .newsletter-form { min-width: 0; width: 100%; }
-  .footer-inner { flex-direction: column; align-items: flex-start; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="COFFEEWAY — ყავა შენთან ერთად. აღმოაჩინე პორტატული ყავის ტექნიკა და ახალი ყავის რიტუალი.">
+  <title>COFFEEWAY — Coffee, Your Way</title>
+
+  <link rel="preconnect" href="https://anbani.ge">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Anbani Sans";
+      src: url("https://anbani.ge/fonts/files/anbani-sans/anbani-sans-400.054b29e3.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Anbani Sans";
+      src: url("https://anbani.ge/fonts/files/anbani-sans/anbani-sans-500.dfa26ca7.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Anbani Sans";
+      src: url("https://anbani.ge/fonts/files/anbani-sans/anbani-sans-600.5bdf3397.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Anbani Sans";
+      src: url("https://anbani.ge/fonts/files/anbani-sans/anbani-sans-700.4e4d546f.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --green: #263b30;
+      --green-dark: #1d3026;
+      --green-light: #758b79;
+      --ink: #20251f;
+      --muted: #818981;
+      --paper: #ffffff;
+      --soft: #f4f6f2;
+      --soft-2: #edf0eb;
+      --line: #e8ece6;
+      --radius: 24px;
+      --font: "Anbani Sans", sans-serif;
+      --latin: "Manrope", sans-serif;
+      --shadow: 0 18px 60px rgba(28, 45, 33, .09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font);
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .latin {
+      font-family: var(--latin);
+    }
+
+    .container {
+      width: min(1440px, calc(100% - 9%));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      color: #7b907d;
+      font-family: var(--latin);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 57px);
+      line-height: 1.25;
+      letter-spacing: -1.8px;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .button {
+      min-height: 54px;
+      padding: 0 27px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 40px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .25s, transform .25s, border-color .25s;
+    }
+
+    .button:hover {
+      background: #405b49;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: var(--green);
+      border-color: #cfd8cf;
+    }
+
+    .button-outline:hover {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      position: relative;
+      transition: background .2s;
+    }
+
+    .icon-button:hover {
+      background: var(--soft);
+    }
+
+    .icon-button svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      height: 94px;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(232,236,230,.8);
+    }
+
+    .nav {
+      width: min(1500px, calc(100% - 8%));
+      height: 100%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      font-family: var(--latin);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.8px;
+      color: #20251f;
+    }
+
+    .brand span {
+      color: #829486;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .nav-links a {
+      color: #5f675f;
+      font-size: 12px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .account-trigger {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      color: #454d45;
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    .bag-trigger {
+      position: relative;
+    }
+
+    .bag-count {
+      min-width: 19px;
+      height: 19px;
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 0;
+      right: -2px;
+      padding: 0 4px;
+      border-radius: 20px;
+      background: var(--green);
+      color: white;
+      font-family: var(--latin);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .mobile-trigger {
+      display: none;
+    }
+
+    /* SEARCH PANEL */
+
+    .search-panel {
+      position: fixed;
+      z-index: 95;
+      top: 94px;
+      left: 0;
+      width: 100%;
+      padding: 28px 5% 34px;
+      background: rgba(255,255,255,.98);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 20px 45px rgba(20,35,25,.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: .25s ease;
+    }
+
+    .search-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .search-inner {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid #bfc9bf;
+    }
+
+    .search-field svg {
+      width: 22px;
+      height: 22px;
+      stroke: #68776a;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .search-field input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .search-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .search-result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .search-result:hover {
+      background: var(--soft);
+    }
+
+    .search-result strong {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .search-result small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .search-empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 0;
+      grid-column: 1 / -1;
+    }
+
+    /* MOBILE MENU */
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      z-index: 98;
+      top: 94px;
+      left: 0;
+      width: 100%;
+      padding: 24px 6% 30px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 0;
+    }
+
+    .mobile-menu a {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 28px 0 0;
+    }
+
+    .hero-card {
+      width: min(1580px, calc(100% - 8%));
+      min-height: min(650px, 65vw);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: 32px;
+      background: #f2f5f0;
+    }
+
+    .hero-copy {
+      padding: clamp(45px, 6vw, 95px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .hero-copy .eyebrow {
+      margin-bottom: 35px;
+    }
+
+    .hero-title {
+      max-width: 670px;
+      margin: 0;
+      font-size: clamp(42px, 5.2vw, 76px);
+      line-height: 1.2;
+      letter-spacing: -2.8px;
+      font-weight: 700;
+    }
+
+    .hero-title span {
+      display: block;
+      color: #7d9280;
+      margin-top: 5px;
+    }
+
+    .hero-description {
+      max-width: 460px;
+      margin: 28px 0 32px;
+      color: #7c857c;
+      font-size: 13px;
+      line-height: 2.1;
+      font-weight: 400;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #e7ebe5;
+      color: #9aa59a;
+      font-family: var(--latin);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .photo-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(104,124,106,.28);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      min-height: 100%;
+    }
+
+    /* LIQUID LINE — AFTER HERO */
+
+    .liquid-line {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--green);
+      color: #f4f6f1;
+    }
+
+    .liquid-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: liquid-scroll 38s linear infinite;
+      will-change: transform;
+    }
+
+    .liquid-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      padding: 0 20px;
+      font-family: var(--latin);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .liquid-track i {
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      border-radius: 50%;
+      background: #b6c5b5;
+      flex: 0 0 auto;
+    }
+
+    @keyframes liquid-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 120px 0 105px;
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: end;
+      gap: 70px;
+    }
+
+    .intro .eyebrow {
+      margin-bottom: 20px;
+    }
+
+    .intro-copy {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+      margin: 0 0 5px;
+    }
+
+    /* FEATURED PRODUCT */
+
+    .featured {
+      padding: 100px 0;
+      background: var(--soft);
+    }
+
+    .featured-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 8%;
+    }
+
+    .featured-copy .eyebrow {
+      margin-bottom: 22px;
+    }
+
+    .featured-copy h2 {
+      margin: 0 0 22px;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      font-weight: 700;
+    }
+
+    .featured-copy p {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+    }
+
+    .feature-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin: 30px 0;
+    }
+
+    .feature-spec small {
+      display: block;
+      color: #899389;
+      font-size: 10px;
+      margin-bottom: 7px;
+    }
+
+    .feature-spec strong {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .featured-photo {
+      min-height: 540px;
+      border-radius: 28px;
+    }
+
+    /* COLLECTION */
+
+    .collection {
+      padding: 115px 0;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 42px;
+    }
+
+    .section-top .eyebrow {
+      margin-bottom: 17px;
+    }
+
+    .section-note {
+      max-width: 350px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      min-width: 0;
+    }
+
+    .product-image {
+      min-height: 350px;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .product-tag {
+      position: absolute;
+      z-index: 2;
+      top: 17px;
+      left: 17px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: white;
+      color: #637464;
+      font-family: var(--latin);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .favorite-button {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .favorite-button.active {
+      color: #a45d54;
+    }
+
+    .product-info {
+      padding: 18px 3px 0;
+    }
+
+    .product-category {
+      color: #89948a;
+      font-family: var(--latin);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      margin: 8px 0 7px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .product-info p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-price {
+      font-family: var(--latin);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .add-button {
+      min-height: 39px;
+      padding: 0 16px;
+      border: 1px solid #dce3db;
+      border-radius: 24px;
+      background: white;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .add-button:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .add-button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    /* EDITORIAL */
+
+    .editorial {
+      padding: 105px 0;
+      background: #f8f9f7;
+    }
+
+    .editorial-layout {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 9%;
+      align-items: center;
+    }
+
+    .editorial-photo {
+      min-height: 470px;
+      border-radius: 26px;
+    }
+
+    .editorial-copy .eyebrow {
+      margin-bottom: 20px;
+    }
+
+    .editorial-copy h2 {
+      margin: 0 0 24px;
+      font-size: clamp(38px, 4.5vw, 63px);
+      line-height: 1.22;
+      letter-spacing: -2px;
+      font-weight: 600;
+    }
+
+    .editorial-copy p {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+      margin-bottom: 28px;
+    }
+
+    /* BLOG */
+
+    .journal {
+      padding: 115px 0;
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 22px;
+    }
+
+    .journal-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .journal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .journal-image {
+      min-height: 235px;
+    }
+
+    .journal-content {
+      padding: 23px;
+    }
+
+    .journal-content small {
+      color: #809181;
+      font-family: var(--latin);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .journal-content h3 {
+      margin: 13px 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .journal-content p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    /* DELIVERY */
+
+    .delivery {
+      padding: 105px 0;
+      background: var(--soft);
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .delivery-card {
+      padding: 35px;
+      border: 1px solid #e2e8e0;
+      border-radius: 22px;
+      background: white;
+    }
+
+    .delivery-number {
+      color: #829382;
+      font-family: var(--latin);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .delivery-card h3 {
+      margin: 20px 0 10px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .delivery-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter {
+      width: 100%;
+      padding: 88px 5%;
+      background: var(--green);
+      color: white;
+    }
+
+    .newsletter-inner {
+      max-width: 1380px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 55px;
+    }
+
+    .newsletter .eyebrow {
+      color: #b7c6b8;
+    }
+
+    .newsletter h2 {
+      max-width: 700px;
+      margin: 17px 0 12px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.3;
+      letter-spacing: -1.5px;
+      font-weight: 600;
+    }
+
+    .newsletter p {
+      color: #c2cec2;
+      font-size: 12px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .newsletter-form {
+      width: min(390px, 100%);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #839486;
+      padding: 12px 0;
+      flex-shrink: 0;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: white;
+      font-size: 12px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #c2cec2;
+    }
+
+    .newsletter-form button {
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* LIVE CHAT BOTTOM STRIP */
+
+    .live-strip {
+      min-height: 72px;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      background: #1d3026;
+      color: #edf2ec;
+      font-size: 12px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #b2c9b1;
+      box-shadow: 0 0 0 5px rgba(178,201,177,.12);
+    }
+
+    .live-strip button {
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid #9aaa9a;
+      background: transparent;
+      color: #d5e0d4;
+      font-size: 12px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 50px 0;
+      background: #17271e;
+      color: white;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .footer .brand {
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+      color: #b4c0b4;
+      font-size: 11px;
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: #94a294;
+      font-size: 10px;
+    }
+
+    /* DRAWERS / MODALS */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17,27,20,.42);
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      z-index: 210;
+      top: 0;
+      right: 0;
+      width: min(470px, 100%);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      box-shadow: -15px 0 50px rgba(0,0,0,.1);
+      transform: translateX(105%);
+      transition: transform .35s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      min-height: 82px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 25px;
+    }
+
+    .drawer-footer {
+      padding: 22px 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .empty-state {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      gap: 12px;
+    }
+
+    .empty-state strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .empty-state p {
+      max-width: 260px;
+      font-size: 11px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 75px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-thumb {
+      width: 75px;
+      height: 75px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      color: #98a398;
+      font-size: 9px;
+    }
+
+    .cart-item h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .cart-item .remove-item {
+      margin-top: 8px;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #9a6962;
+      font-size: 10px;
+    }
+
+    .cart-quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .cart-quantity button {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 17px;
+      font-size: 13px;
+    }
+
+    .drawer-footer .button {
+      width: 100%;
+    }
+
+    /* ACCOUNT MODAL */
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(17,27,20,.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+    }
+
+    .modal-wrap.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(450px, 100%);
+      max-height: min(760px, 92dvh);
+      overflow-y: auto;
+      padding: 35px;
+      border-radius: 25px;
+      background: white;
+      box-shadow: var(--shadow);
+      transform: translateY(12px);
+      transition: transform .25s;
+    }
+
+    .modal-wrap.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .modal-top h2 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .modal-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+      margin: -10px 0 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5d675e;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 50px;
+      padding: 0 15px;
+      border: 1px solid #e0e6df;
+      border-radius: 12px;
+      outline: 0;
+      background: #fbfcfa;
+      color: var(--ink);
+      font-size: 13px;
+      transition: border .2s;
+    }
+
+    .form-control:focus {
+      border-color: #829782;
+    }
+
+    .modal .button {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-switch {
+      width: 100%;
+      margin-top: 17px;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    .form-message {
+      min-height: 20px;
+      margin-top: 12px;
+      color: #748b75;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    /* CHAT PANEL */
+
+    .chat-panel {
+      position: fixed;
+      z-index: 180;
+      right: 25px;
+      bottom: 25px;
+      width: min(370px, calc(100% - 30px));
+      height: min(530px, calc(100dvh - 50px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 18px 65px rgba(20,35,25,.18);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: .25s;
+    }
+
+    .chat-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .chat-header {
+      min-height: 76px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--green);
+      color: white;
+    }
+
+    .chat-header strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .chat-header small {
+      display: block;
+      margin-top: 5px;
+      color: #c4d0c4;
+      font-size: 10px;
+    }
+
+    .chat-header .icon-button {
+      color: white;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      background: #fafbf9;
+    }
+
+    .chat-message {
+      max-width: 85%;
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 14px 14px 14px 4px;
+      background: #edf1eb;
+      color: #465247;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .chat-message.user {
+      margin-left: auto;
+      border-radius: 14px 14px 4px 14px;
+      background: var(--green);
+      color: white;
+    }
+
+    .chat-compose {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .chat-compose input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      outline: 0;
+      font-size: 11px;
+    }
+
+    .chat-compose button {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: 19px;
+    }
+
+    .chat-launcher {
+      position: fixed;
+      z-index: 170;
+      right: 28px;
+      bottom: 28px;
+      min-height: 56px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 0;
+      border-radius: 40px;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 10px 35px rgba(24,45,30,.2);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform .2s, background .2s;
+    }
+
+    .chat-launcher:hover {
+      background: #405b49;
+      transform: translateY(-2px);
+    }
+
+    .chat-launcher svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      z-index: 400;
+      left: 50%;
+      bottom: 28px;
+      max-width: calc(100% - 35px);
+      padding: 13px 20px;
+      border-radius: 30px;
+      background: #24382c;
+      color: white;
+      font-size: 11px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 12px);
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        gap: 18px;
+      }
+      .hero-card {
+        min-height: 550px;
+      }
+      .hero-copy {
+        padding: 48px;
+      }
+      .featured-layout {
+        gap: 5%;
+      }
+      .product-image {
+        min-height: 290px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        height: 76px;
+      }
+      .nav {
+        width: calc(100% - 8%);
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-trigger {
+        display: inline-grid;
+      }
+      .search-panel,
+      .mobile-menu {
+        top: 76px;
+      }
+      .account-trigger span {
+        display: none;
+      }
+      .nav-actions {
+        gap: 2px;
+      }
+      .hero {
+        padding-top: 16px;
+      }
+      .hero-card {
+        width: calc(100% - 7%);
+        grid-template-columns: 1fr;
+        min-height: 0;
+        border-radius: 23px;
+      }
+      .hero-copy {
+        padding: 55px 8%;
+      }
+      .hero-title {
+        font-size: clamp(43px, 9vw, 62px);
+      }
+      .hero-photo {
+        min-height: 350px;
+      }
+      .liquid-line {
+        margin-top: 18px;
+      }
+      .intro {
+        padding: 80px 0;
+      }
+      .intro-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .featured {
+        padding: 75px 0;
+      }
+      .featured-layout,
+      .editorial-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+      .featured-photo {
+        min-height: 380px;
+        grid-row: 1;
+      }
+      .editorial {
+        padding: 75px 0;
+      }
+      .editorial-photo {
+        min-height: 340px;
+      }
+      .collection,
+      .journal,
+      .delivery {
+        padding: 80px 0;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .journal-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .newsletter-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .newsletter-form {
+        width: 100%;
+      }
+      .footer-main {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .chat-launcher {
+        right: 16px;
+        bottom: 16px;
+      }
+      .chat-panel {
+        right: 15px;
+        bottom: 15px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 10%);
+      }
+      .brand {
+        font-size: 22px;
+      }
+      .icon-button {
+        width: 37px;
+        height: 37px;
+      }
+      .hero-copy {
+        padding: 43px 7%;
+      }
+      .hero-title {
+        font-size: 42px;
+        letter-spacing: -1.7px;
+      }
+      .hero-description {
+        font-size: 12px;
+      }
+      .hero-photo {
+        min-height: 270px;
+      }
+      .liquid-line {
+        min-height: 46px;
+      }
+      .liquid-track span {
+        font-size: 9px;
+        letter-spacing: 2px;
+        gap: 22px;
+      }
+      .section-heading {
+        font-size: 36px;
+      }
+      .section-top {
+        display: block;
+      }
+      .section-note {
+        margin-top: 16px;
+      }
+      .featured-copy h2 {
+        font-size: 56px;
+      }
+      .featured-photo {
+        min-height: 290px;
+      }
+      .product-grid,
+      .journal-grid,
+      .delivery-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-image {
+        min-height: 330px;
+      }
+      .journal-image {
+        min-height: 220px;
+      }
+      .delivery-card {
+        padding: 27px;
+      }
+      .newsletter {
+        padding: 70px 0;
+      }
+      .newsletter h2 {
+        font-size: 34px;
+      }
+      .live-strip {
+        flex-wrap: wrap;
+        font-size: 10px;
+      }
+      .footer-links {
+        gap: 15px;
+      }
+      .search-results {
+        grid-template-columns: 1fr;
+      }
+      .modal {
+        padding: 27px 22px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- LIQUID LINE: ALWAYS THE FIRST ELEMENT -->
-<div class="liquid-line">
-  <div class="liquid-track">
-    <span>COFFEEWAY <i>•</i> COFFEE, YOUR WAY <i>•</i> A BETTER DAILY RITUAL <i>•</i> PORTABLE COFFEE <i>•</i></span>
-    <span>COFFEEWAY <i>•</i> COFFEE, YOUR WAY <i>•</i> A BETTER DAILY RITUAL <i>•</i> PORTABLE COFFEE <i>•</i></span>
-    <span>COFFEEWAY <i>•</i> COFFEE, YOUR WAY <i>•</i> A BETTER DAILY RITUAL <i>•</i> PORTABLE COFFEE <i>•</i></span>
-    <span>COFFEEWAY <i>•</i> COFFEE, YOUR WAY <i>•</i> A BETTER DAILY RITUAL <i>•</i> PORTABLE COFFEE <i>•</i></span>
+  <!-- HEADER -->
+  <header class="site-header">
+    <nav class="nav" aria-label="მთავარი ნავიგაცია">
+      <a class="brand" href="#" aria-label="COFFEEWAY მთავარი">COFFEE<span>WAY</span></a>
+
+      <div class="nav-links">
+        <a href="#products">პროდუქცია</a>
+        <a href="#about">ჩვენ შესახებ</a>
+        <a href="#journal">ბლოგი</a>
+        <a href="#delivery">მიწოდება</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="searchOpen" aria-label="ძიება">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+
+        <button class="account-trigger" id="accountOpen" aria-label="ანგარიში">
+          <span class="icon-button" style="pointer-events:none">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"></circle><path d="M4.5 21c.4-4.2 3.1-6.5 7.5-6.5s7.1 2.3 7.5 6.5"></path></svg>
+          </span>
+          <span>ანგარიში</span>
+        </button>
+
+        <button class="icon-button bag-trigger" id="bagOpen" aria-label="კალათა">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+
+        <button class="icon-button mobile-trigger" id="mobileOpen" aria-label="მენიუ">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products">პროდუქცია</a>
+    <a href="#about">ჩვენ შესახებ</a>
+    <a href="#journal">ბლოგი</a>
+    <a href="#delivery">მიწოდება</a>
   </div>
-</div>
 
-<header class="header">
-  <nav class="nav">
-    <a class="logo" href="#">COFFEE<span>WAY</span></a>
+  <!-- SEARCH -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="რას ეძებ?" autocomplete="off">
+        <button class="icon-button" id="searchClose" aria-label="ძიების დახურვა">×</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">მოძებნე პროდუქტი ან კატეგორია.</div>
+      </div>
+    </div>
+  </div>
 
-    <div class="nav-links">
-      <a href="#products">პროდუქცია</a>
-      <a href="#about">ჩვენ შესახებ</a>
-      <a href="#blog">ბლოგი</a>
-      <a href="#delivery">მიწოდება</a>
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">A NEW COFFEE RITUAL</div>
+          <h1 class="hero-title">
+            ყავა, რომელიც
+            <span>შენთან მოდის.</span>
+          </h1>
+          <p class="hero-description">
+            აღმოაჩინე თანამედროვე ყავის ტექნიკა, რომელიც თავისუფლებას,
+            ხარისხსა და ყოველდღიურ რიტუალს აერთიანებს.
+          </p>
+          <a class="button" href="#products">აღმოაჩინე კოლექცია</a>
+        </div>
+        <div class="photo-placeholder hero-photo" aria-label="მთავარი ფოტოს ადგილი">
+          შენი ფოტო აქ დაემატება
+        </div>
+      </div>
+    </section>
+
+    <!-- LIQUID LINE: AFTER HERO, NOT AT THE TOP -->
+    <div class="liquid-line" aria-label="COFFEEWAY brand line">
+      <div class="liquid-track" aria-hidden="true">
+        <span>COFFEEWAY <i></i> COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i></span>
+        <span>COFFEEWAY <i></i> COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i></span>
+      </div>
     </div>
 
-    <div class="nav-actions">
-      <button class="nav-icon" aria-label="ძიება" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">⌕</button>
-      <a href="#account" aria-label="ანგარიში">♙ <span class="account-label">ანგარიში</span></a>
-      <a href="#cart" aria-label="კალათა">♧</a>
-      <button class="nav-icon mobile-menu" aria-label="მენიუ" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">☰</button>
-    </div>
-  </nav>
-</header>
-
-<main>
-
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">A NEW COFFEE RITUAL</div>
-        <h1>ყავა, რომელიც <span>შენთან მოდის.</span></h1>
-        <p class="hero-description">
-          აღმოაჩინე თანამედროვე ყავის ტექნიკა, რომელიც თავისუფლებას,
-          ხარისხსა და ყოველდღიურ რიტუალს აერთიანებს.
+    <!-- INTRO -->
+    <section class="intro reveal" id="about">
+      <div class="container intro-layout">
+        <div>
+          <div class="eyebrow">THE COFFEEWAY APPROACH</div>
+          <h2 class="section-heading">ყავის რიტუალი.<br>შენი წესებით.</h2>
+        </div>
+        <p class="intro-copy">
+          კარგი ყავა მხოლოდ ადგილს არ უკავშირდება. ის იწყება იქ,
+          სადაც შენ ხარ. COFFEEWAY აერთიანებს პორტატულ ტექნიკას,
+          გააზრებულ დიზაინსა და ყავის სიყვარულს ერთ სივრცეში.
         </p>
-        <a class="primary-button" href="#products">აღმოაჩინე კოლექცია</a>
       </div>
-      <div class="hero-visual">
-        <span class="photo-placeholder">შენი ფოტო აქ დაემატება</span>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured reveal">
+      <div class="container featured-layout">
+        <div class="featured-copy">
+          <div class="eyebrow">FEATURED PRODUCT · 01</div>
+          <h2>OutIn<br>Nano.</h2>
+          <p>
+            პორტატული ესპრესო მანქანა მათთვის, ვისაც ხარისხიანი ყავის
+            დათმობა არც ერთ ადგილას არ სურს. კომპაქტური ფორმა,
+            მარტივი გამოყენება და შენი ყავა — სადაც უნდა იყო.
+          </p>
+          <div class="feature-specs">
+            <div class="feature-spec">
+              <small>კატეგორია</small>
+              <strong>Portable Espresso</strong>
+            </div>
+            <div class="feature-spec">
+              <small>კოლექცია</small>
+              <strong>COFFEEWAY 01</strong>
+            </div>
+          </div>
+          <a class="button" href="#products">პროდუქტის ნახვა</a>
+        </div>
+        <div class="photo-placeholder featured-photo">
+          პროდუქტის ფოტო აქ დაემატება
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="collection reveal" id="products">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">THE COLLECTION</div>
+            <h2 class="section-heading">შერჩეული პროდუქტები.</h2>
+          </div>
+          <p class="section-note">
+            ნივთები, რომლებიც ყავის მომზადებას უფრო თავისუფალსა
+            და სასიამოვნოს ხდის.
+          </p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+          <article class="product-card" data-product="outin-nano">
+            <div class="photo-placeholder product-image">
+              <span class="product-tag">FEATURED</span>
+              <button class="favorite-button" data-favorite="outin-nano" aria-label="რჩეულებში დამატება">♡</button>
+              პროდუქტის ფოტო
+            </div>
+            <div class="product-info">
+              <div class="product-category">PORTABLE ESPRESSO</div>
+              <h3>OutIn Nano</h3>
+              <p>პორტატული ესპრესო მანქანა</p>
+              <div class="product-bottom">
+                <span class="product-price">ფასი მალე</span>
+                <button class="add-button" data-add="outin-nano">კალათაში დამატება</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="coffee-accessories">
+            <div class="photo-placeholder product-image">
+              <span class="product-tag">COMING SOON</span>
+              <button class="favorite-button" data-favorite="coffee-accessories" aria-label="რჩეულებში დამატება">♡</button>
+              პროდუქტის ფოტო
+            </div>
+            <div class="product-info">
+              <div class="product-category">ACCESSORIES</div>
+              <h3>ყავის აქსესუარები</h3>
+              <p>დეტალები შენი ყოველდღიური რიტუალისთვის</p>
+              <div class="product-bottom">
+                <span class="product-price">მალე</span>
+                <button class="add-button" disabled>მალე დაემატება</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="specialty-coffee">
+            <div class="photo-placeholder product-image">
+              <span class="product-tag">COMING SOON</span>
+              <button class="favorite-button" data-favorite="specialty-coffee" aria-label="რჩეულებში დამატება">♡</button>
+              პროდუქტის ფოტო
+            </div>
+            <div class="product-info">
+              <div class="product-category">SPECIALTY COFFEE</div>
+              <h3>სპეციალტი ყავა</h3>
+              <p>შერჩეული გემოები და ახალი აღმოჩენები</p>
+              <div class="product-bottom">
+                <span class="product-price">მალე</span>
+                <button class="add-button" disabled>მალე დაემატება</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL -->
+    <section class="editorial reveal">
+      <div class="container editorial-layout">
+        <div class="photo-placeholder editorial-photo">
+          ფოტო აქ დაემატება
+        </div>
+        <div class="editorial-copy">
+          <div class="eyebrow">BEYOND THE ORDINARY</div>
+          <h2>შენი დღე.<br>შენი ყავა.</h2>
+          <p>
+            დილის პირველი ყლუპიდან გზაში შესვენებამდე —
+            COFFEEWAY აერთიანებს ნივთებს, რომლებიც ყავის
+            ყოველდღიურ გამოცდილებას უფრო თავისუფალს ხდის.
+          </p>
+          <a class="button button-outline" href="#journal">ჩვენი სამყაროს აღმოჩენა</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="journal reveal" id="journal">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">THE JOURNAL</div>
+            <h2 class="section-heading">ყავის გარშემო.</h2>
+          </div>
+          <p class="section-note">
+            იდეები, ცოდნა და პატარა ამბები ყავის სამყაროდან.
+          </p>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-card">
+            <div class="photo-placeholder journal-image">ფოტო დაემატება</div>
+            <div class="journal-content">
+              <small>COFFEE CULTURE</small>
+              <h3>ესპრესოს პატარა რიტუალი</h3>
+              <p>ყავის მომზადება, როგორც ყოველდღიური გამოცდილება.</p>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="photo-placeholder journal-image">ფოტო დაემატება</div>
+            <div class="journal-content">
+              <small>THE PORTABLE LIFE</small>
+              <h3>პორტატული ყავის სამყარო</h3>
+              <p>როგორ იცვლება ყავის გამოცდილება მოძრაობაში.</p>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="photo-placeholder journal-image">ფოტო დაემატება</div>
+            <div class="journal-content">
+              <small>THE DETAILS</small>
+              <h3>კარგი ყავის საიდუმლო</h3>
+              <p>პატარა დეტალები, რომლებიც დიდ განსხვავებას ქმნის.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section class="delivery reveal" id="delivery">
+      <div class="container">
+        <div class="eyebrow">DELIVERY INFORMATION</div>
+        <h2 class="section-heading">შეკვეთა მარტივად.<br>მიღება კომფორტულად.</h2>
+
+        <div class="delivery-grid">
+          <article class="delivery-card">
+            <div class="delivery-number">01 / TBILISI</div>
+            <h3>თბილისი</h3>
+            <p>მიწოდების ტარიფი და ვადები მალე გამოქვეყნდება.</p>
+          </article>
+          <article class="delivery-card">
+            <div class="delivery-number">02 / REGIONS</div>
+            <h3>საქართველოს რეგიონები</h3>
+            <p>მიწოდების ტარიფი და ვადები მალე გამოქვეყნდება.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter reveal" id="newsletter">
+      <div class="newsletter-inner">
+        <div>
+          <div class="eyebrow">STAY CONNECTED</div>
+          <h2>იყავი COFFEEWAY-ის სამყაროში.</h2>
+          <p>მიიღე სიახლეები ახალი პროდუქტებისა და კოლექციების შესახებ.</p>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="შენი ელფოსტა" aria-label="ელფოსტა" required>
+          <button type="submit">გამოწერა</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE STRIP -->
+  <section class="live-strip">
+    <span class="live-dot"></span>
+    <span>გაქვს შეკითხვა?</span>
+    <span>ჩვენ მზად ვართ დაგეხმაროთ.</span>
+    <button id="liveStripOpen">მოგვწერე</button>
   </section>
 
-  <section class="section reveal" id="about">
-    <div class="section-top">
-      <div>
-        <div class="section-label">THE COFFEEWAY APPROACH</div>
-        <h2>ყავის რიტუალი.<br>შენი წესებით.</h2>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand" href="#">COFFEE<span>WAY</span></a>
+        <div class="footer-links">
+          <a href="#products">პროდუქცია</a>
+          <a href="#about">ჩვენ შესახებ</a>
+          <a href="#journal">ბლოგი</a>
+          <a href="#delivery">მიწოდება</a>
+          <a href="mailto:support@coffeeway.ge">კონტაქტი</a>
+        </div>
       </div>
-      <p class="section-note">
-        კარგი ყავა მხოლოდ ადგილს არ უკავშირდება.
-        ის იწყება იქ, სადაც შენ ხარ.
+      <div class="footer-bottom">
+        © <span id="year"></span> COFFEEWAY. ყველა უფლება დაცულია.
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cartDrawer" aria-label="კალათა">
+    <div class="drawer-header">
+      <h2>შენი კალათა</h2>
+      <button class="icon-button" data-close-drawer aria-label="დახურვა">×</button>
+    </div>
+    <div class="drawer-content" id="cartContent"></div>
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-total">
+        <span>ჯამი</span>
+        <strong id="cartTotal">ფასი დაზუსტდება</strong>
+      </div>
+      <button class="button" id="checkoutButton">შეკვეთის გაგრძელება</button>
+    </div>
+  </aside>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-wrap" id="accountModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <div class="modal-top">
+        <h2 id="accountTitle">ანგარიში</h2>
+        <button class="icon-button" id="accountClose" aria-label="დახურვა">×</button>
+      </div>
+      <p class="modal-description">
+        შედი COFFEEWAY-ის ანგარიშში ან მიიღე ერთჯერადი SMS კოდი.
       </p>
-    </div>
-  </section>
 
-  <section class="product-section reveal" id="products">
-    <div class="product-layout">
-      <div class="product-copy">
-        <div class="section-label">FEATURED PRODUCT · 01</div>
-        <h2>OutIn<br>Nano.</h2>
-        <p>
-          შენი პირადი ესპრესო გამოცდილება — კომპაქტური ფორმით.
-          შექმნილია მათთვის, ვისაც ხარისხიანი ყავის დათმობა
-          არც ერთ ადგილას არ სურს.
-        </p>
-        <div class="product-meta">
-          <div class="meta-item">
-            <small>კატეგორია</small>
-            <strong>Portable Espresso</strong>
-          </div>
-          <div class="meta-item">
-            <small>კოლექცია</small>
-            <strong>COFFEEWAY 01</strong>
-          </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginPhone">ტელეფონის ნომერი</label>
+          <input class="form-control" id="loginPhone" type="tel" placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
         </div>
-        <a class="primary-button" href="#contact">პროდუქტის ნახვა</a>
-      </div>
-      <div class="product-visual">
-        <span>პროდუქტის ფოტო აქ დაემატება</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="editorial reveal">
-    <div class="editorial-inner">
-      <div class="editorial-visual">
-        <span>ფოტო აქ დაემატება</span>
-      </div>
-      <div class="editorial-copy">
-        <div class="section-label">BEYOND THE ORDINARY</div>
-        <h2>შენი დღე.<br>შენი ყავა.</h2>
-        <p>
-          დილის პირველი ყლუპიდან გზაში შესვენებამდე —
-          COFFEEWAY აერთიანებს ნივთებს, რომლებიც ყავის
-          ყოველდღიურ გამოცდილებას უფრო თავისუფალს ხდის.
-        </p>
-        <a class="primary-button" href="#products">კოლექციის აღმოჩენა</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="blog reveal" id="blog">
-    <div class="blog-inner">
-      <div class="section-label">THE JOURNAL</div>
-      <div class="section-top">
-        <h2>ყავის გარშემო.</h2>
-        <p class="section-note">იდეები, ცოდნა და პატარა ამბები ყავის სამყაროდან.</p>
-      </div>
-      <div class="blog-grid">
-        <article class="blog-card">
-          <div class="blog-image">ფოტო დაემატება</div>
-          <div class="blog-content">
-            <small>COFFEE CULTURE</small>
-            <h3>ესპრესოს პატარა რიტუალი</h3>
-            <p>ყავის მომზადება, როგორც ყოველდღიური გამოცდილება.</p>
-          </div>
-        </article>
-        <article class="blog-card">
-          <div class="blog-image">ფოტო დაემატება</div>
-          <div class="blog-content">
-            <small>GUIDE</small>
-            <h3>პორტატული ყავის სამყარო</h3>
-            <p>როგორ იცვლება ყავის გამოცდილება მოძრაობაში.</p>
-          </div>
-        </article>
-        <article class="blog-card">
-          <div class="blog-image">ფოტო დაემატება</div>
-          <div class="blog-content">
-            <small>THE DETAILS</small>
-            <h3>კარგი ყავის საიდუმლო</h3>
-            <p>პატარა დეტალები, რომლებიც დიდ განსხვავებას ქმნის.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="delivery reveal" id="delivery">
-    <div class="delivery-inner">
-      <div class="section-label">DELIVERY INFORMATION</div>
-      <h2>შეკვეთა მარტივად.<br>მიღება კომფორტულად.</h2>
-      <div class="delivery-grid">
-        <div class="delivery-card">
-          <small>01 / TBILISI</small>
-          <h3>თბილისი</h3>
-          <p>მიწოდების პირობები და ტარიფი მალე გამოქვეყნდება.</p>
+        <div class="form-group" id="passwordGroup">
+          <label for="loginPassword">პაროლი</label>
+          <input class="form-control" id="loginPassword" type="password" placeholder="შეიყვანე პაროლი" autocomplete="current-password">
         </div>
-        <div class="delivery-card">
-          <small>02 / REGIONS</small>
-          <h3>საქართველოს რეგიონები</h3>
-          <p>მიწოდების პირობები და ტარიფი მალე გამოქვეყნდება.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="newsletter reveal" id="contact">
-    <div class="newsletter-inner">
-      <div>
-        <small>STAY CONNECTED</small>
-        <h2>იყავი COFFEEWAY-ის სამყაროში.</h2>
-        <p>მიიღე სიახლეები ახალი პროდუქტებისა და კოლექციების შესახებ.</p>
-      </div>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('მადლობა! სიახლეების გამოწერა მალე გააქტიურდება.');">
-        <input type="email" placeholder="შენი ელფოსტა" required>
-        <button type="submit">გამოწერა</button>
+        <button class="button" type="submit" id="loginSubmit">შესვლა</button>
+        <button class="form-switch" type="button" id="smsMode">SMS კოდით შესვლა</button>
+        <div class="form-message" id="loginMessage" aria-live="polite"></div>
       </form>
+    </section>
+  </div>
+
+  <!-- CHAT -->
+  <button class="chat-launcher" id="chatOpen" aria-label="Live Chat">
+    <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8 10h8M8 14h5"></path></svg>
+    Live Chat
+  </button>
+
+  <section class="chat-panel" id="chatPanel" aria-label="Live Chat">
+    <div class="chat-header">
+      <div>
+        <strong>COFFEEWAY SUPPORT</strong>
+        <small>მოხარული ვართ დაგეხმაროთ</small>
+      </div>
+      <button class="icon-button" id="chatClose" aria-label="ჩატის დახურვა">×</button>
     </div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="chat-message">გამარჯობა! რით შეგვიძლია დაგეხმაროთ?</div>
+    </div>
+    <form class="chat-compose" id="chatForm">
+      <input id="chatInput" type="text" placeholder="დაწერე შეტყობინება..." autocomplete="off" required>
+      <button type="submit" aria-label="გაგზავნა">+</button>
+    </form>
   </section>
 
-</main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- LIVE CHAT TEXT MOVED TO THE BOTTOM GREEN STRIP -->
-<div class="live-strip">
-  <span class="live-dot"></span>
-  <span>გაქვს შეკითხვა?</span>
-  <span>ჩვენ მზად ვართ დაგეხმაროთ.</span>
-  <a href="mailto:support@coffeeway.ge">დაგვიკავშირდი</a>
-</div>
+  <script>
+    (() => {
+      "use strict";
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">COFFEEWAY</div>
-    <div class="footer-copy">© 2026 COFFEEWAY. ყველა უფლება დაცულია.</div>
-  </div>
-</footer>
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+      const toastElement = $("#toast");
+      let toastTimer;
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      function toast(message) {
+        toastElement.textContent = message;
+        toastElement.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastElement.classList.remove("show"), 2800);
+      }
 
-const mobileMenu = document.querySelector('.mobile-menu');
-mobileMenu?.addEventListener('click', () => {
-  document.querySelector('.nav-links').classList.toggle('mobile-open');
-});
-</script>
+      $("#year").textContent = new Date().getFullYear();
 
-<style>
-@media (max-width: 900px) {
-  .nav-links.mobile-open {
-    display: flex;
-    position: absolute;
-    top: 85px;
-    left: 4%;
-    right: 4%;
-    padding: 25px;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: white;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-    box-shadow: 0 15px 35px rgba(0,0,0,.08);
-  }
-}
-</style>
+      // SCROLL REVEAL
+      const revealItems = $$(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("visible"));
+      }
+
+      // OVERLAY AND DRAWER
+      const overlay = $("#overlay");
+      const cartDrawer = $("#cartDrawer");
+      const accountModal = $("#accountModal");
+
+      function closeLayers() {
+        overlay.classList.remove("open");
+        cartDrawer.classList.remove("open");
+        accountModal.classList.remove("open");
+        document.body.classList.remove("locked");
+      }
+
+      function openCart() {
+        closeSearch();
+        closeMobileMenu();
+        overlay.classList.add("open");
+        cartDrawer.classList.add("open");
+        document.body.classList.add("locked");
+        renderCart();
+      }
+
+      function openAccount() {
+        closeSearch();
+        closeMobileMenu();
+        overlay.classList.add("open");
+        accountModal.classList.add("open");
+        document.body.classList.add("locked");
+      }
+
+      $("#bagOpen").addEventListener("click", openCart);
+      $("#accountOpen").addEventListener("click", openAccount);
+      $("#accountClose").addEventListener("click", closeLayers);
+      $$("[data-close-drawer]").forEach(button => button.addEventListener("click", closeLayers));
+      overlay.addEventListener("click", closeLayers);
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeLayers();
+          closeSearch();
+          closeMobileMenu();
+          closeChat();
+        }
+      });
+
+      // SEARCH
+      const searchPanel = $("#searchPanel");
+      const searchInput = $("#searchInput");
+      const searchResults = $("#searchResults");
+
+      const searchableProducts = [
+        { id: "outin-nano", title: "OutIn Nano", category: "პორტატული ესპრესო მანქანა", keywords: "outin nano espresso portable ყავა ყავის აპარატი" },
+        { id: "coffee-accessories", title: "ყავის აქსესუარები", category: "აქსესუარები", keywords: "accessories ყავა აქსესუარი" },
+        { id: "specialty-coffee", title: "სპეციალტი ყავა", category: "ყავის მარცვლები", keywords: "specialty coffee მარცვლები ყავა" }
+      ];
+
+      function openSearch() {
+        closeLayers();
+        closeMobileMenu();
+        searchPanel.classList.add("open");
+        setTimeout(() => searchInput.focus(), 120);
+        renderSearch("");
+      }
+
+      function closeSearch() {
+        searchPanel.classList.remove("open");
+      }
+
+      function renderSearch(query) {
+        const normalized = query.trim().toLocaleLowerCase("ka");
+        const matches = searchableProducts.filter(product => {
+          const haystack = `${product.title} ${product.category} ${product.keywords}`.toLocaleLowerCase("ka");
+          return !normalized || haystack.includes(normalized);
+        });
+
+        searchResults.replaceChildren();
+
+        if (!matches.length) {
+          const empty = document.createElement("div");
+          empty.className = "search-empty";
+          empty.textContent = "ამ საძიებო სიტყვით პროდუქტი ვერ მოიძებნა.";
+          searchResults.append(empty);
+          return;
+        }
+
+        matches.forEach(product => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "search-result";
+
+          const textWrap = document.createElement("span");
+          const title = document.createElement("strong");
+          title.textContent = product.title;
+          const category = document.createElement("small");
+          category.textContent = product.category;
+
+          textWrap.append(title, category);
+          item.append(textWrap);
+          item.addEventListener("click", () => {
+            closeSearch();
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+            const card = document.querySelector(`[data-product="${product.id}"]`);
+            if (card) {
+              card.classList.add("search-highlight");
+              setTimeout(() => card.classList.remove("search-highlight"), 1400);
+            }
+          });
+          searchResults.append(item);
+        });
+      }
+
+      $("#searchOpen").addEventListener("click", () => {
+        if (searchPanel.classList.contains("open")) closeSearch();
+        else openSearch();
+      });
+
+      $("#searchClose").addEventListener("click", closeSearch);
+      searchInput.addEventListener("input", event => renderSearch(event.target.value));
+
+      // MOBILE MENU
+      const mobileMenu = $("#mobileMenu");
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("open");
+      }
+
+      $("#mobileOpen").addEventListener("click", () => {
+        closeSearch();
+        mobileMenu.classList.toggle("open");
+      });
+
+      $$("a", mobileMenu).forEach(link => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      // CART
+      const products = {
+        "outin-nano": {
+          id: "outin-nano",
+          name: "OutIn Nano",
+          price: null,
+          available: true
+        }
+      };
+
+      let cart = [];
+
+      try {
+        const savedCart = JSON.parse(localStorage.getItem("coffeeway-cart") || "[]");
+        if (Array.isArray(savedCart)) {
+          cart = savedCart.filter(item => products[item.id] && Number.isInteger(item.quantity) && item.quantity > 0);
+        }
+      } catch (error) {
+        cart = [];
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem("coffeeway-cart", JSON.stringify(cart));
+        } catch (error) {
+          // Browsers with disabled storage still allow in-session cart use.
+        }
+      }
+
+      function cartQuantity() {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function updateCartCount() {
+        $("#bagCount").textContent = String(cartQuantity());
+      }
+
+      function addToCart(id) {
+        const product = products[id];
+        if (!product) return;
+
+        const existing = cart.find(item => item.id === id);
+        if (existing) existing.quantity += 1;
+        else cart.push({ id, quantity: 1 });
+
+        saveCart();
+        updateCartCount();
+        toast("პროდუქტი დაემატა კალათაში.");
+      }
+
+      function changeQuantity(id, amount) {
+        const item = cart.find(entry => entry.id === id);
+        if (!item) return;
+        item.quantity += amount;
+        if (item.quantity <= 0) cart = cart.filter(entry => entry.id !== id);
+        saveCart();
+        updateCartCount();
+        renderCart();
+      }
+
+      function renderCart() {
+        const content = $("#cartContent");
+        const footer = $("#cartFooter");
+        content.replaceChildren();
+
+        if (!cart.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const strong = document.createElement("strong");
+          strong.textContent = "კალათა ჯერ ცარიელია";
+          const paragraph = document.createElement("p");
+          paragraph.textContent = "დაათვალიერე კოლექცია და დაამატე სასურველი პროდუქტი.";
+          const button = document.createElement("button");
+          button.className = "button";
+          button.textContent = "პროდუქტების ნახვა";
+          button.addEventListener("click", () => {
+            closeLayers();
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+          });
+          empty.append(strong, paragraph, button);
+          content.append(empty);
+          footer.style.display = "none";
+          return;
+        }
+
+        footer.style.display = "block";
+
+        cart.forEach(item => {
+          const product = products[item.id];
+          if (!product) return;
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const thumb = document.createElement("div");
+          thumb.className = "cart-thumb";
+          thumb.textContent = "COFFEEWAY";
+
+          const details = document.createElement("div");
+          const title = document.createElement("h3");
+          title.textContent = product.name;
+          const price = document.createElement("small");
+          price.textContent = "ფასი დაზუსტდება";
+
+          const quantity = document.createElement("div");
+          quantity.className = "cart-quantity";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", "რაოდენობის შემცირება");
+          minus.addEventListener("click", () => changeQuantity(item.id, -1));
+
+          const count = document.createElement("span");
+          count.textContent = String(item.quantity);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", "რაოდენობის გაზრდა");
+          plus.addEventListener("click", () => changeQuantity(item.id, 1));
+
+          quantity.append(minus, count, plus);
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "remove-item";
+          remove.textContent = "წაშლა";
+          remove.addEventListener("click", () => {
+            cart = cart.filter(entry => entry.id !== item.id);
+            saveCart();
+            updateCartCount();
+            renderCart();
+          });
+
+          details.append(title, price, quantity, remove);
+          row.append(thumb, details);
+          content.append(row);
+        });
+
+        $("#cartTotal").textContent = "ფასი დაზუსტდება";
+      }
+
+      $$("[data-add]").forEach(button => {
+        button.addEventListener("click", () => addToCart(button.dataset.add));
+      });
+
+      $("#checkoutButton").addEventListener("click", () => {
+        toast("შეკვეთის გაფორმება გააქტიურდება გადახდის სისტემის დაკავშირების შემდეგ.");
+      });
+
+      updateCartCount();
+      renderCart();
+
+      // FAVORITES
+      let favorites = new Set();
+
+      try {
+        const savedFavorites = JSON.parse(localStorage.getItem("coffeeway-favorites") || "[]");
+        if (Array.isArray(savedFavorites)) favorites = new Set(savedFavorites);
+      } catch (error) {
+        favorites = new Set();
+      }
+
+      function updateFavorites() {
+        $$("[data-favorite]").forEach(button => {
+          const active = favorites.has(button.dataset.favorite);
+          button.classList.toggle("active", active);
+          button.textContent = active ? "♥" : "♡";
+          button.setAttribute("aria-pressed", String(active));
+        });
+
+        try {
+          localStorage.setItem("coffeeway-favorites", JSON.stringify([...favorites]));
+        } catch (error) {
+          // Favorites remain available for the current session.
+        }
+      }
+
+      $$("[data-favorite]").forEach(button => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.favorite;
+          if (favorites.has(id)) {
+            favorites.delete(id);
+            toast("პროდუქტი ამოიშალა რჩეულებიდან.");
+          } else {
+            favorites.add(id);
+            toast("პროდუქტი დაემატა რჩეულებში.");
+          }
+          updateFavorites();
+        });
+      });
+
+      updateFavorites();
+
+      // ACCOUNT DEMO
+      let smsMode = false;
+
+      $("#smsMode").addEventListener("click", () => {
+        smsMode = !smsMode;
+        $("#passwordGroup").style.display = smsMode ? "none" : "block";
+        $("#loginPassword").required = !smsMode;
+        $("#loginSubmit").textContent = smsMode ? "კოდის მოთხოვნა" : "შესვლა";
+        $("#smsMode").textContent = smsMode ? "პაროლით შესვლა" : "SMS კოდით შესვლა";
+        $("#loginMessage").textContent = smsMode
+          ? "SMS ავტორიზაციისთვის საჭიროა SMS პროვაიდერის დაკავშირება."
+          : "";
+      });
+
+      $("#loginForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const phone = $("#loginPhone").value.trim();
+        const password = $("#loginPassword").value;
+
+        if (!phone) {
+          $("#loginMessage").textContent = "შეიყვანე ტელეფონის ნომერი.";
+          return;
+        }
+
+        if (smsMode) {
+          $("#loginMessage").textContent = "დემო რეჟიმი: SMS სერვისი ჯერ დაკავშირებული არ არის.";
+          return;
+        }
+
+        if (!password) {
+          $("#loginMessage").textContent = "შეიყვანე პაროლი.";
+          return;
+        }
+
+        $("#loginMessage").textContent = "დემო რეჟიმი: რეალური ავტორიზაციისთვის საჭიროა Supabase-ის დაკავშირება.";
+      });
+
+      // NEWSLETTER DEMO
+      $("#newsletterForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const email = $("#newsletterEmail").value.trim();
+        if (!email) return;
+        toast("მადლობა! გამოწერის სისტემა მალე გააქტიურდება.");
+        event.target.reset();
+      });
+
+      // CHAT DEMO
+      const chatPanel = $("#chatPanel");
+      const chatMessages = $("#chatMessages");
+
+      function openChat() {
+        closeSearch();
+        closeMobileMenu();
+        chatPanel.classList.add("open");
+        $("#chatOpen").style.display = "none";
+        setTimeout(() => $("#chatInput").focus(), 150);
+      }
+
+      function closeChat() {
+        chatPanel.classList.remove("open");
+        $("#chatOpen").style.display = "flex";
+      }
+
+      $("#chatOpen").addEventListener("click", openChat);
+      $("#chatClose").addEventListener("click", closeChat);
+      $("#liveStripOpen").addEventListener("click", openChat);
+
+      $("#chatForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = $("#chatInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        const bubble = document.createElement("div");
+        bubble.className = "chat-message user";
+        bubble.textContent = message;
+        chatMessages.append(bubble);
+        input.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        const response = document.createElement("div");
+        response.className = "chat-message";
+        response.textContent = "მადლობა შეტყობინებისთვის. ეს ჩატი ამჟამად დემო რეჟიმშია — ოპერატორთან რეალური კავშირი ჯერ არ არის გააქტიურებული.";
+        setTimeout(() => {
+          chatMessages.append(response);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 450);
+      });
+
+    })();
+  </script>
 
 </body>
 </html>
