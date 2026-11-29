@@ -3044,3 +3044,19 @@ main .hero-image.media-empty {
   background-position: center 54%;
   background-repeat: no-repeat;
 }
+
+
+/* CUSTOM GEORGIAN FONT — BPG LE Studio 02 */
+@font-face {
+  font-family: "CW Georgian";
+  src: url("./BPG%20LE%20Studio%2002%20-%20Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F;
+}
+
+:root {
+  --font: "CW Georgian", "FiraGO", sans-serif;
+  --cw-font: "CW Georgian", "FiraGO", sans-serif;
+}
