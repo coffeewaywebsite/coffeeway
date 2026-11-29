@@ -3034,3 +3034,13 @@ main .hero .button:hover {
     background: linear-gradient(90deg, rgba(18,31,22,.62), rgba(18,31,22,.22));
   }
 }
+
+
+/* COFFEEWAY HERO — OutIn Nano premium lifestyle photograph */
+main .hero-image,
+main .hero-image.media-empty {
+  background-image: url("https://www.thecoffeecollective.co.nz/cdn/shop/files/Outin_photo-5_1200x.jpg?v=1730246890");
+  background-size: cover;
+  background-position: center 54%;
+  background-repeat: no-repeat;
+}
