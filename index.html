@@ -10,11 +10,1662 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@fontsource/firago@5.2.6/index.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<style>
+:root {
+  --white: #fff;
+  --ink: #20231f;
+  --muted: #888d85;
+  --green: #354b3c;
+  --green-light: #edf2ed;
+  --line: #eeeeea;
+  --surface: #fafbf9;
+  --radius: 28px;
+  --small-radius: 18px;
+  --font: "Noto Sans Georgian", sans-serif;
+  --latin: "Manrope", sans-serif;
+}
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+.latin { font-family: var(--latin); }
+
+.page {
+  width: min(1320px, calc(100% - 64px));
+  margin: auto;
+}
+
+/* TOP NAVIGATION */
+
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: 0;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  width: 100%;
+  min-height: 60px;
+  margin: 0;
+  padding: 0 clamp(22px, 4.5vw, 68px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 0;
+  border-bottom: 1px solid rgba(230,232,227,.78);
+  border-radius: 0;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 5px 24px rgba(25,35,25,.035);
+}
+
+.logo {
+  font: 800 23px var(--latin);
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.logo span { color: #718675; }
+
+.nav-links {
+  display: flex;
+  gap: clamp(18px, 2.5vw, 34px);
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 11px;
+  color: #555b53;
+  transition: color .2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-button {
+  border: 0;
+  background: transparent;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 10px;
+  transition: background .2s;
+}
+
+.nav-button:hover { background: #f1f3ef; }
+
+.nav-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-count {
+  min-width: 17px;
+  height: 17px;
+  border-radius: 20px;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font: 700 9px var(--latin);
+}
+
+.mobile-toggle { display: none; }
+
+/* ANIMATED LINE — BELOW HERO */
+
+.liquid-line {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #26382d;
+  color: rgba(255,255,255,.94);
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.liquid-track {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: max-content;
+  white-space: nowrap;
+  animation: liquidMove 32s linear infinite;
+  padding: 3px 0 0 24px;
+  transform: translateY(2px);
+  font: 700 9px var(--latin);
+  letter-spacing: 2.4px;
+}
+
+.liquid-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.liquid-track i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b5c4b5;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+@keyframes liquidMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SEARCH */
+
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: rgba(24,30,25,.18);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .22s;
+}
+
+.search-backdrop.show { opacity: 1; visibility: visible; }
+
+.search-panel {
+  position: fixed;
+  z-index: 39;
+  top: 76px;
+  left: 50%;
+  transform: translate(-50%,-10px);
+  width: min(760px, calc(100% - 32px));
+  max-height: min(76vh, 680px);
+  overflow: hidden;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(228,231,225,.95);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(25,35,25,.14);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  backdrop-filter: blur(24px);
+}
+
+.search-panel.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%,0);
+}
+
+.search-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-top svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #657064;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  padding: 7px 0;
+}
+
+.search-input::placeholder { color: #a0a69d; }
+
+.search-close {
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #f0f2ee;
+  color: #4c554b;
+  font-size: 20px;
+}
+
+.search-caption {
+  padding: 18px 25px 10px;
+  color: #90978d;
+  font: 700 9px var(--latin);
+  letter-spacing: 1.8px;
+}
+
+.search-results {
+  padding: 0 14px 16px;
+  overflow-y: auto;
+  max-height: calc(min(76vh, 680px) - 115px);
+}
+
+.search-result {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  border-radius: 17px;
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  transition: background .18s;
+}
+
+.search-result:hover { background: #f4f6f2; }
+
+.search-result strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.search-result small {
+  display: block;
+  margin-top: 6px;
+  color: #8b9288;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.search-result em {
+  font: 700 11px var(--latin);
+  color: #354b3c;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 35px 18px 42px;
+  color: #858d82;
+  text-align: center;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* JOURNAL + DELIVERY */
+
+.journal-delivery { padding: 80px 0 95px; }
+
+.journal-delivery-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.55fr) minmax(280px,.8fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.journal-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.journal-card { min-width: 0; }
+.journal-card:first-child { grid-column: 1 / -1; }
+
+.journal-image {
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f3f5f1;
+}
+
+.journal-card:first-child .journal-image { aspect-ratio: 2.15 / 1; }
+
+.journal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.journal-card:hover .journal-image img { transform: scale(1.035); }
+
+.journal-copy { padding: 15px 2px 8px; }
+
+.journal-copy small {
+  color: #879184;
+  font: 700 9px var(--latin);
+  letter-spacing: 1.5px;
+}
+
+.journal-copy h3 {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.journal-copy p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.delivery-panel {
+  padding: 28px;
+  border-radius: 26px;
+  background: #f4f6f2;
+}
+
+.delivery-panel h3 { font-size: 21px; font-weight: 600; }
+
+.delivery-panel > p {
+  margin-top: 10px;
+  color: #788075;
+  font-size: 10px;
+  line-height: 2;
+}
+
+.delivery-row {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(60,75,60,.12);
+}
+
+.delivery-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.delivery-row strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.delivery-row span {
+  display: block;
+  margin-top: 6px;
+  color: #7e867b;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.delivery-note {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.72);
+  color: #747d72;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+  width: 100%;
+  margin: 10px 0 80px;
+  padding: 0;
+  background: #f1f4ef;
+  border-radius: 0;
+  display: block;
+}
+
+.newsletter-inner {
+  width: min(1320px, calc(100% - 64px));
+  min-height: 250px;
+  margin: auto;
+  padding: 55px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.newsletter .eyebrow { margin-bottom: 18px; }
+
+.newsletter h2 {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.newsletter p {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #737b71;
+}
+
+.newsletter-form {
+  width: min(420px, 100%);
+  display: flex;
+  background: white;
+  padding: 6px;
+  border-radius: 40px;
+  border: 1px solid #e4e9e1;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0 17px;
+  background: transparent;
+  font-size: 11px;
+}
+
+.newsletter-form button {
+  border: 0;
+  background: #26382d;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 10px;
+}
+
+/* LIVE CHAT */
+
+.chat-launcher {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 80;
+  height: 54px;
+  padding: 0 21px;
+  border: 0;
+  border-radius: 40px;
+  background: #26382d;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 32px rgba(28,48,33,.22);
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform .2s, background .2s;
+}
+
+.chat-launcher:hover {
+  transform: translateY(-2px);
+  background: #1e2d23;
+}
+
+.chat-launcher svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-window {
+  position: fixed;
+  right: 25px;
+  bottom: 91px;
+  z-index: 81;
+  width: min(360px, calc(100% - 30px));
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8ebe5;
+  border-radius: 24px;
+  box-shadow: 0 20px 65px rgba(25,35,25,.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: .22s;
+}
+
+.chat-window.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.chat-head {
+  padding: 19px 20px;
+  background: #26382d;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-head strong { display: block; font-size: 12px; }
+
+.chat-head small {
+  display: block;
+  margin-top: 5px;
+  color: #c4d0c5;
+  font-size: 9px;
+}
+
+.chat-close {
+  width: 31px;
+  height: 31px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-size: 19px;
+}
+
+.chat-body { padding: 20px; }
+
+.chat-intro {
+  padding: 14px;
+  border-radius: 15px;
+  background: #f4f6f2;
+  color: #697366;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #e7ebe4;
+  border-radius: 13px;
+  outline: 0;
+  font-size: 10px;
+}
+
+.chat-form button {
+  width: 44px;
+  height: 43px;
+  border: 0;
+  border-radius: 13px;
+  background: #26382d;
+  color: #fff;
+  font-size: 17px;
+}
+
+.chat-foot {
+  padding: 0 20px 18px;
+  color: #9aa197;
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+/* HERO */
+
+.hero { padding: 42px 0 24px; }
+
+.hero-card {
+  min-height: 590px;
+  border-radius: 34px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f7f3;
+  position: relative;
+}
+
+.hero-content {
+  padding: 80px 35px 80px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.eyebrow {
+  font: 700 10px var(--latin);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #788a78;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span { color: #718675; }
+
+.hero-description {
+  max-width: 390px;
+  margin-top: 24px;
+  color: #747b72;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.button {
+  min-height: 50px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--green);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .25s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button:hover {
+  background: #26382b;
+  transform: translateY(-2px);
+}
+
+.hero .button { margin-top: 30px; }
+
+.hero-image {
+  min-height: 590px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* EMPTY IMAGE SLOTS */
+
+.media-empty {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f5f6f2 0%, #ecefe9 100%);
+}
+
+.media-empty::after {
+  content: "COFFEEWAY / VISUAL SPACE";
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  color: rgba(67,82,68,.35);
+  font: 700 8px var(--latin);
+  letter-spacing: 2px;
+}
+
+.hero-image.media-empty { min-height: 590px; }
+.product-photo.media-empty { min-height: 260px; }
+.story-image.media-empty { min-height: 440px; border-radius: 28px; }
+.journal-image.media-empty { min-height: 180px; }
+
+.cart-item-media {
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  background: #f0f2ed;
+  flex: 0 0 auto;
+}
+
+.search-result-media {
+  width: 62px;
+  height: 66px;
+  border-radius: 12px;
+  background: #f0f2ed;
+  flex: 0 0 auto;
+}
+
+/* SCROLL EXPERIENCE */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-story {
+  width: 100%;
+  margin: 28px 0 45px;
+  min-height: 430px;
+  padding: 76px max(32px, calc((100vw - 1320px)/2));
+  background: #202d25;
+  color: #f5f6f2;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-story::before {
+  content: "01";
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  font: 800 clamp(150px, 24vw, 340px)/1 var(--latin);
+  letter-spacing: -.09em;
+  color: rgba(255,255,255,.045);
+}
+
+.scroll-story-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 740px;
+}
+
+.scroll-story .eyebrow {
+  color: #b6c4b7;
+  margin-bottom: 24px;
+}
+
+.scroll-story h2 {
+  max-width: 720px;
+  font-size: clamp(34px, 5.2vw, 68px);
+  line-height: 1.28;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.scroll-story p {
+  max-width: 440px;
+  margin-top: 22px;
+  color: rgba(245,246,242,.66);
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.scroll-story .story-index {
+  margin-top: 42px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #c6d0c6;
+  font: 700 9px var(--latin);
+  letter-spacing: 2px;
+}
+
+.scroll-story .story-index::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: #a9b9aa;
+}
+
+/* PRODUCTS */
+
+.section { padding: 65px 0 85px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  max-width: 330px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 2;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product { min-width: 0; }
+
+.product-photo {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #f4f5f1;
+}
+
+.product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s;
+}
+
+.product:hover .product-photo img { transform: scale(1.045); }
+
+.product-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: blur(10px);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font: 700 9px var(--latin);
+  letter-spacing: 1px;
+}
+
+.fav-button {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+}
+
+.fav-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #303630;
+  stroke-width: 1.5;
+}
+
+.fav-button.active svg {
+  fill: #9b5656;
+  stroke: #9b5656;
+}
+
+.product-details { padding: 17px 4px; }
+
+.product-category {
+  color: #90958c;
+  font: 600 9px var(--latin);
+  letter-spacing: 1.4px;
+}
+
+.product-details h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 9px;
+}
+
+.product-meta {
+  margin-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price { font: 700 15px var(--latin); }
+
+.add-button {
+  border: 1px solid #e5e8e2;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 9px;
+  transition: .2s;
+}
+
+.add-button:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+/* BRAND STORY */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #f4f6f2;
+  min-height: 480px;
+}
+
+.story-image { min-height: 420px; }
+
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-content {
+  padding: 65px 11%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.story-content h2 {
+  font-size: clamp(29px, 3.5vw, 43px);
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.story-content p {
+  font-size: 11px;
+  line-height: 2.2;
+  color: #7a8077;
+  margin-top: 20px;
+  max-width: 390px;
+}
+
+/* FEATURE */
+
+.feature {
+  padding: 95px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.feature-image {
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f4f5f1;
+}
+
+.feature-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+}
+
+.feature-content h2 {
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.45;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+
+.feature-content p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 2.2;
+  margin-top: 20px;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.spec {
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 16px;
+}
+
+.spec strong {
+  display: block;
+  font: 700 18px var(--latin);
+}
+
+.spec span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 55px 0 25px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 45px;
+}
+
+.footer-about p {
+  max-width: 230px;
+  margin-top: 17px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.footer-column h4 {
+  font: 700 9px var(--latin);
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.footer-column a {
+  display: block;
+  font-size: 10px;
+  color: #747a72;
+  margin-bottom: 13px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: #999e96;
+  font: 9px var(--latin);
+}
+
+/* CART DRAWER */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(25,30,25,.28);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.overlay.show { opacity: 1; visibility: visible; }
+
+.drawer {
+  position: fixed;
+  z-index: 51;
+  top: 0;
+  right: 0;
+  width: min(430px, 100%);
+  height: 100%;
+  padding: 27px;
+  background: white;
+  border-radius: 28px 0 0 28px;
+  transform: translateX(105%);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.show { transform: translateX(0); }
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-head h3 { font-size: 17px; font-weight: 600; }
+
+.close {
+  border: 0;
+  background: #f3f5f1;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.cart-items { flex: 1; overflow-y: auto; }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item h4 { font-size: 11px; margin: 5px 0 8px; }
+.cart-item p { font: 700 12px var(--latin); }
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.quantity button {
+  border: 1px solid var(--line);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: white;
+}
+
+.quantity span { font: 600 11px var(--latin); }
+
+.remove {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.cart-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 17px;
+}
+
+.cart-bottom .button { width: 100%; }
+
+.empty {
+  padding: 50px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* AUTH MODAL */
+
+.modal {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(20,25,20,.3);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.modal.show { opacity: 1; visibility: visible; }
+
+.auth-card {
+  width: min(460px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 30px;
+  padding: 32px;
+  box-shadow: 0 20px 80px rgba(20,30,20,.12);
+  position: relative;
+}
+
+.auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.auth-top .logo { font-size: 20px; }
+
+.auth-card h2 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+
+.auth-description {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.9;
+  margin-top: 9px;
+  margin-bottom: 23px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: #f3f5f1;
+  border-radius: 30px;
+  margin-bottom: 22px;
+}
+
+.auth-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 12px 5px;
+  border-radius: 25px;
+  font-size: 10px;
+  color: #777d74;
+}
+
+.auth-tabs button.active {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(20,30,20,.06);
+}
+
+.method-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.method-tabs button {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 25px;
+  padding: 11px 5px;
+  font-size: 9px;
+  color: #777d74;
+}
+
+.method-tabs button.active {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.field { margin-bottom: 15px; }
+
+.field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.input-wrap { position: relative; }
+
+.field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background: #fbfcfa;
+  border: 1px solid #e9ece6;
+  border-radius: 14px;
+  outline: 0;
+  font-size: 11px;
+  transition: .2s;
+}
+
+.field input:focus {
+  border-color: #829784;
+  background: white;
+}
+
+.field input.password-input { padding-right: 75px; }
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #788076;
+  font-size: 9px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 8px;
+  height: 49px;
+  border-radius: 30px;
+  border: 0;
+  background: var(--green);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.auth-links button {
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+  color: #6e786d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 21px 0;
+  color: #a0a59d;
+  font-size: 9px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+.google-button {
+  width: 100%;
+  height: 47px;
+  background: white;
+  border: 1px solid #e8ebe5;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+}
+
+.google-g {
+  font: 700 17px var(--latin);
+  color: #4285f4;
+}
+
+.auth-message {
+  display: none;
+  padding: 12px 14px;
+  margin-top: 15px;
+  border-radius: 13px;
+  background: #f0f5ef;
+  color: #3c6442;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.auth-message.error {
+  background: #fff1ef;
+  color: #9b4940;
+}
+
+.auth-message.show { display: block; }
+
+.account-state {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.account-avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 20px var(--latin);
+}
+
+.account-state p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 10px 0 22px;
+}
+
+.account-state button { margin-top: 10px; }
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  padding: 13px 20px;
+  border-radius: 30px;
+  background: #202720;
+  color: white;
+  font-size: 10px;
+  transition: .25s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .page { width: min(calc(100% - 40px), 700px); }
+  .nav { padding: 0 24px; }
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 10px; }
+  .hero-card { min-height: 480px; }
+  .hero-content { padding-left: 7%; }
+  .hero-image { min-height: 480px; }
+  .story-content { padding: 45px 8%; }
+  .journal-delivery-grid { grid-template-columns: 1fr; gap: 35px; }
+  .delivery-panel { max-width: none; }
+}
+
+@media(max-width: 620px) {
+  html { scroll-padding-top: 66px; }
+
+  .page { width: calc(100% - 30px); }
+
+  .nav-wrap {
+    top: 0;
+    padding: 0;
+  }
+
+  .nav {
+    min-height: 56px;
+    padding: 0 16px;
+  }
+
+  .nav-links { display: none; }
+  .logo { font-size: 21px; }
+  .nav-actions { gap: 3px; }
+  .nav-button { min-width: 35px; padding: 0 7px; }
+  .nav-button .nav-label { display: none; }
+  .mobile-toggle { display: inline-flex; }
+
+  .hero { padding-top: 22px; }
+  .hero-card { grid-template-columns: 1fr; border-radius: 26px; }
+  .hero-content { padding: 48px 25px 35px; }
+  .hero h1 { font-size: 44px; }
+  .hero-description { font-size: 10px; }
+  .hero-image { min-height: 310px; }
+  .hero-image.media-empty { min-height: 310px; }
+
+  .liquid-line { min-height: 43px; }
+  .liquid-track { font-size: 8px; }
+
+  .product-photo.media-empty { min-height: 210px; }
+  .story-image.media-empty { min-height: 260px; }
+
+  .section { padding: 48px 0 60px; }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .products {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 12px;
+  }
+
+  .product-photo { border-radius: 19px; }
+  .product-details h3 { font-size: 12px; }
+  .product-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .add-button { padding: 9px 12px; }
+
+  .story {
+    grid-template-columns: 1fr;
+    border-radius: 25px;
+  }
+
+  .story-image { min-height: 280px; }
+  .story-content { padding: 40px 25px 45px; }
+
+  .journal-delivery { padding: 55px 0 65px; }
+  .journal-list { grid-template-columns: 1fr; }
+  .journal-card:first-child { grid-column: auto; }
+
+  .journal-card:first-child .journal-image,
+  .journal-image { aspect-ratio: 1.45 / 1; }
+
+  .newsletter { margin: 0 0 55px; }
+
+  .newsletter-inner {
+    width: calc(100% - 40px);
+    min-height: 0;
+    padding: 42px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .newsletter-form { width: 100%; }
+
+  .search-panel { top: 66px; border-radius: 22px; }
+  .search-top { padding: 17px 18px; }
+  .search-results { padding: 0 9px 12px; }
+  .search-result {
+    grid-template-columns: 54px 1fr auto;
+    gap: 11px;
+  }
+
+  .chat-launcher {
+    right: 15px;
+    bottom: 15px;
+    height: 50px;
+  }
+
+  .chat-window { right: 15px; bottom: 76px; }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 15px;
+  }
+
+  .footer-about { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 10px; }
+
+  .auth-card { padding: 25px 20px; border-radius: 25px; }
+  .drawer { border-radius: 23px 0 0 23px; padding: 22px 17px; }
+
+  .scroll-story {
+    padding: 60px 25px;
+    min-height: 370px;
+  }
+
+  .scroll-story h2 { font-size: 36px; }
+}
+
+@media(max-width: 420px) {
+  .newsletter h2 { font-size: 23px; }
+  .search-result em { font-size: 9px; }
+  .liquid-line { min-height: 43px; }
+  .liquid-track { font-size: 8px; }
+}
+
+@media(max-width: 360px) {
+  .products { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 
   <link rel="stylesheet" href="style.css">
   
@@ -28,10 +1679,9 @@
 
     <div class="nav-links">
       <a href="#products">პროდუქცია</a>
-      <a href="#story">ჩვენს შესახებ</a>
-      <a href="#journal">ჟურნალი</a>
+      <a href="#story">ჩვენ შესახებ</a>
+      <a href="#journal">ბლოგი</a>
       <a href="#delivery">მიწოდება</a>
-      <a href="#footer">კონტაქტი</a>
     </div>
 
     <div class="nav-actions">
@@ -88,8 +1738,8 @@
 
   <div class="liquid-line" aria-label="COFFEEWAY liquid line">
     <div class="liquid-track" aria-hidden="true">
-      <span>A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i> COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i></span>
-      <span>A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i> COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i></span>
+      <span>COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i></span>
+      <span>COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i></span>
     </div>
   </div>
 
@@ -392,9 +2042,974 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* SUPABASE CONFIGURATION
+   შეცვალე ეს ორი მნიშვნელობა შენი Supabase პროექტის მონაცემებით.
+   არასოდეს ჩასვა service_role გასაღები საჯარო HTML ფაილში.
+*/
 
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-  <script src="script.js"></script>
+const supabaseReady =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
+
+const sb = supabaseReady && window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+/* GENERAL */
+
+const $ = id => document.getElementById(id);
+
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  window.clearTimeout(toast.timer);
+  toast.timer = window.setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+function normalizePhone(value) {
+  let phone = value.replace(/[^\d+]/g, "");
+  if (phone.startsWith("00")) phone = "+" + phone.slice(2);
+  if (phone.startsWith("5") && phone.length === 9) phone = "+995" + phone;
+  if (phone.startsWith("995")) phone = "+" + phone;
+  return phone;
+}
+
+function validEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function showMessage(message, error = false) {
+  const el = $("authMessage");
+  el.textContent = message;
+  el.classList.toggle("error", error);
+  el.classList.add("show");
+}
+
+function clearMessage() {
+  $("authMessage").classList.remove("show", "error");
+}
+
+function setBusy(busy) {
+  $("authSubmit").disabled = busy;
+  $("authSubmit").textContent = busy ? "მოითმინე..." : submitLabel();
+}
+
+function readStorage(key, fallback = []) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "null");
+    return Array.isArray(value) ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/* CART */
+
+const PRODUCT = {
+  id: "outin",
+  name: "OutIn Nano",
+  price: 499
+};
+
+let cart = readStorage("cw_cart");
+let favorites = readStorage("cw_favorites");
+
+function saveCart() {
+  localStorage.setItem("cw_cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function addToCart() {
+  const item = cart.find(x => x.id === PRODUCT.id);
+
+  if (item) item.quantity++;
+  else cart.push({ ...PRODUCT, quantity: 1 });
+
+  saveCart();
+  toast("პროდუქტი დაემატა კალათაში");
+}
+
+function quantityChange(id, amount) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity < 1) {
+    cart = cart.filter(x => x.id !== id);
+  }
+
+  saveCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((sum, x) => sum + x.quantity, 0);
+  const total = cart.reduce((sum, x) => sum + x.price * x.quantity, 0);
+
+  $("cartCount").textContent = count;
+  $("cartTotal").textContent = total.toLocaleString("ka-GE") + " ₾";
+
+  if (!cart.length) {
+    $("cartItems").innerHTML = '<div class="empty">შენი კალათა ჯერ ცარიელია.</div>';
+    $("checkoutBtn").disabled = true;
+    $("checkoutBtn").style.opacity = ".5";
+    return;
+  }
+
+  $("checkoutBtn").disabled = false;
+  $("checkoutBtn").style.opacity = "1";
+
+  $("cartItems").innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-media" aria-hidden="true"></div>
+      <div>
+        <h4>${escapeHTML(item.name)}</h4>
+        <p>${Number(item.price).toLocaleString("ka-GE")} ₾</p>
+        <div class="quantity">
+          <button type="button" data-minus="${escapeHTML(item.id)}" aria-label="რაოდენობის შემცირება">−</button>
+          <span>${Number(item.quantity)}</span>
+          <button type="button" data-plus="${escapeHTML(item.id)}" aria-label="რაოდენობის გაზრდა">+</button>
+        </div>
+      </div>
+      <button class="remove" type="button" data-remove="${escapeHTML(item.id)}">წაშლა</button>
+    </div>
+  `).join("");
+
+  $("cartItems").querySelectorAll("[data-minus]").forEach(button => {
+    button.onclick = () => quantityChange(button.dataset.minus, -1);
+  });
+
+  $("cartItems").querySelectorAll("[data-plus]").forEach(button => {
+    button.onclick = () => quantityChange(button.dataset.plus, 1);
+  });
+
+  $("cartItems").querySelectorAll("[data-remove]").forEach(button => {
+    button.onclick = () => {
+      cart = cart.filter(item => item.id !== button.dataset.remove);
+      saveCart();
+    };
+  });
+}
+
+function openCart() {
+  $("overlay").classList.add("show");
+  $("cartDrawer").classList.add("show");
+}
+
+function closeCart() {
+  $("overlay").classList.remove("show");
+  $("cartDrawer").classList.remove("show");
+}
+
+$("cartBtn").onclick = openCart;
+$("closeCart").onclick = closeCart;
+$("overlay").onclick = closeCart;
+
+$("checkoutBtn").onclick = () => {
+  toast("შეკვეთის რეალური გაფორმება შემდეგ ეტაპზე დაემატება");
+};
+
+document.querySelectorAll("[data-add]").forEach(button => {
+  button.onclick = addToCart;
+});
+
+document.querySelectorAll("[data-fav]").forEach(button => {
+  const id = button.dataset.fav;
+
+  if (favorites.includes(id)) button.classList.add("active");
+
+  button.onclick = () => {
+    if (favorites.includes(id)) {
+      favorites = favorites.filter(item => item !== id);
+      button.classList.remove("active");
+      toast("რჩეულებიდან წაიშალა");
+    } else {
+      favorites.push(id);
+      button.classList.add("active");
+      toast("დაემატა რჩეულებში");
+    }
+
+    localStorage.setItem("cw_favorites", JSON.stringify(favorites));
+  };
+});
+
+renderCart();
+
+/* AUTHENTICATION UI */
+
+let authView = "login";
+let authMethod = "phone";
+let authMode = "normal";
+let currentSession = null;
+
+function submitLabel() {
+  if (authMode === "forgot") return "აღდგენის გაგრძელება";
+  if (authMode === "otp-verify") return "კოდის დადასტურება";
+  if (authMode === "otp-send") return "SMS კოდის მიღება";
+  if (authMode === "new-password") return "პაროლის შეცვლა";
+  if (authView === "register") return "ანგარიშის შექმნა";
+  return "შესვლა";
+}
+
+function updateAuthUI() {
+  const isRegister = authView === "register";
+  const isForgot = authMode === "forgot";
+  const isOtpVerify = authMode === "otp-verify";
+  const isOtpSend = authMode === "otp-send";
+  const isNewPassword = authMode === "new-password";
+  const isOtp = authMethod === "otp";
+
+  $("authTabs").hidden = isForgot || isOtpVerify || isNewPassword;
+  $("methodTabs").hidden = isForgot || isOtpVerify || isNewPassword;
+  $("nameField").hidden = !isRegister || isForgot || isOtpVerify;
+  $("passwordField").hidden = isForgot || isOtp || isOtpVerify;
+  $("confirmField").hidden = (!isRegister && !isNewPassword) || isForgot || isOtp;
+  $("otpField").hidden = !isOtpVerify;
+  $("authLinks").hidden = isRegister || isForgot || isOtpVerify || isOtpSend || isNewPassword;
+  $("authDivider").hidden = isForgot || isOtpVerify || isOtpSend || isNewPassword;
+  $("googleBtn").hidden = isForgot || isOtpVerify || isOtpSend || isNewPassword;
+
+  $("authTitle").textContent =
+    isForgot ? "პაროლის აღდგენა" :
+    isOtpVerify ? "დაადასტურე ნომერი" :
+    isOtpSend ? "შესვლა SMS კოდით" :
+    isNewPassword ? "ახალი პაროლი" :
+    isRegister ? "შექმენი ანგარიში" : "მოგესალმები.";
+
+  $("authDescription").textContent =
+    isForgot ? "მიუთითე შენი ელფოსტა ან ტელეფონის ნომერი პაროლის აღსადგენად." :
+    isOtpVerify ? "შეიყვანე SMS-ით მიღებული ერთჯერადი კოდი." :
+    isOtpSend ? "გამოგიგზავნით ერთჯერად კოდს ტელეფონის ნომერზე." :
+    isNewPassword ? "შექმენი ახალი უსაფრთხო პაროლი." :
+    isRegister ? "შექმენი COFFEEWAY ანგარიში და მართე შენი შეკვეთები." :
+    "შედი შენს ანგარიშში და განაგრძე COFFEEWAY-ის გამოცდილება.";
+
+  $("identityLabel").textContent =
+    authMethod === "email" ? "ელფოსტა" : "ტელეფონის ნომერი";
+
+  $("authIdentity").type = authMethod === "email" ? "email" : "tel";
+  $("authIdentity").placeholder =
+    authMethod === "email" ? "name@example.com" : "+995 5XX XX XX XX";
+
+  $("authPassword").autocomplete = isRegister ? "new-password" : "current-password";
+  $("authSubmit").textContent = submitLabel();
+
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.classList.toggle("active", button.dataset.view === authView);
+  });
+
+  document.querySelectorAll("[data-method]").forEach(button => {
+    button.classList.toggle("active", button.dataset.method === authMethod);
+  });
+
+  clearMessage();
+}
+
+function setAuthView(view) {
+  authView = view;
+
+  if (authMethod === "otp" && view === "register") {
+    authMethod = "phone";
+  }
+
+  authMode = "normal";
+  $("authForm").reset();
+  updateAuthUI();
+}
+
+function setAuthMethod(method) {
+  if (method === "otp" && authView === "register") {
+    authView = "login";
+  }
+
+  authMethod = method;
+  authMode = method === "otp" ? "otp-send" : "normal";
+  $("authForm").reset();
+  updateAuthUI();
+}
+
+document.querySelectorAll("[data-view]").forEach(button => {
+  button.onclick = () => setAuthView(button.dataset.view);
+});
+
+document.querySelectorAll("[data-method]").forEach(button => {
+  button.onclick = () => setAuthMethod(button.dataset.method);
+});
+
+$("forgotBtn").onclick = () => {
+  authMode = "forgot";
+  updateAuthUI();
+};
+
+$("sendOtpBtn").onclick = () => {
+  authMethod = "phone";
+  authMode = "otp-send";
+  updateAuthUI();
+};
+
+$("authIdentity").addEventListener("input", clearMessage);
+
+function toggleInput(inputId, buttonId) {
+  const input = $(inputId);
+  const button = $(buttonId);
+  const visible = input.type === "password";
+
+  input.type = visible ? "text" : "password";
+  button.textContent = visible ? "დამალვა" : "ჩვენება";
+}
+
+$("togglePassword").onclick = () => {
+  toggleInput("authPassword", "togglePassword");
+};
+
+$("toggleConfirm").onclick = () => {
+  toggleInput("authConfirm", "toggleConfirm");
+};
+
+/* AUTH HELPERS */
+
+function getIdentity() {
+  const value = $("authIdentity").value.trim();
+
+  if (authMethod === "email") {
+    if (!validEmail(value)) {
+      throw new Error("შეიყვანე სწორი ელფოსტის მისამართი.");
+    }
+    return value.toLowerCase();
+  }
+
+  const phone = normalizePhone(value);
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    throw new Error("შეიყვანე სწორი ტელეფონის ნომერი საერთაშორისო ფორმატით.");
+  }
+
+  return phone;
+}
+
+function requireSupabase() {
+  if (!sb) {
+    throw new Error("ავტორიზაციის ჩასართავად ჯერ Supabase-ის მისამართი და საჯარო გასაღები უნდა შეიყვანო.");
+  }
+}
+
+async function sendPhoneOtp(phone, shouldCreateUser = false) {
+  const { error } = await sb.auth.signInWithOtp({
+    phone,
+    options: { shouldCreateUser }
+  });
+
+  if (error) throw error;
+}
+
+async function verifyPhoneOtp(phone, token, type = "sms") {
+  const { data, error } = await sb.auth.verifyOtp({
+    phone,
+    token,
+    type
+  });
+
+  if (error) throw error;
+  return data;
+}
+
+/* AUTH SUBMIT */
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+
+  try {
+    requireSupabase();
+    setBusy(true);
+
+    const identity = getIdentity();
+
+    if (authMode === "forgot" && authMethod === "email") {
+      const { error } = await sb.auth.resetPasswordForEmail(identity, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+
+      if (error) throw error;
+
+      showMessage("პაროლის აღდგენის ბმული გამოგზავნილია ელფოსტაზე.");
+      return;
+    }
+
+    if (authMode === "forgot" && authMethod === "phone") {
+      await sendPhoneOtp(identity, false);
+
+      authMode = "otp-verify";
+      authView = "forgot";
+
+      $("authDescription").textContent =
+        "შეიყვანე მიღებული SMS კოდი. კოდის დადასტურების შემდეგ შეძლებ ახალი პაროლის დაყენებას.";
+      $("authTitle").textContent = "დაადასტურე ნომერი";
+      $("authTabs").hidden = true;
+      $("methodTabs").hidden = true;
+      $("nameField").hidden = true;
+      $("passwordField").hidden = true;
+      $("confirmField").hidden = true;
+      $("otpField").hidden = false;
+      $("authLinks").hidden = true;
+      $("authDivider").hidden = true;
+      $("googleBtn").hidden = true;
+      $("authSubmit").textContent = "კოდის დადასტურება";
+
+      showMessage("SMS კოდი გამოგზავნილია.");
+      return;
+    }
+
+    if (authMode === "otp-verify") {
+      const token = $("authOtp").value.trim();
+
+      if (!token) throw new Error("შეიყვანე SMS კოდი.");
+
+      const result = await verifyPhoneOtp(identity, token);
+
+      if (authView === "register") {
+        showMessage("ტელეფონი დადასტურებულია. ანგარიში შექმნილია.");
+      } else if (authView === "login") {
+        showMessage("შესვლა წარმატებულია.");
+      } else {
+        authMode = "new-password";
+        $("authTitle").textContent = "ახალი პაროლი";
+        $("authDescription").textContent = "შექმენი ახალი უსაფრთხო პაროლი.";
+        $("otpField").hidden = true;
+        $("passwordField").hidden = false;
+        $("confirmField").hidden = false;
+        $("authSubmit").textContent = "პაროლის შეცვლა";
+        showMessage("ნომერი დადასტურებულია.");
+        return;
+      }
+
+      if (result.session) {
+        currentSession = result.session;
+        updateAccountUI();
+        setTimeout(closeAuth, 1000);
+      }
+
+      return;
+    }
+
+    if (authMode === "otp-send" || authMethod === "otp") {
+      await sendPhoneOtp(identity, false);
+
+      authMode = "otp-verify";
+      authView = "login";
+
+      $("authTabs").hidden = true;
+      $("methodTabs").hidden = true;
+      $("passwordField").hidden = true;
+      $("otpField").hidden = false;
+      $("authLinks").hidden = true;
+      $("authDivider").hidden = true;
+      $("googleBtn").hidden = true;
+      $("authTitle").textContent = "შეიყვანე SMS კოდი";
+      $("authDescription").textContent = "ერთჯერადი კოდი გამოგზავნილია შენს ნომერზე.";
+      $("authSubmit").textContent = "კოდის დადასტურება";
+
+      showMessage("SMS კოდი გამოგზავნილია.");
+      return;
+    }
+
+    if (authMode === "new-password") {
+      const password = $("authPassword").value;
+      const confirm = $("authConfirm").value;
+
+      if (password.length < 8) {
+        throw new Error("პაროლი მინიმუმ 8 სიმბოლოს უნდა შეიცავდეს.");
+      }
+
+      if (password !== confirm) {
+        throw new Error("პაროლები ერთმანეთს არ ემთხვევა.");
+      }
+
+      const { error } = await sb.auth.updateUser({ password });
+
+      if (error) throw error;
+
+      authMode = "normal";
+      showMessage("პაროლი წარმატებით შეიცვალა.");
+      return;
+    }
+
+    const password = $("authPassword").value;
+
+    if (password.length < 8) {
+      throw new Error("პაროლი მინიმუმ 8 სიმბოლოს უნდა შეიცავდეს.");
+    }
+
+    /* REGISTRATION */
+
+    if (authView === "register") {
+      if (password !== $("authConfirm").value) {
+        throw new Error("პაროლები ერთმანეთს არ ემთხვევა.");
+      }
+
+      const name = $("authName").value.trim();
+
+      if (!name) throw new Error("შეიყვანე სახელი და გვარი.");
+
+      if (authMethod === "phone") {
+        const { data, error } = await sb.auth.signUp({
+          phone: identity,
+          password,
+          options: {
+            data: { full_name: name }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          currentSession = data.session;
+          updateAccountUI();
+          showMessage("ანგარიში შეიქმნა.");
+        } else {
+          authMode = "otp-verify";
+          authView = "register";
+
+          $("authTabs").hidden = true;
+          $("methodTabs").hidden = true;
+          $("nameField").hidden = true;
+          $("passwordField").hidden = true;
+          $("confirmField").hidden = true;
+          $("otpField").hidden = false;
+          $("authLinks").hidden = true;
+          $("authDivider").hidden = true;
+          $("googleBtn").hidden = true;
+          $("authTitle").textContent = "დაადასტურე ტელეფონი";
+          $("authDescription").textContent = "შეიყვანე რეგისტრაციისას მიღებული SMS კოდი.";
+          $("authSubmit").textContent = "კოდის დადასტურება";
+
+          showMessage("დადასტურების კოდი გამოგზავნილია.");
+        }
+      } else {
+        const { data, error } = await sb.auth.signUp({
+          email: identity,
+          password,
+          options: {
+            data: { full_name: name },
+            emailRedirectTo: window.location.origin + window.location.pathname
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          currentSession = data.session;
+          updateAccountUI();
+        }
+
+        showMessage("რეგისტრაცია წარმატებულია. თუ ელფოსტის დადასტურება ჩართულია, შეამოწმე შენი ფოსტა.");
+      }
+
+      return;
+    }
+
+    /* LOGIN */
+
+    if (authMethod === "phone") {
+      const { data, error } = await sb.auth.signInWithPassword({
+        phone: identity,
+        password
+      });
+
+      if (error) throw error;
+      currentSession = data.session;
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: identity,
+        password
+      });
+
+      if (error) throw error;
+      currentSession = data.session;
+    }
+
+    updateAccountUI();
+    showMessage("შესვლა წარმატებულია.");
+    setTimeout(closeAuth, 900);
+
+  } catch (error) {
+    showMessage(error.message || "მოხდა შეცდომა. სცადე ხელახლა.", true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+/* GOOGLE LOGIN */
+
+$("googleBtn").onclick = async () => {
+  try {
+    requireSupabase();
+
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+};
+
+/* ACCOUNT SESSION */
+
+function updateAccountUI() {
+  const user = currentSession?.user;
+
+  $("accountLabel").textContent = user
+    ? (user.user_metadata?.full_name || "ჩემი ანგარიში")
+    : "ანგარიში";
+
+  if (!user) return;
+
+  const name = user.user_metadata?.full_name || "მომხმარებელი";
+  const contact = user.email || user.phone || "";
+
+  $("authContent").innerHTML = `
+    <div class="account-state">
+      <div class="account-avatar">${escapeHTML(name.trim().charAt(0).toUpperCase())}</div>
+      <h2>გამარჯობა, ${escapeHTML(name)}</h2>
+      <p>${escapeHTML(contact)}</p>
+      <button class="auth-submit" id="logoutBtn" type="button">ანგარიშიდან გასვლა</button>
+    </div>
+  `;
+
+  $("logoutBtn").onclick = async () => {
+    try {
+      const { error } = await sb.auth.signOut();
+
+      if (error) throw error;
+
+      currentSession = null;
+      $("accountLabel").textContent = "ანგარიში";
+      closeAuth();
+      toast("ანგარიშიდან გამოხვედი");
+      location.reload();
+    } catch (error) {
+      toast(error.message || "გასვლისას შეცდომა მოხდა");
+    }
+  };
+}
+
+function openAuth() {
+  $("authModal").classList.add("show");
+
+  if (currentSession?.user) {
+    updateAccountUI();
+  } else {
+    updateAuthUI();
+  }
+}
+
+function closeAuth() {
+  $("authModal").classList.remove("show");
+}
+
+$("accountBtn").onclick = openAuth;
+$("closeAuth").onclick = closeAuth;
+
+$("authModal").addEventListener("click", event => {
+  if (event.target === $("authModal")) closeAuth();
+});
+
+/* SESSION RESTORE AND PASSWORD RECOVERY */
+
+async function initAuth() {
+  if (!sb) return;
+
+  try {
+    const { data, error } = await sb.auth.getSession();
+
+    if (error) throw error;
+
+    currentSession = data.session;
+
+    if (currentSession) updateAccountUI();
+
+    sb.auth.onAuthStateChange((event, session) => {
+      currentSession = session;
+
+      if (session) updateAccountUI();
+
+      if (event === "PASSWORD_RECOVERY") {
+        openAuth();
+
+        $("authContent").innerHTML = `
+          <h2>ახალი პაროლი</h2>
+          <p class="auth-description">შექმენი ახალი პაროლი შენი ანგარიშისთვის.</p>
+          <form id="newPasswordForm">
+            <div class="field">
+              <label for="newPassword">ახალი პაროლი</label>
+              <input id="newPassword" type="password" minlength="8" required>
+            </div>
+            <div class="field">
+              <label for="newPasswordConfirm">გაიმეორე პაროლი</label>
+              <input id="newPasswordConfirm" type="password" minlength="8" required>
+            </div>
+            <button class="auth-submit" type="submit">პაროლის შეცვლა</button>
+          </form>
+        `;
+
+        $("newPasswordForm").onsubmit = async event => {
+          event.preventDefault();
+
+          const password1 = $("newPassword").value;
+          const password2 = $("newPasswordConfirm").value;
+
+          if (password1.length < 8) {
+            return toast("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს");
+          }
+
+          if (password1 !== password2) {
+            return toast("პაროლები არ ემთხვევა");
+          }
+
+          const { error } = await sb.auth.updateUser({ password: password1 });
+
+          if (error) {
+            toast(error.message);
+          } else {
+            toast("პაროლი შეიცვალა");
+            closeAuth();
+          }
+        };
+      }
+    });
+  } catch (error) {
+    console.error("Supabase session error:", error);
+  }
+}
+
+initAuth();
+
+/* PRODUCT SEARCH */
+
+const searchPanel = $("searchPanel");
+const searchBackdrop = $("searchBackdrop");
+const searchInput = $("searchInput");
+const searchResults = $("searchResults");
+
+function openSearch() {
+  searchPanel.classList.add("show");
+  searchBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => searchInput.focus(), 100);
+  renderSearchResults("");
+}
+
+function closeSearch() {
+  searchPanel.classList.remove("show");
+  searchBackdrop.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function renderSearchResults(query) {
+  const term = query.trim().toLocaleLowerCase("ka");
+  const products = [...document.querySelectorAll("[data-product]")];
+
+  const matches = products.filter(product => {
+    const text = [
+      product.dataset.name || "",
+      product.dataset.keywords || "",
+      product.innerText || ""
+    ].join(" ").toLocaleLowerCase("ka");
+
+    return !term || text.includes(term);
+  });
+
+  if (!matches.length) {
+    searchResults.innerHTML =
+      '<div class="search-empty">შესაბამისი პროდუქტი ვერ მოიძებნა.<br>სცადე სხვა საძიებო სიტყვა.</div>';
+    return;
+  }
+
+  searchResults.innerHTML = matches.map((product, index) => {
+    const name = product.dataset.name || "პროდუქტი";
+    const category = product.querySelector(".product-category")?.textContent || "";
+    const price = product.querySelector(".product-price")?.textContent || "";
+
+    return `
+      <button class="search-result" type="button" data-search-index="${index}">
+        <span class="search-result-media" aria-hidden="true"></span>
+        <span>
+          <strong>${escapeHTML(name)}</strong>
+          <small>${escapeHTML(category)}</small>
+        </span>
+        <em>${escapeHTML(price)}</em>
+      </button>
+    `;
+  }).join("");
+
+  searchResults.querySelectorAll("[data-search-index]").forEach((button, index) => {
+    button.onclick = () => {
+      matches[index].scrollIntoView({ behavior: "smooth", block: "center" });
+      closeSearch();
+      searchInput.value = "";
+    };
+  });
+}
+
+$("searchBtn").onclick = openSearch;
+$("closeSearch").onclick = closeSearch;
+searchBackdrop.onclick = closeSearch;
+
+searchInput.addEventListener("input", event => {
+  renderSearchResults(event.target.value);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeSearch();
+    closeCart();
+    $("chatWindow").classList.remove("show");
+    $("mobileMenu")?.remove();
+  }
+
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openSearch();
+  }
+});
+
+/* LIVE CHAT */
+
+$("chatLauncher").onclick = () => {
+  const isOpen = $("chatWindow").classList.toggle("show");
+  $("chatLauncher").setAttribute("aria-expanded", String(isOpen));
+};
+
+$("chatClose").onclick = () => {
+  $("chatWindow").classList.remove("show");
+  $("chatLauncher").setAttribute("aria-expanded", "false");
+};
+
+$("chatForm").onsubmit = event => {
+  event.preventDefault();
+
+  const value = $("chatMessage").value.trim();
+  if (!value) return;
+
+  toast("ჩატი ჯერ არ არის დაკავშირებული ოპერატორთან");
+  $("chatMessage").value = "";
+};
+
+/* MOBILE MENU */
+
+$("mobileToggle").onclick = () => {
+  const existing = document.getElementById("mobileMenu");
+
+  if (existing) {
+    existing.remove();
+    $("mobileToggle").setAttribute("aria-expanded", "false");
+    return;
+  }
+
+  const menu = document.createElement("div");
+  menu.id = "mobileMenu";
+
+  menu.style.cssText = `
+    position:fixed;
+    top:66px;
+    left:12px;
+    right:12px;
+    z-index:39;
+    padding:22px;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid #eee;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    display:grid;
+    gap:20px;
+    font-size:12px;
+  `;
+
+  menu.innerHTML = `
+    <a href="#products">პროდუქცია</a>
+    <a href="#story">ჩვენ შესახებ</a>
+    <a href="#journal">ბლოგი</a>
+    <a href="#delivery">მიწოდება</a>
+  `;
+
+  document.body.appendChild(menu);
+  $("mobileToggle").setAttribute("aria-expanded", "true");
+
+  menu.querySelectorAll("a").forEach(link => {
+    link.onclick = () => {
+      menu.remove();
+      $("mobileToggle").setAttribute("aria-expanded", "false");
+    };
+  });
+
+  document.addEventListener("click", function closeMobileMenu(event) {
+    if (!menu.contains(event.target) && !$("mobileToggle").contains(event.target)) {
+      menu.remove();
+      $("mobileToggle").setAttribute("aria-expanded", "false");
+      document.removeEventListener("click", closeMobileMenu);
+    }
+  });
+};
+
+/* NEWSLETTER */
+
+$("newsletterForm").onsubmit = event => {
+  event.preventDefault();
+  toast("მადლობა! გამოწერის სერვისი მალე გააქტიურდება.");
+  event.target.reset();
+};
+
+/* INITIALIZE */
+
+updateAuthUI();
+
+/* SCROLL REVEALS — kept inside a valid script element */
+
+(() => {
+  const revealItems = document.querySelectorAll(".scroll-reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach(element => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -45px 0px"
+  });
+
+  revealItems.forEach(element => observer.observe(element));
+})();
+</script>
 
 </body>
 </html>
