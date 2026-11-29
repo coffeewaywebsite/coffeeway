@@ -9,11 +9,21 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+@font-face {
+  font-family: "BPG LE Studio 02";
+  src: local("BPG LE Studio 02"),
+       url("./assets/fonts/BPG-LE-Studio-02.woff2") format("woff2"),
+       url("./assets/fonts/BPG-LE-Studio-02.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --white: #fff;
   --ink: #20231f;
@@ -24,13 +34,13 @@
   --surface: #fafbf9;
   --radius: 28px;
   --small-radius: 18px;
-  --font: "Noto Sans Georgian", sans-serif;
+  --font: "BPG LE Studio 02", sans-serif;
   --latin: "Manrope", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
 body {
   background: var(--white);
@@ -55,7 +65,7 @@ img { display: block; max-width: 100%; }
 
 .nav-wrap {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 30;
   padding: 14px 20px 0;
   pointer-events: none;
@@ -145,7 +155,315 @@ img { display: block; max-width: 100%; }
   font: 700 9px var(--latin);
 }
 
+
 .mobile-toggle { display: none; }
+
+/* FULL-WIDTH LIQUID LINE */
+.liquid-line {
+  position: relative;
+  z-index: 31;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 48px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #26382d;
+  color: rgba(255,255,255,.94);
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.liquid-track {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: max-content;
+  white-space: nowrap;
+  animation: liquidMove 32s linear infinite;
+  padding: 3px 0 0 24px;
+  transform: translateY(2px);
+  font: 700 9px var(--latin);
+  letter-spacing: 2.4px;
+}
+.liquid-track span { display: inline-flex; align-items: center; gap: 34px; }
+.liquid-track i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b5c4b5;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+@keyframes liquidMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SEARCH PANEL */
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: rgba(24,30,25,.18);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .22s;
+}
+.search-backdrop.show { opacity: 1; visibility: visible; }
+.search-panel {
+  position: fixed;
+  z-index: 39;
+  top: 92px;
+  left: 50%;
+  transform: translate(-50%,-10px);
+  width: min(760px, calc(100% - 32px));
+  max-height: min(76vh, 680px);
+  overflow: hidden;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(228,231,225,.95);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(25,35,25,.14);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  backdrop-filter: blur(24px);
+}
+.search-panel.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%,0);
+}
+.search-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 25px;
+  border-bottom: 1px solid var(--line);
+}
+.search-top svg {
+  width: 21px; height: 21px; flex: 0 0 auto;
+  fill: none; stroke: #657064; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.search-input {
+  flex: 1; min-width: 0; border: 0; outline: 0;
+  background: transparent; color: var(--ink);
+  font-size: 15px; padding: 7px 0;
+}
+.search-input::placeholder { color: #a0a69d; }
+.search-close {
+  border: 0; border-radius: 50%; width: 36px; height: 36px;
+  background: #f0f2ee; color: #4c554b; font-size: 20px;
+}
+.search-caption {
+  padding: 18px 25px 10px;
+  color: #90978d;
+  font: 700 9px var(--latin);
+  letter-spacing: 1.8px;
+}
+.search-results {
+  padding: 0 14px 16px;
+  overflow-y: auto;
+  max-height: calc(min(76vh, 680px) - 115px);
+}
+.search-result {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  border-radius: 17px;
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  transition: background .18s;
+}
+.search-result:hover { background: #f4f6f2; }
+.search-result img {
+  width: 62px; height: 66px; object-fit: cover;
+  border-radius: 12px; background: #f1f3ef;
+}
+.search-result strong { display: block; font-size: 12px; font-weight: 600; }
+.search-result small {
+  display: block; margin-top: 6px; color: #8b9288;
+  font-size: 9px; line-height: 1.6;
+}
+.search-result em {
+  font: 700 11px var(--latin); color: #354b3c; font-style: normal;
+  white-space: nowrap;
+}
+.search-empty {
+  padding: 35px 18px 42px;
+  color: #858d82; text-align: center;
+  font-size: 11px; line-height: 2;
+}
+
+/* JOURNAL + DELIVERY */
+.journal-delivery { padding: 80px 0 95px; }
+.journal-delivery-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.55fr) minmax(280px,.8fr);
+  gap: 48px;
+  align-items: start;
+}
+.journal-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+.journal-card { min-width: 0; }
+.journal-card:first-child { grid-column: 1 / -1; }
+.journal-image {
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f3f5f1;
+}
+.journal-card:first-child .journal-image { aspect-ratio: 2.15 / 1; }
+.journal-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s;
+}
+.journal-card:hover .journal-image img { transform: scale(1.035); }
+.journal-copy { padding: 15px 2px 8px; }
+.journal-copy small {
+  color: #879184; font: 700 9px var(--latin);
+  letter-spacing: 1.5px;
+}
+.journal-copy h3 {
+  margin-top: 8px; font-size: 15px; line-height: 1.7; font-weight: 600;
+}
+.journal-copy p {
+  margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.9;
+}
+.delivery-panel {
+  padding: 28px;
+  border-radius: 26px;
+  background: #f4f6f2;
+}
+.delivery-panel h3 { font-size: 21px; font-weight: 600; }
+.delivery-panel > p {
+  margin-top: 10px; color: #788075; font-size: 10px; line-height: 2;
+}
+.delivery-row {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(60,75,60,.12);
+}
+.delivery-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.delivery-row strong { display: block; font-size: 12px; font-weight: 600; }
+.delivery-row span {
+  display: block; margin-top: 6px; color: #7e867b;
+  font-size: 9px; line-height: 1.8;
+}
+.delivery-note {
+  margin-top: 20px; padding: 12px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.72); color: #747d72;
+  font-size: 9px; line-height: 1.8;
+}
+
+/* FULL-WIDTH NEWSLETTER */
+.newsletter {
+  width: 100vw;
+  margin: 10px 0 80px calc(50% - 50vw);
+  padding: 0;
+  background: #f1f4ef;
+  border-radius: 0;
+  display: block;
+}
+.newsletter-inner {
+  width: min(1320px, calc(100% - 64px));
+  min-height: 250px;
+  margin: auto;
+  padding: 55px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+.newsletter .eyebrow { margin-bottom: 18px; }
+.newsletter h2 {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.newsletter p {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #737b71;
+}
+.newsletter-form {
+  width: min(420px, 100%);
+  display: flex;
+  background: white;
+  padding: 6px;
+  border-radius: 40px;
+  border: 1px solid #e4e9e1;
+}
+.newsletter-form input {
+  flex: 1; min-width: 0; border: 0; outline: 0;
+  padding: 0 17px; background: transparent; font-size: 11px;
+}
+.newsletter-form button {
+  border: 0; background: #26382d; color: white;
+  padding: 14px 22px; border-radius: 30px; font-size: 10px;
+}
+
+/* LIVE CHAT */
+.chat-launcher {
+  position: fixed; right: 25px; bottom: 25px; z-index: 80;
+  height: 54px; padding: 0 21px; border: 0; border-radius: 40px;
+  background: #26382d; color: #fff;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 10px 32px rgba(28,48,33,.22);
+  font-size: 11px; font-weight: 600;
+  transition: transform .2s, background .2s;
+}
+.chat-launcher:hover { transform: translateY(-2px); background: #1e2d23; }
+.chat-launcher svg {
+  width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.chat-window {
+  position: fixed; right: 25px; bottom: 91px; z-index: 81;
+  width: min(360px, calc(100% - 30px)); overflow: hidden;
+  background: #fff; border: 1px solid #e8ebe5; border-radius: 24px;
+  box-shadow: 0 20px 65px rgba(25,35,25,.16);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: .22s;
+}
+.chat-window.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.chat-head {
+  padding: 19px 20px; background: #26382d; color: #fff;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chat-head strong { display: block; font-size: 12px; }
+.chat-head small { display: block; margin-top: 5px; color: #c4d0c5; font-size: 9px; }
+.chat-close {
+  width: 31px; height: 31px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.14); color: #fff; font-size: 19px;
+}
+.chat-body { padding: 20px; }
+.chat-intro {
+  padding: 14px; border-radius: 15px; background: #f4f6f2;
+  color: #697366; font-size: 10px; line-height: 1.9;
+}
+.chat-form { display: flex; gap: 8px; margin-top: 14px; }
+.chat-form input {
+  flex: 1; min-width: 0; height: 43px; padding: 0 13px;
+  border: 1px solid #e7ebe4; border-radius: 13px; outline: 0;
+  font-size: 10px;
+}
+.chat-form button {
+  width: 44px; height: 43px; border: 0; border-radius: 13px;
+  background: #26382d; color: #fff; font-size: 17px;
+}
+.chat-foot {
+  padding: 0 20px 18px; color: #9aa197;
+  font-size: 8px; line-height: 1.7;
+}
 
 /* HERO */
 
@@ -231,50 +549,47 @@ img { display: block; max-width: 100%; }
   object-position: center;
 }
 
-/* INTRO */
 
-.intro {
-  padding: 55px 0 65px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 25px;
+/* USER-OWNED MEDIA SLOTS — intentionally empty until photos are supplied */
+.media-empty {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f5f6f2 0%, #ecefe9 100%);
 }
-
-.intro-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 10px 20px;
-  border-right: 1px solid var(--line);
+.media-empty::after {
+  content: "COFFEEWAY / VISUAL SPACE";
+  position: absolute; left: 22px; bottom: 18px;
+  color: rgba(67,82,68,.35); font: 700 8px var(--latin);
+  letter-spacing: 2px;
 }
+.hero-image.media-empty { min-height: 590px; }
+.product-photo.media-empty { min-height: 260px; }
+.story-image.media-empty { min-height: 440px; border-radius: 28px; }
+.journal-image.media-empty { min-height: 180px; }
+.cart-item-media { width: 58px; height: 58px; border-radius: 10px; background: #f0f2ed; flex: 0 0 auto; }
+.search-result-media { width: 62px; height: 66px; border-radius: 12px; background: #f0f2ed; flex: 0 0 auto; }
 
-.intro-item:first-child { padding-left: 0; }
-.intro-item:last-child { border: 0; }
-
-.intro-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--green-light);
-  display: grid;
-  place-items: center;
-  color: var(--green);
-  font: 600 12px var(--latin);
-  flex-shrink: 0;
+/* A more intentional scroll experience */
+.scroll-reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.scroll-story {
+  width: 100vw; margin: 28px 0 45px calc(50% - 50vw);
+  min-height: 430px; padding: 76px max(32px, calc((100vw - 1320px)/2));
+  background: #202d25; color: #f5f6f2; overflow: hidden; position: relative;
+  display: flex; align-items: center;
 }
-
-.intro-item strong {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
+.scroll-story::before {
+  content: "01"; position: absolute; right: 8%; top: 12%;
+  font: 800 clamp(150px, 24vw, 340px)/1 var(--latin);
+  letter-spacing: -.09em; color: rgba(255,255,255,.045);
 }
-
-.intro-item small {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 9px;
-}
+.scroll-story-inner { position: relative; z-index: 1; max-width: 740px; }
+.scroll-story .eyebrow { color: #b6c4b7; margin-bottom: 24px; }
+.scroll-story h2 { max-width: 720px; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.28; font-weight: 500; letter-spacing: -2px; }
+.scroll-story p { max-width: 440px; margin-top: 22px; color: rgba(245,246,242,.66); font-size: 12px; line-height: 2.1; }
+.scroll-story .story-index { margin-top: 42px; display: flex; gap: 12px; align-items: center; color: #c6d0c6; font: 700 9px var(--latin); letter-spacing: 2px; }
+.scroll-story .story-index::before { content: ""; width: 42px; height: 1px; background: #a9b9aa; }
+@media (prefers-reduced-motion: reduce) { .scroll-reveal { opacity: 1; transform: none; transition: none; } .liquid-track { animation: none; } }
 
 /* SECTION */
 
@@ -505,59 +820,6 @@ img { display: block; max-width: 100%; }
   color: var(--muted);
   font-size: 9px;
   margin-top: 6px;
-}
-
-/* NEWSLETTER */
-
-.newsletter {
-  margin: 10px 0 80px;
-  padding: 55px 7%;
-  background: #f5f7f3;
-  border-radius: 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-}
-
-.newsletter h2 {
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-
-.newsletter p {
-  margin-top: 9px;
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.newsletter-form {
-  width: min(390px, 100%);
-  display: flex;
-  background: white;
-  padding: 5px;
-  border-radius: 40px;
-  border: 1px solid #eceee9;
-}
-
-.newsletter-form input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  padding: 0 15px;
-  background: transparent;
-  font-size: 10px;
-}
-
-.newsletter-form button {
-  border: 0;
-  background: var(--green);
-  color: white;
-  padding: 13px 19px;
-  border-radius: 30px;
-  font-size: 9px;
 }
 
 /* FOOTER */
@@ -1004,8 +1266,9 @@ img { display: block; max-width: 100%; }
   .hero-card { min-height: 480px; }
   .hero-content { padding-left: 7%; }
   .hero-image { min-height: 480px; }
-  .feature { gap: 35px; }
   .story-content { padding: 45px 8%; }
+  .journal-delivery-grid { grid-template-columns: 1fr; gap: 35px; }
+  .delivery-panel { max-width: none; }
 }
 
 @media(max-width: 620px) {
@@ -1023,8 +1286,9 @@ img { display: block; max-width: 100%; }
   .hero h1 { font-size: 44px; }
   .hero-description { font-size: 10px; }
   .hero-image { min-height: 310px; }
-  .intro { grid-template-columns: 1fr; gap: 10px; padding: 30px 0; }
-  .intro-item { border: 0; padding: 9px 0; }
+  .hero-image.media-empty { min-height: 310px; }
+  .product-photo.media-empty { min-height: 210px; }
+  .story-image.media-empty { min-height: 260px; }
   .section { padding: 48px 0 60px; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .products { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
@@ -1035,10 +1299,24 @@ img { display: block; max-width: 100%; }
   .story { grid-template-columns: 1fr; border-radius: 25px; }
   .story-image { min-height: 280px; }
   .story-content { padding: 40px 25px 45px; }
-  .feature { grid-template-columns: 1fr; gap: 30px; padding: 65px 0; }
-  .feature-image { border-radius: 24px; }
-  .newsletter { margin-bottom: 55px; padding: 35px 22px; flex-direction: column; align-items: flex-start; border-radius: 24px; }
+  .journal-delivery { padding: 55px 0 65px; }
+  .journal-list { grid-template-columns: 1fr; }
+  .journal-card:first-child { grid-column: auto; }
+  .journal-card:first-child .journal-image,
+  .journal-image { aspect-ratio: 1.45 / 1; }
+  .newsletter { margin: 0 0 55px calc(50% - 50vw); }
+  .newsletter-inner {
+    width: calc(100% - 40px); min-height: 0; padding: 42px 0;
+    flex-direction: column; align-items: flex-start;
+  }
   .newsletter-form { width: 100%; }
+  .search-panel { top: 76px; border-radius: 22px; }
+  .search-top { padding: 17px 18px; }
+  .search-results { padding: 0 9px 12px; }
+  .search-result { grid-template-columns: 54px 1fr auto; gap: 11px; }
+  .search-result img { width: 54px; height: 58px; }
+  .chat-launcher { right: 15px; bottom: 15px; height: 50px; }
+  .chat-window { right: 15px; bottom: 76px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 15px; }
   .footer-about { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; gap: 10px; }
@@ -1046,6 +1324,12 @@ img { display: block; max-width: 100%; }
   .drawer { border-radius: 23px 0 0 23px; padding: 22px 17px; }
 }
 
+@media(max-width: 420px) {
+  .newsletter h2 { font-size: 23px; }
+  .search-result em { font-size: 9px; }
+  .liquid-line { min-height: 43px; }
+  .liquid-track { font-size: 8px; }
+}
 @media(max-width: 360px) {
   .products { grid-template-columns: 1fr; }
 }
@@ -1054,6 +1338,14 @@ img { display: block; max-width: 100%; }
 
 <body>
 
+<div class="liquid-line" aria-label="COFFEEWAY liquid line">
+  <div class="liquid-track" aria-hidden="true">
+    <span>COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i></span>
+    <span>COFFEE, YOUR WAY <i></i> PORTABLE COFFEE <i></i> A BETTER DAILY RITUAL <i></i> COFFEEWAY <i></i></span>
+  </div>
+</div>
+
+
 <header class="nav-wrap">
   <nav class="nav">
     <a class="logo latin" href="#">COFFEE<span>WAY</span></a>
@@ -1061,7 +1353,8 @@ img { display: block; max-width: 100%; }
     <div class="nav-links">
       <a href="#products">პროდუქცია</a>
       <a href="#story">ჩვენ შესახებ</a>
-      <a href="#experience">გამოცდილება</a>
+      <a href="#journal">ბლოგი</a>
+      <a href="#delivery">მიწოდება</a>
     </div>
 
     <div class="nav-actions">
@@ -1086,6 +1379,21 @@ img { display: block; max-width: 100%; }
   </nav>
 </header>
 
+
+
+<div class="search-backdrop" id="searchBackdrop"></div>
+<section class="search-panel" id="searchPanel" aria-label="პროდუქტის ძიება">
+  <div class="search-top">
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    <input class="search-input" id="searchInput" type="search" placeholder="რას ეძებ?" autocomplete="off">
+    <button class="search-close" id="closeSearch" aria-label="ძიების დახურვა">×</button>
+  </div>
+  <div class="search-caption">პროდუქტების ძიება</div>
+  <div class="search-results" id="searchResults">
+    <div class="search-empty">დაიწყე აკრეფა პროდუქტის მოსაძებნად.</div>
+  </div>
+</section>
+
 <main>
   <section class="page hero">
     <div class="hero-card">
@@ -1098,28 +1406,21 @@ img { display: block; max-width: 100%; }
         </p>
         <a class="button" href="#products">აღმოაჩინე კოლექცია</a>
       </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=90" alt="ყავის მომზადების რიტუალი">
-      </div>
+      <div class="hero-image media-empty" aria-label="ფოტოს ადგილი — დაამატე საკუთარი ფოტო"></div>
     </div>
   </section>
 
-  <section class="page intro">
-    <div class="intro-item">
-      <div class="intro-icon">01</div>
-      <div><strong>გააზრებული დიზაინი</strong><small>ფორმა და ფუნქცია ერთ სივრცეში</small></div>
-    </div>
-    <div class="intro-item">
-      <div class="intro-icon">02</div>
-      <div><strong>ყავის ახალი გამოცდილება</strong><small>შენი რიტუალი შენს პირობებზე</small></div>
-    </div>
-    <div class="intro-item">
-      <div class="intro-icon">03</div>
-      <div><strong>შერჩეული კოლექცია</strong><small>პროდუქტები, რომლებსაც აქვს აზრი</small></div>
+  <section class="scroll-story scroll-reveal" aria-label="COFFEEWAY brand statement">
+    <div class="scroll-story-inner">
+      <div class="eyebrow latin">NOT JUST COFFEE. YOUR OWN WAY.</div>
+      <h2>შენი დღე იცვლება.
+        <br>ყავის რიტუალი შენთან რჩება.</h2>
+      <p>ერთი პატარა მოწყობილობა, თავისუფლება აირჩიო ადგილი და დრო. COFFEEWAY გაძლევს საშუალებას, შენი ყავის გამოცდილება შენს წესებზე ააწყო.</p>
+      <div class="story-index">THE WAY YOU MOVE · 01 / 03</div>
     </div>
   </section>
 
-  <section class="page section" id="products">
+  <section class="scroll-reveal page section" id="products">
     <div class="section-heading">
       <div>
         <div class="eyebrow">THE COLLECTION</div>
@@ -1129,10 +1430,8 @@ img { display: block; max-width: 100%; }
     </div>
 
     <div class="products">
-      <article class="product">
-        <div class="product-photo">
-          <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=900&q=85" alt="პორტატული ყავის აპარატი">
-          <span class="product-label">FEATURED</span>
+      <article class="product" data-product data-name="OutIn Nano" data-keywords="outin nano პორტატული ესპრესო ყავის აპარატი portable espresso">
+        <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი"><span class="product-label">FEATURED</span>
           <button class="fav-button" data-fav="outin" aria-label="რჩეულებში დამატება">
             <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg>
           </button>
@@ -1147,10 +1446,8 @@ img { display: block; max-width: 100%; }
         </div>
       </article>
 
-      <article class="product">
-        <div class="product-photo">
-          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="ყავის აქსესუარები">
-          <span class="product-label">COMING SOON</span>
+      <article class="product" data-product data-name="ყავის აქსესუარები" data-keywords="ყავის აქსესუარები accessories coffee">
+        <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი"><span class="product-label">COMING SOON</span>
         </div>
         <div class="product-details">
           <div class="product-category">COFFEE ACCESSORIES</div>
@@ -1159,10 +1456,8 @@ img { display: block; max-width: 100%; }
         </div>
       </article>
 
-      <article class="product">
-        <div class="product-photo">
-          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" alt="ყავის მარცვლები">
-          <span class="product-label">COMING SOON</span>
+      <article class="product" data-product data-name="სპეციალური ყავა" data-keywords="ყავა specialty coffee მარცვლები">
+        <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი"><span class="product-label">COMING SOON</span>
         </div>
         <div class="product-details">
           <div class="product-category">SPECIALTY COFFEE</div>
@@ -1173,11 +1468,9 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <section class="page" id="story">
+  <section class="scroll-reveal page" id="story">
     <div class="story">
-      <div class="story-image">
-        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="ყავის კულტურა">
-      </div>
+      <div class="story-image media-empty" aria-label="ფოტოს ადგილი — დაამატე საკუთარი ფოტო"></div>
       <div class="story-content">
         <div class="eyebrow">THE COFFEEWAY IDEA</div>
         <h2>ყავა პატარა რიტუალია, რომელიც დიდ განსხვავებას ქმნის.</h2>
@@ -1186,33 +1479,72 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <section class="page feature" id="experience">
-    <div class="feature-image">
-      <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1000&q=85" alt="ესპრესო">
-    </div>
-    <div class="feature-content">
-      <div class="eyebrow">MEET OUTIN NANO</div>
-      <h2>ესპრესო, შენს ყოველდღიურ რიტმში.</h2>
-      <p>OutIn Nano პორტატული ელექტრო ესპრესოს აპარატია. მას შეუძლია წყლის გაცხელება და ესპრესოს მომზადება. თავსებადია დაფქულ ყავასთან და Nespresso Original-ის ტიპის კაფსულებთან.</p>
-      <div class="specs">
-        <div class="spec"><strong>20 bar</strong><span>მწარმოებლის მითითებული წნევა</span></div>
-        <div class="spec"><strong>USB-C</strong><span>დამუხტვა</span></div>
-        <div class="spec"><strong>2 in 1</strong><span>ყავის ორი ფორმატი</span></div>
-        <div class="spec"><strong>Portable</strong><span>მარტივი გადაადგილება</span></div>
+  <section class="scroll-reveal page journal-delivery" id="journal">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">THE COFFEEWAY JOURNAL</div>
+        <h2>ყავის ამბები და გზამკვლევები.</h2>
       </div>
+      <p>აღმოაჩინე ყავის კულტურა, მომზადების მეთოდები და პატარა დეტალები, რომლებიც ყოველდღიურ რიტუალს ქმნის.</p>
+    </div>
+
+    <div class="journal-delivery-grid">
+      <div class="journal-list">
+        <article class="journal-card">
+          <div class="journal-image media-empty" aria-label="ბლოგის ფოტოს ადგილი"></div>
+          <div class="journal-copy">
+            <small>COFFEE CULTURE · 01</small>
+            <h3>კარგი ყავა იქ იწყება, სადაც შენი დღე იწყება.</h3>
+            <p>როგორ იქცევა ერთი ფინჯანი ყოველდღიურ რიტუალად — სახლში, გზაში თუ მოგზაურობისას.</p>
+          </div>
+        </article>
+        <article class="journal-card">
+          <div class="journal-image media-empty" aria-label="ბლოგის ფოტოს ადგილი"></div>
+          <div class="journal-copy">
+            <small>BREW GUIDE · 02</small>
+            <h3>ესპრესო: მოკლე, ინტენსიური, გამორჩეული.</h3>
+            <p>გაიცანი ესპრესოს მომზადების ძირითადი პრინციპები.</p>
+          </div>
+        </article>
+        <article class="journal-card">
+          <div class="journal-image media-empty" aria-label="ბლოგის ფოტოს ადგილი"></div>
+          <div class="journal-copy">
+            <small>THE DETAILS · 03</small>
+            <h3>მარცვლიდან ფინჯნამდე.</h3>
+            <p>არომატი, დაფქვის ხარისხი და სხვა დეტალები, რომლებიც გემოზე მოქმედებს.</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="delivery-panel" id="delivery">
+        <div class="eyebrow">DELIVERY INFORMATION</div>
+        <h3>მიწოდების პირობები.</h3>
+        <p>აქ ნახავ შეკვეთის მიღებასთან და მიწოდებასთან დაკავშირებულ ინფორმაციას.</p>
+        <div class="delivery-row">
+          <strong>თბილისი</strong>
+          <span>მიწოდების ტარიფი და ვადები მალე გამოქვეყნდება.</span>
+        </div>
+        <div class="delivery-row">
+          <strong>საქართველოს რეგიონები</strong>
+          <span>მიწოდების ტარიფი და ვადები მალე გამოქვეყნდება.</span>
+        </div>
+        <div class="delivery-note">ზუსტი პირობები გამოქვეყნდება შეკვეთების მიღების დაწყებამდე.</div>
+      </aside>
     </div>
   </section>
 
-  <section class="page newsletter">
-    <div>
-      <div class="eyebrow">STAY CONNECTED</div>
-      <h2>იყავი COFFEEWAY-ის სამყაროში.</h2>
-      <p>მიიღე სიახლეები ახალი პროდუქტებისა და კოლექციების შესახებ.</p>
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner">
+      <div>
+        <div class="eyebrow">STAY CONNECTED</div>
+        <h2>იყავი COFFEEWAY-ის სამყაროში.</h2>
+        <p>მიიღე სიახლეები ახალი პროდუქტებისა და კოლექციების შესახებ.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="ელფოსტის მისამართი" required>
+        <button type="submit">გამოწერა</button>
+      </form>
     </div>
-    <form class="newsletter-form" id="newsletterForm">
-      <input type="email" placeholder="ელფოსტის მისამართი" required>
-      <button type="submit">გამოწერა</button>
-    </form>
   </section>
 </main>
 
@@ -1231,7 +1563,8 @@ img { display: block; max-width: 100%; }
     <div class="footer-column">
       <h4>INFORMATION</h4>
       <a href="#story">ჩვენ შესახებ</a>
-      <a href="#experience">პროდუქტის შესახებ</a>
+      <a href="#journal">ბლოგი</a>
+      <a href="#delivery">მიწოდების პირობები</a>
       <a href="#footer">კონფიდენციალურობა</a>
     </div>
     <div class="footer-column">
@@ -1334,6 +1667,28 @@ img { display: block; max-width: 100%; }
   </section>
 </div>
 
+<section class="chat-window" id="chatWindow" aria-label="COFFEEWAY Live Chat">
+  <div class="chat-head">
+    <div>
+      <strong>COFFEEWAY Support</strong>
+      <small>მოგესალმებით ჩვენს ჩატში</small>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="ჩატის დახურვა">×</button>
+  </div>
+  <div class="chat-body">
+    <div class="chat-intro">გამარჯობა! რით შეგვიძლია დაგეხმაროთ? ჩატის ოპერატორთან დაკავშირება გააქტიურდება, როცა საიტს შეტყობინებების სისტემას მივაბამთ.</div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatMessage" type="text" placeholder="დაწერე შეტყობინება..." autocomplete="off" required>
+      <button type="submit" aria-label="გაგზავნა">+</button>
+    </form>
+  </div>
+  <div class="chat-foot">სატესტო ჩატის ინტერფეისი · ოპერატორთან რეალური მიწოდება ჯერ არ არის ჩართული.</div>
+</section>
+<button class="chat-launcher" id="chatLauncher" aria-label="Live Chat-ის გახსნა">
+  <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+  <span>Live Chat</span>
+</button>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1402,7 +1757,6 @@ const PRODUCT = {
   id: "outin",
   name: "OutIn Nano",
   price: 499,
-  image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=500&q=80"
 };
 
 let cart = JSON.parse(localStorage.getItem("cw_cart") || "[]");
@@ -1448,7 +1802,7 @@ function renderCart() {
 
   $("cartItems").innerHTML = cart.map(item => `
     <div class="cart-item">
-      <img src="${item.image}" alt="${item.name}">
+      <div class="cart-item-media" aria-hidden="true"></div>
       <div>
         <h4>${item.name}</h4>
         <p>${item.price} ₾</p>
@@ -1999,18 +2353,96 @@ async function initAuth() {
 initAuth();
 
 /* ==========================================================
-   SEARCH / MOBILE MENU / NEWSLETTER
+   PRODUCT SEARCH — LIVE DROPDOWN
 ========================================================== */
 
-$("searchBtn").onclick = () => {
-  const term = prompt("რას ეძებ COFFEEWAY-ში?");
-  if (!term) return;
-  if ("outin nano პორტატული ესპრესო".includes(term.toLowerCase())) {
-    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-  } else {
-    toast("პროდუქტი ვერ მოიძებნა");
+const searchPanel = $("searchPanel");
+const searchBackdrop = $("searchBackdrop");
+const searchInput = $("searchInput");
+const searchResults = $("searchResults");
+
+function openSearch() {
+  searchPanel.classList.add("show");
+  searchBackdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => searchInput.focus(), 100);
+  renderSearchResults("");
+}
+
+function closeSearch() {
+  searchPanel.classList.remove("show");
+  searchBackdrop.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function renderSearchResults(query) {
+  const term = query.trim().toLocaleLowerCase("ka");
+  const products = [...document.querySelectorAll("[data-product]")];
+  const matches = products.filter(product => {
+    const text = [
+      product.dataset.name || "",
+      product.dataset.keywords || "",
+      product.innerText || ""
+    ].join(" ").toLocaleLowerCase("ka");
+    return !term || text.includes(term);
+  });
+
+  if (!matches.length) {
+    searchResults.innerHTML = '<div class="search-empty">შესაბამისი პროდუქტი ვერ მოიძებნა.<br>სცადე სხვა საძიებო სიტყვა.</div>';
+    return;
   }
+
+  searchResults.innerHTML = matches.map((product, index) => {
+    const name = product.dataset.name || "პროდუქტი";
+    const category = product.querySelector(".product-category")?.textContent || "";
+    const price = product.querySelector(".product-price")?.textContent || "";
+    return `
+      <button class="search-result" type="button" data-search-index="${index}">
+        <span class="search-result-media" aria-hidden="true"></span>
+        <span><strong>${name}</strong><small>${category}</small></span>
+        <em>${price}</em>
+      </button>
+    `;
+  }).join("");
+
+  searchResults.querySelectorAll("[data-search-index]").forEach((button, index) => {
+    button.onclick = () => {
+      matches[index].scrollIntoView({ behavior: "smooth", block: "center" });
+      closeSearch();
+      searchInput.value = "";
+    };
+  });
+}
+
+$("searchBtn").onclick = openSearch;
+$("closeSearch").onclick = closeSearch;
+searchBackdrop.onclick = closeSearch;
+searchInput.addEventListener("input", event => renderSearchResults(event.target.value));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeSearch();
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openSearch();
+  }
+});
+
+/* ==========================================================
+   LIVE CHAT INTERFACE
+========================================================== */
+
+$("chatLauncher").onclick = () => $("chatWindow").classList.toggle("show");
+$("chatClose").onclick = () => $("chatWindow").classList.remove("show");
+$("chatForm").onsubmit = event => {
+  event.preventDefault();
+  const value = $("chatMessage").value.trim();
+  if (!value) return;
+  toast("ჩატი ჯერ არ არის დაკავშირებული ოპერატორთან");
+  $("chatMessage").value = "";
 };
+
+/* ==========================================================
+   MOBILE MENU / NEWSLETTER
+========================================================== */
 
 $("mobileToggle").onclick = () => {
   const existing = document.getElementById("mobileMenu");
@@ -2031,7 +2463,8 @@ $("mobileToggle").onclick = () => {
   menu.innerHTML = `
     <a href="#products">პროდუქცია</a>
     <a href="#story">ჩვენ შესახებ</a>
-    <a href="#experience">გამოცდილება</a>
+    <a href="#journal">ბლოგი</a>
+    <a href="#delivery">მიწოდება</a>
   `;
   document.body.appendChild(menu);
   menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.remove());
@@ -2039,12 +2472,25 @@ $("mobileToggle").onclick = () => {
 
 $("newsletterForm").onsubmit = event => {
   event.preventDefault();
-  toast("მადლობა გამოწერისთვის");
+  toast("მადლობა! გამოწერის სერვისი მალე გააქტიურდება.");
   event.target.reset();
 };
 
 updateAuthUI();
 </script>
+
+
+/* Scroll reveals: sections enter gently as the page unfolds */
+(() => {
+  const revealItems = document.querySelectorAll('.scroll-reveal');
+  if (!('IntersectionObserver' in window)) { revealItems.forEach(el => el.classList.add('is-visible')); return; }
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+  revealItems.forEach(el => observer.observe(el));
+})();
 
 </body>
 </html>
