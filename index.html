@@ -1827,6 +1827,8 @@ img { display: block; max-width: 100%; }
     <div class="product-filters" role="group" aria-label="პროდუქციის კატეგორიები">
       <button class="product-filter active" type="button" data-filter="all" aria-pressed="true">ყველა</button>
       <button class="product-filter" type="button" data-filter="outin" aria-pressed="false">OutIn Nano</button>
+      <button class="product-filter" type="button" data-filter="outin-nano-2" aria-pressed="false">OutIn Nano 2</button>
+      <button class="product-filter" type="button" data-filter="outin-mino" aria-pressed="false">OutIn Mino</button>
       <button class="product-filter coming-soon" type="button" data-filter="accessories" aria-pressed="false">აქსესუარები</button>
       <button class="product-filter coming-soon" type="button" data-filter="coffee" aria-pressed="false">ყავა</button>
       <button class="product-filter coming-soon" type="button" data-filter="packages" aria-pressed="false">პაკეტი Plus</button>
@@ -2064,7 +2066,7 @@ img { display: block; max-width: 100%; }
 <input id="managerProductId" type="hidden">
 <h3 id="managerProductFormTitle">ახალი პროდუქტი</h3>
 <label>პროდუქტის სახელი<input id="managerProductName" required maxlength="120" placeholder="მაგ. OutIn Nano"></label>
-<div class="manager-editor-grid"><label>ფასი (₾)<input id="managerProductPrice" type="number" min="0" step="0.01" required></label><label>კატეგორია<select id="managerProductCategory"><option value="outin">OutIn Nano</option><option value="accessories">აქსესუარები</option><option value="coffee">ყავა</option><option value="packages">პაკეტი Plus</option></select></label></div>
+<div class="manager-editor-grid"><label>ფასი (₾)<input id="managerProductPrice" type="number" min="0" step="0.01" required></label><label>კატეგორია<select id="managerProductCategory"><option value="outin">OutIn Nano</option><option value="outin-nano-2">OutIn Nano 2</option><option value="outin-mino">OutIn Mino</option><option value="accessories">აქსესუარები</option><option value="coffee">ყავა</option><option value="packages">პაკეტი Plus</option></select></label></div>
 <label>აღწერა<textarea id="managerProductDescription" rows="4" maxlength="2000" placeholder="პროდუქტის აღწერა"></textarea></label>
 <label>საძიებო სიტყვები<input id="managerProductKeywords" maxlength="300" placeholder="პორტატული, ესპრესო..."></label>
 <label class="manager-upload">პროდუქტის ფოტო<input id="managerProductImage" type="file" accept="image/*"><span id="managerProductImageName">ფოტო ჯერ არ არის არჩეული</span></label>
@@ -2445,6 +2447,27 @@ document.addEventListener("click", event => {
 });
 
 renderCart();
+
+// PRODUCT CATEGORY FILTERS — each OutIn model has its own category.
+function applyProductFilter(category = "all") {
+  const cards = document.querySelectorAll("#products [data-product]");
+  cards.forEach(card => {
+    const cardCategory = card.dataset.category || "outin";
+    card.hidden = category !== "all" && cardCategory !== category;
+  });
+  const grid = document.querySelector("#products .products");
+  if (grid) grid.classList.toggle("is-filtered-single", category !== "all");
+  document.querySelectorAll("#products .product-filter").forEach(button => {
+    const active = button.dataset.filter === category;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+document.addEventListener("click", event => {
+  const filter = event.target.closest("#products .product-filter");
+  if (!filter || filter.disabled || filter.classList.contains("coming-soon")) return;
+  applyProductFilter(filter.dataset.filter);
+});
 
 /* AUTHENTICATION UI */
 
@@ -3225,7 +3248,7 @@ document.querySelectorAll("[data-manager-folder]").forEach(x=>x.onclick=()=>setM
 
 /* MANAGER: PRODUCTS, PAID ORDERS, HERO */
 let managerProductRows=[];
-const managerCategoryNames={outin:"OutIn Nano",accessories:"აქსესუარები",coffee:"ყავა",packages:"პაკეტი Plus"};
+const managerCategoryNames={outin:"OutIn Nano","outin-nano-2":"OutIn Nano 2","outin-mino":"OutIn Mino",accessories:"აქსესუარები",coffee:"ყავა",packages:"პაკეტი Plus"};
 function managerTab(name){
  document.querySelectorAll("[data-manager-tab]").forEach(b=>b.classList.toggle("active",b.dataset.managerTab===name));
  ["products","orders","hero","chat"].forEach(k=>{const el=$("manager"+(k==="chat"?"ChatTabPanel":k[0].toUpperCase()+k.slice(1)+"Panel"));if(el)el.hidden=k!==name});
@@ -3253,7 +3276,7 @@ $("managerHeroFile").onchange=()=>{$("managerHeroFileName").textContent=$("manag
 async function loadManagerHero(){if(!sb)return;const{data}=await sb.from("site_settings").select("value").eq("key","hero_image_url").maybeSingle();const url=data?.value||"";$("managerHeroPreview").innerHTML=url?'<img src="'+managerEscape(url)+'" alt="მთავარი ფოტო">':'<span>მთავარი ფოტოს წინასწარი ხედი</span>'}
 $("managerHeroSave").onclick=async()=>{if(!isChatAdmin()||!sb)return;const file=$("managerHeroFile").files[0];if(!file){$("managerHeroFeedback").textContent="ჯერ აირჩიე ფოტო.";return}const btn=$("managerHeroSave");btn.disabled=true;try{const url=await uploadManagerImage(file,"hero");const{error}=await sb.from("site_settings").upsert({key:"hero_image_url",value:url,updated_at:new Date().toISOString()},{onConflict:"key"});if(error)throw error;$("managerHeroFeedback").textContent="მთავარი ფოტო განახლდა.";$("managerHeroPreview").innerHTML='<img src="'+managerEscape(url)+'" alt="მთავარი ფოტო">';$("managerHeroFile").value="";$("managerHeroFileName").textContent="ფაილი არჩეული არ არის";applyHeroImage(url)}catch(err){$("managerHeroFeedback").textContent=err.message||"ატვირთვა ვერ მოხერხდა."}finally{btn.disabled=false}};
 async function applyHeroImage(url){const el=document.querySelector(".hero-image");if(!el)return;el.classList.toggle("media-empty",!url);el.innerHTML=url?'<img src="'+managerEscape(url)+'" alt="COFFEEWAY მთავარი ფოტო">':""}
-async function loadStoreProducts(){if(!sb)return;const{data,error}=await sb.from("product_catalog").select("*").eq("active",true).order("name");if(error||!data?.length)return;const grid=document.querySelector("#products .products");if(!grid)return;grid.innerHTML=data.map(p=>'<article class="product" data-product data-category="'+managerEscape(p.category||"outin")+'" data-name="'+managerEscape(p.name)+'" data-keywords="'+managerEscape(p.keywords||"")+'" data-description="'+managerEscape(p.description||"")+'"><div class="product-photo">'+(p.image_url?'<img src="'+managerEscape(p.image_url)+'" alt="'+managerEscape(p.name)+'">':'')+'<span class="product-label">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</span><button class="fav-button" data-fav="'+managerEscape(p.id)+'" type="button" aria-label="რჩეულებში დამატება"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg></button></div><div class="product-details"><div class="product-category">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</div><h3>'+managerEscape(p.name)+'</h3><div class="product-meta"><span class="product-price latin">'+Number(p.price).toLocaleString("ka-GE")+' ₾</span><button class="add-button" data-add="'+managerEscape(p.id)+'" type="button">კალათაში დამატება</button></div></div></article>').join("");refreshFavoriteButtons();document.querySelectorAll(".product-filter").forEach(b=>{b.classList.toggle("coming-soon",["accessories","coffee","packages"].includes(b.dataset.filter)&&!data.some(p=>p.category===b.dataset.filter));b.disabled=b.classList.contains("coming-soon")})}
+async function loadStoreProducts(){if(!sb)return;const{data,error}=await sb.from("product_catalog").select("*").eq("active",true).order("name");if(error||!data?.length)return;const grid=document.querySelector("#products .products");if(!grid)return;grid.innerHTML=data.map(p=>'<article class="product" data-product data-category="'+managerEscape(p.category||"outin")+'" data-name="'+managerEscape(p.name)+'" data-keywords="'+managerEscape(p.keywords||"")+'" data-description="'+managerEscape(p.description||"")+'"><div class="product-photo">'+(p.image_url?'<img src="'+managerEscape(p.image_url)+'" alt="'+managerEscape(p.name)+'">':'')+'<span class="product-label">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</span><button class="fav-button" data-fav="'+managerEscape(p.id)+'" type="button" aria-label="რჩეულებში დამატება"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg></button></div><div class="product-details"><div class="product-category">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</div><h3>'+managerEscape(p.name)+'</h3><div class="product-meta"><span class="product-price latin">'+Number(p.price).toLocaleString("ka-GE")+' ₾</span><button class="add-button" data-add="'+managerEscape(p.id)+'" type="button">კალათაში დამატება</button></div></div></article>').join("");refreshFavoriteButtons();document.querySelectorAll(".product-filter").forEach(b=>{const isFutureCategory=["accessories","coffee","packages"].includes(b.dataset.filter);b.classList.toggle("coming-soon",isFutureCategory&&!data.some(p=>p.category===b.dataset.filter));b.disabled=b.classList.contains("coming-soon")});applyProductFilter(document.querySelector(".product-filter.active")?.dataset.filter||"all")}
 async function loadPublicHero(){if(!sb)return;const{data}=await sb.from("site_settings").select("value").eq("key","hero_image_url").maybeSingle();if(data?.value)applyHeroImage(data.value)}
 function openManager(){if(!isChatAdmin()){toast("წვდომა შეზღუდულია.");return}$("managerShell").classList.add("show");$("managerShell").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";managerTab("products");loadManagerHero();clearInterval(managerPollTimer);managerPollTimer=setInterval(()=>{if(managerFolder==="inbox"&&$("managerChatTabPanel")&&!$("managerChatTabPanel").hidden)loadManagerConversations()},5000)}
 function closeManager(){$("managerShell").classList.remove("show");$("managerShell").setAttribute("aria-hidden","true");document.body.style.overflow="";clearInterval(managerPollTimer);clearInterval(managerMessagesPoll)}
