@@ -2872,7 +2872,7 @@ function updateAccountUI() {
     const updatedPhone = isPhoneAccount ? (user.phone || "") : normalizePhone($("profilePhone").value.trim());
     const updatedEmail = isPhoneAccount ? $("profileEmail").value.trim().toLowerCase() : "";
 
-    if (!isPhoneAccount && updatedPhone && !/^\\+[1-9]\\d{7,14}$/.test(updatedPhone)) {
+    if (!isPhoneAccount && updatedPhone && !/^\+[1-9]\d{7,14}$/.test(updatedPhone)) {
       return toast("შეიყვანე სწორი ტელეფონის ნომერი საერთაშორისო ფორმატით.");
     }
     if (isPhoneAccount && updatedEmail && !validEmail(updatedEmail)) {
