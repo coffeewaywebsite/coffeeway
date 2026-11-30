@@ -3456,3 +3456,19 @@ main #delivery.delivery-section > .eyebrow {
   text-align: center;
   margin: 0 auto 25px;
 }
+
+
+/* DELIVERY EYEBROW — REMOVE ANY LABEL BACKPLATE */
+main #delivery.delivery-section > .eyebrow {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+main #delivery.delivery-section > .eyebrow::before,
+main #delivery.delivery-section > .eyebrow::after {
+  content: none !important;
+  display: none !important;
+}
