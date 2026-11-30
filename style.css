@@ -157,6 +157,30 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
+.liquid-line::before {
+  content: "";
+  position: absolute;
+  top: -75%;
+  left: -28%;
+  width: 38%;
+  height: 250%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(181,196,181,.20) 0%, rgba(181,196,181,.07) 38%, transparent 72%);
+  filter: blur(16px);
+  pointer-events: none;
+  animation: liquidGlow 9s ease-in-out infinite alternate;
+}
+
+.liquid-track {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes liquidGlow {
+  from { transform: translateX(0) scaleX(.9); }
+  to { transform: translateX(360%) scaleX(1.25); }
+}
+
 .liquid-track {
   display: flex;
   align-items: center;
