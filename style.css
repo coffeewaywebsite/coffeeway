@@ -3686,5 +3686,5 @@ main .hero .button {
 
 /* HERO — subtle COFFEEWAY green photo tint (test) */
 main .hero-card::after {
-  background: rgba(0, 0, 0, .40) !important;
+  background: rgba(255, 255, 255, .40) !important;
 }
