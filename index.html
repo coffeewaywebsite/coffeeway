@@ -1743,7 +1743,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-63">
+<link rel="stylesheet" href="style.css?v=20261130-75">
   
 </head>
 
@@ -2223,8 +2223,14 @@ function addToCart(productId = PRODUCT.id, quantity = 1, productData = null) {
 
   const item = cart.find(x => x.id === productId);
 
-  if (item) item.quantity += quantity;
-  else cart.push({ ...product, quantity });
+  if (item) {
+    item.quantity += quantity;
+    if (!item.image && product.image) item.image = product.image;
+    if (!item.name || item.name === PRODUCT.name) item.name = product.name;
+    if (!item.price || item.price === PRODUCT.price) item.price = product.price;
+  } else {
+    cart.push({ ...product, quantity });
+  }
 
   saveCart();
   toast("პროდუქტი დაემატა კალათაში");
@@ -2262,7 +2268,7 @@ function renderCart() {
 
   $("cartItems").innerHTML = cart.map(item => `
     <div class="cart-item">
-      <div class="cart-item-media" aria-hidden="true"></div>
+      <div class="cart-item-media">${item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">` : ""}</div>
       <div>
         <h4>${escapeHTML(item.name)}</h4>
         <p>${Number(item.price).toLocaleString("ka-GE")} ₾</p>
@@ -2420,10 +2426,22 @@ function refreshFavoriteButtons() {
 
 // კალათაში დამატება დელეგირებულია, რათა Supabase-იდან ჩატვირთულ
 // და დინამიკურად დამატებულ პროდუქტებზეც ყოველთვის იმუშაოს.
-document.querySelectorAll("[data-fav]").forEach(button => {
-  const id = button.dataset.fav;
-  button.classList.toggle("active", favorites.includes(id));
-  button.onclick = () => toggleFavorite(id);
+// Favoriting and adding to cart are delegated so Supabase-loaded buttons work too.
+document.addEventListener("click", event => {
+  const favoriteButton = event.target.closest("[data-fav]");
+  if (favoriteButton) {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleFavorite(favoriteButton.dataset.fav);
+    return;
+  }
+
+  const addButton = event.target.closest("[data-add]");
+  if (addButton) {
+    event.preventDefault();
+    event.stopPropagation();
+    addToCart(addButton.dataset.add);
+  }
 });
 
 renderCart();
@@ -3067,14 +3085,6 @@ $("productDetailFavorite").onclick = () => {
 const productGrid = document.querySelector("#products .products");
 if (productGrid) {
   productGrid.addEventListener("click", event => {
-    const addButton = event.target.closest("[data-add]");
-    if (addButton) {
-      event.preventDefault();
-      event.stopPropagation();
-      addToCart(addButton.dataset.add);
-      return;
-    }
-
     if (event.target.closest("button, a")) return;
     const card = event.target.closest("[data-product]");
     if (card) openProductDetail(card);
@@ -3243,7 +3253,7 @@ $("managerHeroFile").onchange=()=>{$("managerHeroFileName").textContent=$("manag
 async function loadManagerHero(){if(!sb)return;const{data}=await sb.from("site_settings").select("value").eq("key","hero_image_url").maybeSingle();const url=data?.value||"";$("managerHeroPreview").innerHTML=url?'<img src="'+managerEscape(url)+'" alt="მთავარი ფოტო">':'<span>მთავარი ფოტოს წინასწარი ხედი</span>'}
 $("managerHeroSave").onclick=async()=>{if(!isChatAdmin()||!sb)return;const file=$("managerHeroFile").files[0];if(!file){$("managerHeroFeedback").textContent="ჯერ აირჩიე ფოტო.";return}const btn=$("managerHeroSave");btn.disabled=true;try{const url=await uploadManagerImage(file,"hero");const{error}=await sb.from("site_settings").upsert({key:"hero_image_url",value:url,updated_at:new Date().toISOString()},{onConflict:"key"});if(error)throw error;$("managerHeroFeedback").textContent="მთავარი ფოტო განახლდა.";$("managerHeroPreview").innerHTML='<img src="'+managerEscape(url)+'" alt="მთავარი ფოტო">';$("managerHeroFile").value="";$("managerHeroFileName").textContent="ფაილი არჩეული არ არის";applyHeroImage(url)}catch(err){$("managerHeroFeedback").textContent=err.message||"ატვირთვა ვერ მოხერხდა."}finally{btn.disabled=false}};
 async function applyHeroImage(url){const el=document.querySelector(".hero-image");if(!el)return;el.classList.toggle("media-empty",!url);el.innerHTML=url?'<img src="'+managerEscape(url)+'" alt="COFFEEWAY მთავარი ფოტო">':""}
-async function loadStoreProducts(){if(!sb)return;const{data,error}=await sb.from("product_catalog").select("*").eq("active",true).order("name");if(error||!data?.length)return;const grid=document.querySelector("#products .products");if(!grid)return;grid.innerHTML=data.map(p=>'<article class="product" data-product data-category="'+managerEscape(p.category||"outin")+'" data-name="'+managerEscape(p.name)+'" data-keywords="'+managerEscape(p.keywords||"")+'" data-description="'+managerEscape(p.description||"")+'"><div class="product-photo">'+(p.image_url?'<img src="'+managerEscape(p.image_url)+'" alt="'+managerEscape(p.name)+'">':'')+'<span class="product-label">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</span><button class="fav-button" data-fav="'+managerEscape(p.id)+'" type="button" aria-label="რჩეულებში დამატება"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg></button></div><div class="product-details"><div class="product-category">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</div><h3>'+managerEscape(p.name)+'</h3><div class="product-meta"><span class="product-price latin">'+Number(p.price).toLocaleString("ka-GE")+' ₾</span><button class="add-button" data-add="'+managerEscape(p.id)+'" type="button">კალათაში დამატება</button></div></div></article>').join("");document.querySelectorAll(".product-filter").forEach(b=>{b.classList.toggle("coming-soon",["accessories","coffee","packages"].includes(b.dataset.filter)&&!data.some(p=>p.category===b.dataset.filter));b.disabled=b.classList.contains("coming-soon")})}
+async function loadStoreProducts(){if(!sb)return;const{data,error}=await sb.from("product_catalog").select("*").eq("active",true).order("name");if(error||!data?.length)return;const grid=document.querySelector("#products .products");if(!grid)return;grid.innerHTML=data.map(p=>'<article class="product" data-product data-category="'+managerEscape(p.category||"outin")+'" data-name="'+managerEscape(p.name)+'" data-keywords="'+managerEscape(p.keywords||"")+'" data-description="'+managerEscape(p.description||"")+'"><div class="product-photo">'+(p.image_url?'<img src="'+managerEscape(p.image_url)+'" alt="'+managerEscape(p.name)+'">':'')+'<span class="product-label">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</span><button class="fav-button" data-fav="'+managerEscape(p.id)+'" type="button" aria-label="რჩეულებში დამატება"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg></button></div><div class="product-details"><div class="product-category">'+managerEscape(managerCategoryNames[p.category]||"COFFEEWAY")+'</div><h3>'+managerEscape(p.name)+'</h3><div class="product-meta"><span class="product-price latin">'+Number(p.price).toLocaleString("ka-GE")+' ₾</span><button class="add-button" data-add="'+managerEscape(p.id)+'" type="button">კალათაში დამატება</button></div></div></article>').join("");refreshFavoriteButtons();document.querySelectorAll(".product-filter").forEach(b=>{b.classList.toggle("coming-soon",["accessories","coffee","packages"].includes(b.dataset.filter)&&!data.some(p=>p.category===b.dataset.filter));b.disabled=b.classList.contains("coming-soon")})}
 async function loadPublicHero(){if(!sb)return;const{data}=await sb.from("site_settings").select("value").eq("key","hero_image_url").maybeSingle();if(data?.value)applyHeroImage(data.value)}
 function openManager(){if(!isChatAdmin()){toast("წვდომა შეზღუდულია.");return}$("managerShell").classList.add("show");$("managerShell").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";managerTab("products");loadManagerHero();clearInterval(managerPollTimer);managerPollTimer=setInterval(()=>{if(managerFolder==="inbox"&&$("managerChatTabPanel")&&!$("managerChatTabPanel").hidden)loadManagerConversations()},5000)}
 function closeManager(){$("managerShell").classList.remove("show");$("managerShell").setAttribute("aria-hidden","true");document.body.style.overflow="";clearInterval(managerPollTimer);clearInterval(managerMessagesPoll)}
