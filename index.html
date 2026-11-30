@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-55">
+<link rel="stylesheet" href="style.css?v=20261130-56">
   
 </head>
 
@@ -2070,8 +2070,21 @@ const supabaseReady =
   SUPABASE_URL.startsWith("https://") &&
   SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
 
+// უსაფრთხო სესია: ინახება მხოლოდ მიმდინარე ბრაუზერის ჩანართის სესიაში.
+// ჩანართის დახურვის შემდეგ მომხმარებელს ხელახლა მოუწევს შესვლა.
+try {
+  localStorage.removeItem("sb-vaplymmkankqxhiguwuk-auth-token");
+} catch (_) {}
+
 const sb = supabaseReady && window.supabase
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        storage: window.sessionStorage,
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    })
   : null;
 
 /* GENERAL */
