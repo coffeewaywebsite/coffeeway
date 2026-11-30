@@ -4430,7 +4430,11 @@ main #products .product-filters .filter-latin {
 }
 
 
-/* Add clear spacing between the Georgian and Latin parts of Plus package. */
+/* Align Plus with the Georgian package label on the same text baseline. */
 main #products .product-filter[data-filter="packages"] .filter-latin {
+  display: inline-block;
   margin-left: 4px;
+  vertical-align: baseline;
+  line-height: inherit;
+  transform: translateY(-1px);
 }
