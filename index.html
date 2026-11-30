@@ -606,6 +606,48 @@ img { display: block; max-width: 100%; }
 
 .chat-body { padding: 20px; }
 
+.chat-identity-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chat-identity-form input {
+  width: 100%;
+  height: 43px;
+  padding: 2px 13px 0;
+  border: 1px solid #e7ebe4;
+  border-radius: 13px;
+  outline: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+}
+
+.chat-identity-form input:focus {
+  border-color: #829784;
+}
+
+.chat-identity-form button {
+  height: 43px;
+  border: 0;
+  border-radius: 13px;
+  background: #26382d;
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chat-identity-message {
+  display: none;
+  color: #a34b43;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.chat-identity-message.show { display: block; }
+
 .chat-intro {
   padding: 14px;
   border-radius: 15px;
@@ -1348,7 +1390,7 @@ img { display: block; max-width: 100%; }
 .field input {
   width: 100%;
   height: 48px;
-  padding: 0 14px;
+  padding: 3px 14px 0;
   background: #fbfcfa;
   border: 1px solid #e9ece6;
   border-radius: 14px;
@@ -1945,14 +1987,20 @@ img { display: block; max-width: 100%; }
   </div>
 
   <div class="chat-body">
-    <div class="chat-intro">გამარჯობა! რით შეგვიძლია დაგეხმაროთ? ჩატის ოპერატორთან დაკავშირება გააქტიურდება, როცა საიტს შეტყობინებების სისტემას მივაბამთ.</div>
-    <form class="chat-form" id="chatForm">
+    <div class="chat-intro" id="chatIntro">მიმოწერის დასაწყებად შეავსე სახელი და ტელეფონის ნომერი.</div>
+    <form class="chat-identity-form" id="chatIdentityForm">
+      <input id="chatName" type="text" placeholder="სახელი და გვარი" autocomplete="name" required>
+      <input id="chatPhone" type="tel" placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
+      <button type="submit">ჩატის დაწყება</button>
+      <div class="chat-identity-message" id="chatIdentityMessage" role="status" aria-live="polite"></div>
+    </form>
+    <form class="chat-form" id="chatForm" hidden>
       <input id="chatMessage" type="text" placeholder="დაწერე შეტყობინება..." autocomplete="off" required>
       <button type="submit" aria-label="გაგზავნა">+</button>
     </form>
   </div>
 
-  <div class="chat-foot">სატესტო ჩატის ინტერფეისი · ოპერატორთან რეალური მიწოდება ჯერ არ არის ჩართული.</div>
+  <div class="chat-foot">სატესტო ჩატის ინტერფეისი · შეტყობინებების ოპერატორთან მიწოდება ჯერ არ არის დაკავშირებული.</div>
 </section>
 
 <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Live Chat-ის გახსნა" aria-expanded="false">
@@ -2825,6 +2873,19 @@ document.addEventListener("keydown", event => {
 
 /* LIVE CHAT */
 
+function unlockChat() {
+  const savedName = sessionStorage.getItem("cw_chat_name");
+  const savedPhone = sessionStorage.getItem("cw_chat_phone");
+  if (!savedName || !savedPhone) return false;
+
+  $("chatIdentityForm").hidden = true;
+  $("chatForm").hidden = false;
+  $("chatIntro").textContent = "მადლობა, " + savedName + ". შეგიძლია მოგვწერო შეტყობინება.";
+  return true;
+}
+
+unlockChat();
+
 $("chatLauncher").onclick = () => {
   const isOpen = $("chatWindow").classList.toggle("show");
   $("chatLauncher").setAttribute("aria-expanded", String(isOpen));
@@ -2833,6 +2894,34 @@ $("chatLauncher").onclick = () => {
 $("chatClose").onclick = () => {
   $("chatWindow").classList.remove("show");
   $("chatLauncher").setAttribute("aria-expanded", "false");
+};
+
+$("chatIdentityForm").onsubmit = event => {
+  event.preventDefault();
+
+  const name = $("chatName").value.trim();
+  const phone = normalizePhone($("chatPhone").value.trim());
+  const message = $("chatIdentityMessage");
+
+  message.classList.remove("show");
+  message.textContent = "";
+
+  if (name.length < 2) {
+    message.textContent = "გთხოვ, მიუთითე სახელი და გვარი.";
+    message.classList.add("show");
+    return;
+  }
+
+  if (!/^\\+9955\\d{8}$/.test(phone)) {
+    message.textContent = "გთხოვ, მიუთითე სწორი ქართული მობილურის ნომერი.";
+    message.classList.add("show");
+    return;
+  }
+
+  sessionStorage.setItem("cw_chat_name", name);
+  sessionStorage.setItem("cw_chat_phone", phone);
+  unlockChat();
+  $("chatMessage").focus();
 };
 
 $("chatForm").onsubmit = event => {
