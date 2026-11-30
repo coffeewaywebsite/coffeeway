@@ -4320,3 +4320,47 @@ body textarea,
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
 }
+
+/* MANAGER WORKSPACE */
+.manager-tabs{display:flex;gap:8px;padding:14px clamp(16px,3vw,38px);border-bottom:1px solid #edf0eb;background:#fff;overflow-x:auto}
+.manager-tab{border:1px solid transparent;background:transparent;border-radius:30px;padding:11px 17px;font-size:11px;color:#697267;white-space:nowrap}
+.manager-tab.active{background:#edf2ed;color:#26382d;border-color:#e1e9e0;font-weight:700}
+.manager-tab b{font:700 10px var(--latin);margin-left:5px}
+.manager-workspace{padding:clamp(18px,3vw,34px);height:calc(100% - 116px);overflow:auto}
+.manager-section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
+.manager-section-heading h2{font-size:20px;font-weight:700;color:#273329}
+.manager-section-heading p{font-size:10px;color:#899187;margin-top:7px;line-height:1.8}
+.manager-primary,.manager-secondary,.manager-danger{border:0;border-radius:13px;padding:12px 17px;font-size:10px;font-weight:700}
+.manager-primary{background:#26382d;color:#fff}.manager-secondary{background:#eef2ed;color:#465448}.manager-danger{background:#f9eae8;color:#a4473e}
+.manager-product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:22px;align-items:start}
+.manager-product-list{display:grid;gap:8px}
+.manager-product-row{width:100%;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px;border:1px solid #edf0eb;border-radius:15px;background:#fff;color:#263329}
+.manager-product-thumb{width:58px;height:58px;border-radius:10px;background:#f1f3ef;overflow:hidden}.manager-product-thumb img{width:100%;height:100%;object-fit:cover}
+.manager-product-row strong,.manager-product-row small{display:block}.manager-product-row strong{font-size:11px}.manager-product-row small{font-size:9px;color:#90988e;margin-top:6px}.manager-product-row>b{font:700 11px var(--latin)}
+.manager-editor{padding:20px;border:1px solid #e9ede7;border-radius:18px;background:#fafbf9;display:grid;gap:13px}
+.manager-editor h3{font-size:14px;margin-bottom:3px}
+.manager-editor label,.manager-upload{display:grid;gap:7px;color:#687365;font-size:9px}
+.manager-editor input:not([type=checkbox]),.manager-editor select,.manager-editor textarea{width:100%;border:1px solid #e4e9e1;border-radius:10px;background:#fff;padding:11px;font:inherit;font-size:10px;outline:0;color:#29342b}
+.manager-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.manager-check{display:flex!important;align-items:center;gap:8px}.manager-check input{accent-color:#354b3c}
+.manager-upload{padding:12px;border:1px dashed #cbd5c9;border-radius:12px;background:#fff}
+.manager-upload input{font-size:9px}
+.manager-upload span{color:#8b9388}
+.manager-editor-actions{display:flex;flex-wrap:wrap;gap:7px}
+.manager-feedback{font-size:9px;color:#657b65;line-height:1.6}
+.manager-order-notice{padding:13px 16px;background:#f5f6f2;border-radius:13px;color:#7a8377;font-size:10px;line-height:1.8;margin-bottom:15px}
+.manager-orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.manager-order{padding:17px;border:1px solid #e9ede7;border-radius:16px;background:#fff}
+.manager-order-top,.manager-order-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.manager-order-top strong{font-size:11px}.manager-order-top b{font:700 13px var(--latin)}
+.manager-order p{font-size:10px;color:#778174;line-height:1.8;margin-top:8px}
+.manager-order-bottom{margin-top:14px;padding-top:12px;border-top:1px solid #eef0ec}
+.manager-order-bottom small{font-size:9px;color:#92998f}
+.manager-order-bottom select{max-width:145px;border:1px solid #e5eae3;border-radius:9px;padding:8px;background:#fff;font:inherit;font-size:9px}
+.manager-hero-editor{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.6fr);gap:22px;align-items:start}
+.manager-hero-preview{min-height:300px;border-radius:20px;background:#f1f3ef;overflow:hidden;display:grid;place-items:center;color:#879184;font-size:11px}
+.manager-hero-preview img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.manager-hero-controls{display:grid;gap:15px}
+.manager-chat-workspace{padding:0;height:calc(100% - 116px)}
+.manager-chat-panel{height:100%;min-height:0}
+@media(max-width:800px){.manager-product-layout,.manager-hero-editor{grid-template-columns:1fr}.manager-orders{grid-template-columns:1fr}.manager-section-heading{align-items:flex-start;flex-direction:column}.manager-workspace{height:calc(100% - 112px)}}
