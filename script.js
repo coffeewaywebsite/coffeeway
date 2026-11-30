@@ -767,6 +767,31 @@ const searchBackdrop = $("searchBackdrop");
 const searchInput = $("searchInput");
 const searchResults = $("searchResults");
 
+const productFilterButtons = [...document.querySelectorAll("[data-filter]")];
+const productGrid = document.querySelector("#products .products");
+const productCards = [...document.querySelectorAll("#products [data-product]")];
+
+productFilterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const selected = button.dataset.filter;
+
+    productFilterButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+
+    const visibleCards = productCards.filter(card => {
+      const visible = selected === "all" || card.dataset.category === selected;
+      card.hidden = !visible;
+      return visible;
+    });
+
+    productGrid.classList.toggle("is-filtered-single", visibleCards.length === 1 && selected !== "all");
+  });
+});
+
+
 function openSearch() {
   searchPanel.classList.add("show");
   searchBackdrop.classList.add("show");
