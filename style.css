@@ -3379,3 +3379,67 @@ main #journal .journal-copy p {
     aspect-ratio: 1.45 / 1;
   }
 }
+
+
+/* DELIVERY — MATCH THE ABOUT SECTION'S TYPOGRAPHY AND SPACING */
+main #delivery.delivery-section {
+  display: block;
+  padding: clamp(86px, 10vw, 140px) 24px;
+  background: var(--cw-section-white);
+  text-align: center;
+}
+
+main #delivery.delivery-section > .eyebrow,
+main #delivery.delivery-section > h2,
+main #delivery.delivery-section > p {
+  width: min(100%, 850px);
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main #delivery.delivery-section > .eyebrow {
+  margin-bottom: 25px;
+}
+
+main #delivery.delivery-section > h2 {
+  margin-top: 0;
+  margin-bottom: 28px;
+  color: var(--cw-section-ink);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -1.2px;
+}
+
+main #delivery.delivery-section > p:not(.eyebrow) {
+  min-height: 0;
+  margin-top: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--cw-section-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+main #delivery.delivery-section > p strong {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--cw-section-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  main #delivery.delivery-section {
+    padding: 76px 22px;
+  }
+
+  main #delivery.delivery-section > h2 {
+    font-size: 32px;
+  }
+
+  main #delivery.delivery-section > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+}
