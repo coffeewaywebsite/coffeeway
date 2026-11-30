@@ -2148,7 +2148,7 @@ let favorites = readStorage("cw_favorites");
 function saveCart() {
   localStorage.setItem("cw_cart", JSON.stringify(cart));
   renderCart();
-  if (currentSession?.user) persistAccountData();
+  if (currentSession?.user) persistAccountData().catch(error => console.error("Cart sync error:", error));
 }
 
 function addToCart(productId = PRODUCT.id, quantity = 1) {
@@ -2316,7 +2316,7 @@ function toggleFavorite(id) {
 
   localStorage.setItem("cw_favorites", JSON.stringify(favorites));
   refreshFavoriteButtons();
-  if (currentSession?.user) persistAccountData();
+  if (currentSession?.user) persistAccountData().catch(error => console.error("Favorite sync error:", error));
 }
 
 function refreshFavoriteButtons() {
@@ -2349,6 +2349,8 @@ let authView = "login";
 let authMethod = "phone";
 let authMode = "normal";
 let currentSession = null;
+let accountDataReady = false;
+let currentOrders = [];
 
 function submitLabel() {
   if (authMode === "forgot") return "აღდგენის გაგრძელება";
@@ -3010,7 +3012,7 @@ async function initAuth() {
 
       if (session) {
         updateAccountUI();
-        loadAccountData(session.user);
+        window.setTimeout(() => loadAccountData(session.user), 0);
       }
 
       if (!session) {
