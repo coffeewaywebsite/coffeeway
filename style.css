@@ -3683,38 +3683,3 @@ main .hero .button {
     max-width: 520px;
   }
 }
-
-/* ACCOUNT — centered text and precise vertical alignment */
-.auth-card {
-  text-align: center;
-}
-
-.auth-card .auth-top {
-  justify-content: center;
-}
-
-.auth-card .auth-top .close {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-}
-
-.auth-card .auth-description,
-.auth-card .field label,
-.auth-card .auth-links,
-.auth-card .auth-divider,
-.auth-card .auth-message {
-  text-align: center;
-}
-
-.auth-card .field input {
-  text-align: center;
-  padding-top: 3px;
-  padding-bottom: 0;
-}
-
-.auth-card .field input.password-input {
-  padding-left: 75px;
-  padding-right: 75px;
-}
-
