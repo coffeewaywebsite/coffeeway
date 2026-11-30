@@ -787,7 +787,7 @@ productFilterButtons.forEach(button => {
       return visible;
     });
 
-    productGrid.classList.toggle("is-filtered-single", visibleCards.length === 1 && selected !== "all");
+    productGrid.classList.toggle("is-filtered-single", visibleCards.length === 1);
   });
 });
 
