@@ -1132,7 +1132,7 @@ img { display: block; max-width: 100%; }
   height: 100%;
   padding: 27px;
   background: white;
-  border-radius: 28px 0 0 28px;
+  border-radius: 0;
   transform: translateX(105%);
   transition: transform .35s cubic-bezier(.2,.8,.2,1);
   display: flex;
@@ -1614,7 +1614,7 @@ img { display: block; max-width: 100%; }
   .footer-bottom { flex-direction: column; gap: 10px; }
 
   .auth-card { padding: 25px 20px; border-radius: 25px; }
-  .drawer { border-radius: 23px 0 0 23px; padding: 22px 17px; }
+  .drawer { border-radius: 0; padding: 22px 17px; }
 
   .scroll-story {
     padding: 60px 25px;
