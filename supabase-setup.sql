@@ -372,3 +372,40 @@ grant execute on function public.cw_chat_admin_list(text) to authenticated;
 grant execute on function public.cw_chat_admin_history(uuid) to authenticated;
 grant execute on function public.cw_chat_admin_send(uuid,text) to authenticated;
 grant execute on function public.cw_chat_admin_action(uuid,text) to authenticated;
+
+
+-- Manager inbox refinements: separate closed/unread folders and invalidate guest token on trash.
+create or replace function public.cw_chat_admin_list(p_folder text default 'inbox')
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_email text := lower(coalesce(auth.jwt()->>'email','')); v_result jsonb;
+begin
+  if v_email <> 'v.zumbadze@icloud.com' then raise exception 'წვდომა აკრძალულია.'; end if;
+  if p_folder not in ('inbox','unread','closed','archive','trash') then raise exception 'საქაღალდე არასწორია.'; end if;
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id',c.id,'customer_name',c.customer_name,'phone',c.phone,'status',c.status,'folder',c.folder,
+    'admin_unread',c.admin_unread,'customer_unread',c.customer_unread,
+    'last_message_at',c.last_message_at,'last_message',coalesce((select m.body from public.cw_chat_messages m where m.conversation_id=c.id order by m.created_at desc limit 1),'')
+  ) order by c.last_message_at desc),'[]'::jsonb)
+  into v_result from public.cw_chat_conversations c
+  where (p_folder='archive' and c.folder='archive')
+     or (p_folder='trash' and c.folder='trash')
+     or (p_folder='inbox' and c.folder='inbox' and c.status='open')
+     or (p_folder='closed' and c.folder='inbox' and c.status='closed')
+     or (p_folder='unread' and c.folder='inbox' and c.admin_unread=true);
+  return v_result;
+end $$;
+
+create or replace function public.cw_chat_admin_action(p_conversation uuid,p_action text)
+returns boolean language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_email text := lower(coalesce(auth.jwt()->>'email',''));
+begin
+  if v_email <> 'v.zumbadze@icloud.com' then raise exception 'წვდომა აკრძალულია.'; end if;
+  if p_action='close' then update public.cw_chat_conversations set status='closed',updated_at=now() where id=p_conversation and folder <> 'trash';
+  elsif p_action='reopen' then update public.cw_chat_conversations set status='open',folder='inbox',updated_at=now() where id=p_conversation;
+  elsif p_action='archive' then update public.cw_chat_conversations set folder='archive',updated_at=now() where id=p_conversation and folder <> 'trash';
+  elsif p_action='unarchive' then update public.cw_chat_conversations set folder='inbox',updated_at=now() where id=p_conversation and folder='archive';
+  elsif p_action='trash' then update public.cw_chat_conversations set folder='trash',access_token=gen_random_uuid(),updated_at=now() where id=p_conversation;
+  elsif p_action='purge' then delete from public.cw_chat_conversations where id=p_conversation and folder='trash';
+  else raise exception 'მოქმედება არასწორია.'; end if;
+  return found;
+end $$;
