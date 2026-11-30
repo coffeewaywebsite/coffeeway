@@ -1930,6 +1930,26 @@ img { display: block; max-width: 100%; }
   </div>
 </aside>
 
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+  <section class="auth-card checkout-card">
+    <div class="auth-top">
+      <a class="logo latin" href="#">COFFEE<span>WAY</span></a>
+      <button class="close" id="checkoutClose" type="button" aria-label="ფანჯრის დახურვა">×</button>
+    </div>
+    <h2>შეკვეთის გაფორმება</h2>
+    <p class="auth-description">შეავსე მიწოდების ინფორმაცია შეკვეთის დასადასტურებლად.</p>
+    <form id="checkoutForm" class="checkout-form">
+      <div class="field"><label for="checkoutName">სახელი და გვარი</label><input id="checkoutName" required autocomplete="name"></div>
+      <div class="field"><label for="checkoutPhone">ტელეფონის ნომერი</label><input id="checkoutPhone" type="tel" required autocomplete="tel" placeholder="+995 5XX XX XX XX"></div>
+      <div class="field"><label for="checkoutAddress">მიწოდების მისამართი</label><input id="checkoutAddress" required autocomplete="street-address" placeholder="ქალაქი, ქუჩა, სახლის ნომერი"></div>
+      <div class="field"><label for="checkoutNote">დამატებითი ინფორმაცია</label><textarea id="checkoutNote" rows="3" placeholder="სურვილისამებრ"></textarea></div>
+      <button class="auth-submit" id="checkoutSubmit" type="submit">შეკვეთის დადასტურება</button>
+      <p class="checkout-footnote">შეკვეთის დადასტურების შემდეგ ის გამოჩნდება შენს ანგარიშში.</p>
+    </form>
+  </section>
+</div>
+
 <!-- AUTH -->
 <div class="modal" id="authModal">
   <section class="auth-card">
@@ -2128,6 +2148,7 @@ let favorites = readStorage("cw_favorites");
 function saveCart() {
   localStorage.setItem("cw_cart", JSON.stringify(cart));
   renderCart();
+  if (currentSession?.user) persistAccountData();
 }
 
 function addToCart(productId = PRODUCT.id, quantity = 1) {
@@ -2217,9 +2238,72 @@ $("cartBtn").onclick = openCart;
 $("closeCart").onclick = closeCart;
 $("overlay").onclick = closeCart;
 
-$("checkoutBtn").onclick = () => {
-  toast("შეკვეთის რეალური გაფორმება შემდეგ ეტაპზე დაემატება");
-};
+function openCheckout() {
+  if (!currentSession?.user) {
+    closeCart();
+    openAuth();
+    toast("შეკვეთის გასაფორმებლად ჯერ შედი შენს ანგარიშში.");
+    return;
+  }
+  $("checkoutName").value = currentSession.user.user_metadata?.full_name || "";
+  $("checkoutPhone").value = currentSession.user.phone || "";
+  $("checkoutModal").classList.add("show");
+}
+
+function closeCheckout() {
+  $("checkoutModal").classList.remove("show");
+}
+
+$("checkoutBtn").onclick = openCheckout;
+$("checkoutClose").onclick = closeCheckout;
+$("checkoutModal").addEventListener("click", event => {
+  if (event.target === $("checkoutModal")) closeCheckout();
+});
+
+$("checkoutForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentSession?.user || !cart.length) return;
+
+  const submit = $("checkoutSubmit");
+  submit.disabled = true;
+  submit.textContent = "იგზავნება...";
+
+  try {
+    const items = cart.map(item => ({
+      id: item.id,
+      name: item.name,
+      price: Number(item.price),
+      quantity: Number(item.quantity)
+    }));
+    const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const { data, error } = await sb.from("customer_orders").insert({
+      user_id: currentSession.user.id,
+      items,
+      total,
+      customer_name: $("checkoutName").value.trim(),
+      phone: normalizePhone($("checkoutPhone").value.trim()),
+      address: $("checkoutAddress").value.trim(),
+      note: $("checkoutNote").value.trim() || null
+    }).select().single();
+
+    if (error) throw error;
+
+    currentOrders.unshift(data);
+    cart = [];
+    saveCart();
+    $("checkoutForm").reset();
+    closeCheckout();
+    closeCart();
+    toast("შეკვეთა მიღებულია. ნომერი: " + data.order_number);
+    if ($("authModal").classList.contains("show") && currentSession?.user) updateAccountUI();
+  } catch (error) {
+    console.error("Checkout error:", error);
+    toast(error.message || "შეკვეთის გაფორმება ვერ მოხერხდა.");
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "შეკვეთის დადასტურება";
+  }
+});
 
 function toggleFavorite(id) {
   if (favorites.includes(id)) {
@@ -2231,11 +2315,20 @@ function toggleFavorite(id) {
   }
 
   localStorage.setItem("cw_favorites", JSON.stringify(favorites));
+  refreshFavoriteButtons();
+  if (currentSession?.user) persistAccountData();
+}
+
+function refreshFavoriteButtons() {
   document.querySelectorAll("[data-fav]").forEach(button => {
-    if (button.dataset.fav === id) button.classList.toggle("active", favorites.includes(id));
+    button.classList.toggle("active", favorites.includes(button.dataset.fav));
+    button.setAttribute("aria-pressed", String(favorites.includes(button.dataset.fav)));
   });
-  $("productDetailFavorite").classList.toggle("active", favorites.includes(id));
-  $("productDetailFavorite").setAttribute("aria-pressed", String(favorites.includes(id)));
+  const detailButton = $("productDetailFavorite");
+  if (detailButton) {
+    detailButton.classList.toggle("active", !!activeProduct && favorites.includes(activeProduct.id));
+    detailButton.setAttribute("aria-pressed", String(!!activeProduct && favorites.includes(activeProduct.id)));
+  }
 }
 
 document.querySelectorAll("[data-add]").forEach(button => {
@@ -2580,6 +2673,7 @@ $("authForm").addEventListener("submit", async event => {
         if (data.session) {
           currentSession = data.session;
           updateAccountUI();
+          await loadAccountData(currentSession.user);
           showMessage("ანგარიში შეიქმნა.");
         } else {
           authMode = "otp-verify";
@@ -2615,6 +2709,7 @@ $("authForm").addEventListener("submit", async event => {
         if (data.session) {
           currentSession = data.session;
           updateAccountUI();
+          await loadAccountData(currentSession.user);
         }
 
         showMessage("რეგისტრაცია წარმატებულია. თუ ელფოსტის დადასტურება ჩართულია, შეამოწმე შენი ფოსტა.");
@@ -2644,6 +2739,7 @@ $("authForm").addEventListener("submit", async event => {
     }
 
     updateAccountUI();
+    await loadAccountData(currentSession.user);
     showMessage("შესვლა წარმატებულია.");
     setTimeout(closeAuth, 900);
 
@@ -2677,32 +2773,90 @@ $("googleBtn").onclick = async () => {
 
 function updateAccountUI() {
   const user = currentSession?.user;
-
-  $("accountLabel").textContent = user
-    ? (user.user_metadata?.full_name || "ჩემი ანგარიში")
-    : "ანგარიში";
-
-  if (!user) return;
+  if (!user) {
+    $("accountLabel").textContent = "ანგარიში";
+    return;
+  }
 
   const name = user.user_metadata?.full_name || "მომხმარებელი";
   const contact = user.email || user.phone || "";
 
+  $("accountLabel").textContent = name;
   $("authContent").innerHTML = `
     <div class="account-state">
       <div class="account-avatar">${escapeHTML(name.trim().charAt(0).toUpperCase())}</div>
       <h2>გამარჯობა, ${escapeHTML(name)}</h2>
-      <p>${escapeHTML(contact)}</p>
-      <button class="auth-submit" id="logoutBtn" type="button">ანგარიშიდან გასვლა</button>
+      <p class="account-contact">${escapeHTML(contact)}</p>
+
+      <div class="account-tabs">
+        <button type="button" class="active" data-account-tab="profile">პროფილი</button>
+        <button type="button" data-account-tab="favorites">ფავორიტები</button>
+        <button type="button" data-account-tab="orders">შეკვეთები</button>
+      </div>
+
+      <section class="account-panel" data-account-panel="profile">
+        <form id="profileForm" class="account-profile-form">
+          <label for="profileName">სახელი და გვარი</label>
+          <input id="profileName" value="${escapeHTML(name)}" required maxlength="80">
+          <label>საკონტაქტო ინფორმაცია</label>
+          <div class="account-readonly">${escapeHTML(contact)}</div>
+          <button class="auth-submit" type="submit">მონაცემების შენახვა</button>
+        </form>
+        <p class="account-sync-note">შენი ინფორმაცია ინახება პირად ანგარიშში.</p>
+      </section>
+
+      <section class="account-panel" data-account-panel="favorites" hidden>
+        <div id="accountFavorites" class="account-list">იტვირთება...</div>
+      </section>
+
+      <section class="account-panel" data-account-panel="orders" hidden>
+        <div id="accountOrders" class="account-list">იტვირთება...</div>
+      </section>
+
+      <button class="auth-submit account-logout" id="logoutBtn" type="button">ანგარიშიდან გასვლა</button>
     </div>
   `;
+
+  document.querySelectorAll("[data-account-tab]").forEach(button => {
+    button.onclick = () => {
+      document.querySelectorAll("[data-account-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
+      document.querySelectorAll("[data-account-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.accountPanel !== button.dataset.accountTab;
+      });
+    };
+  });
+
+  $("profileForm").onsubmit = async event => {
+    event.preventDefault();
+    const updatedName = $("profileName").value.trim();
+    if (updatedName.length < 2) return toast("შეიყვანე სახელი და გვარი.");
+
+    const { data, error } = await sb.auth.updateUser({ data: { full_name: updatedName } });
+    if (error) return toast(error.message || "მონაცემები ვერ შეინახა.");
+
+    currentSession.user = data.user;
+    await persistAccountData();
+    updateAccountUI();
+    toast("პროფილი განახლდა.");
+  };
+
+  renderAccountFavorites();
+  renderAccountOrders();
 
   $("logoutBtn").onclick = async () => {
     try {
       const { error } = await sb.auth.signOut();
-
       if (error) throw error;
 
       currentSession = null;
+      cart = [];
+      favorites = [];
+      currentOrders = [];
+      accountDataReady = false;
+      localStorage.removeItem("cw_cart");
+      localStorage.removeItem("cw_favorites");
+      renderCart();
+      refreshFavoriteButtons();
       $("accountLabel").textContent = "ანგარიში";
       closeAuth();
       toast("ანგარიშიდან გამოხვედი");
@@ -2711,6 +2865,106 @@ function updateAccountUI() {
       toast(error.message || "გასვლისას შეცდომა მოხდა");
     }
   };
+}
+
+function renderAccountFavorites() {
+  const target = $("accountFavorites");
+  if (!target) return;
+
+  const cards = [...document.querySelectorAll("[data-product]")];
+  const saved = cards.filter(card => {
+    const id = card.querySelector("[data-fav]")?.dataset.fav;
+    return id && favorites.includes(id);
+  });
+
+  if (!saved.length) {
+    target.innerHTML = '<p class="account-empty">ფავორიტებში ჯერ არაფერი გაქვს დამატებული.</p>';
+    return;
+  }
+
+  target.innerHTML = saved.map(card => {
+    const id = card.querySelector("[data-fav]")?.dataset.fav || "";
+    const title = card.dataset.name || card.querySelector(".product-details h3")?.textContent || "პროდუქტი";
+    const price = card.querySelector(".product-price")?.textContent || "";
+    return `<div class="account-list-row"><div><strong>${escapeHTML(title)}</strong><small>${escapeHTML(price)}</small></div><button type="button" data-remove-favorite="${escapeHTML(id)}">წაშლა</button></div>`;
+  }).join("");
+
+  target.querySelectorAll("[data-remove-favorite]").forEach(button => {
+    button.onclick = () => {
+      toggleFavorite(button.dataset.removeFavorite);
+      renderAccountFavorites();
+    };
+  });
+}
+
+function renderAccountOrders() {
+  const target = $("accountOrders");
+  if (!target) return;
+
+  if (!currentOrders.length) {
+    target.innerHTML = '<p class="account-empty">შეკვეთების ისტორია ჯერ ცარიელია.</p>';
+    return;
+  }
+
+  target.innerHTML = currentOrders.map(order => {
+    const date = order.created_at ? new Date(order.created_at).toLocaleDateString("ka-GE") : "";
+    const items = Array.isArray(order.items) ? order.items : [];
+    const summary = items.map(item => `${escapeHTML(item.name)} × ${Number(item.quantity || 1)}`).join(", ");
+    return `<article class="account-order"><div class="account-order-top"><strong>${escapeHTML(order.order_number || "შეკვეთა")}</strong><span>${escapeHTML(order.status || "მიღებულია")}</span></div><small>${escapeHTML(date)}</small><p>${summary}</p><b>${Number(order.total || 0).toLocaleString("ka-GE")} ₾</b></article>`;
+  }).join("");
+}
+
+async function persistAccountData() {
+  if (!sb || !currentSession?.user) return;
+  const user = currentSession.user;
+  const { error } = await sb.from("customer_accounts").upsert({
+    user_id: user.id,
+    full_name: user.user_metadata?.full_name || null,
+    phone: user.phone || null,
+    favorites,
+    cart,
+    updated_at: new Date().toISOString()
+  }, { onConflict: "user_id" });
+
+  if (error) {
+    console.error("Account sync error:", error);
+    throw error;
+  }
+}
+
+async function loadAccountData(user) {
+  if (!sb || !user) return;
+
+  try {
+    const { data, error } = await sb.from("customer_accounts")
+      .select("*").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+
+    if (data) {
+      cart = Array.isArray(data.cart) ? data.cart : [];
+      favorites = Array.isArray(data.favorites) ? data.favorites : [];
+    } else {
+      cart = readStorage("cw_cart");
+      favorites = readStorage("cw_favorites");
+      await persistAccountData();
+    }
+
+    localStorage.setItem("cw_cart", JSON.stringify(cart));
+    localStorage.setItem("cw_favorites", JSON.stringify(favorites));
+    renderCart();
+    refreshFavoriteButtons();
+
+    const { data: orders, error: ordersError } = await sb.from("customer_orders")
+      .select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+    if (ordersError) throw ordersError;
+
+    currentOrders = orders || [];
+    accountDataReady = true;
+    updateAccountUI();
+  } catch (error) {
+    console.error("Customer account load error:", error);
+    toast("ანგარიშის მონაცემთა ბაზასთან კავშირი ვერ მოხერხდა. შეამოწმე Supabase-ის დაყენება.");
+  }
 }
 
 function openAuth() {
@@ -2746,12 +3000,23 @@ async function initAuth() {
 
     currentSession = data.session;
 
-    if (currentSession) updateAccountUI();
+    if (currentSession) {
+      updateAccountUI();
+      await loadAccountData(currentSession.user);
+    }
 
     sb.auth.onAuthStateChange((event, session) => {
       currentSession = session;
 
-      if (session) updateAccountUI();
+      if (session) {
+        updateAccountUI();
+        loadAccountData(session.user);
+      }
+
+      if (!session) {
+        accountDataReady = false;
+        currentOrders = [];
+      }
 
       if (event === "PASSWORD_RECOVERY") {
         openAuth();
