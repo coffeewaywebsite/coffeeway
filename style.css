@@ -3251,3 +3251,81 @@ main #products .product-filter {
   align-items: center;
 }
 
+
+
+/* JOURNAL — MATCH THE ABOUT SECTION'S CLEAN, CENTERED STYLE */
+main #journal {
+  background: var(--cw-section-white);
+  text-align: center;
+}
+
+main #journal > .eyebrow,
+main #journal > h2 {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+main #journal > .eyebrow {
+  margin-bottom: 25px;
+}
+
+main #journal > h2 {
+  margin-top: 0;
+  margin-bottom: 42px;
+}
+
+main #journal .journal-grid {
+  max-width: 1120px;
+  gap: 22px;
+  align-items: stretch;
+}
+
+main #journal .journal-card {
+  border: 1px solid rgba(53,75,60,.08);
+  border-radius: 24px;
+  background: #f8faf7;
+  text-align: center;
+}
+
+main #journal .journal-image {
+  aspect-ratio: 1.6 / 1;
+  background: #edf2ed;
+}
+
+main #journal .journal-copy {
+  padding: 25px 24px 29px;
+}
+
+main #journal .journal-copy h3,
+main #journal .journal-copy p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 330px;
+}
+
+@media (max-width: 850px) {
+  main #journal .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  main #journal {
+    padding: 76px 20px;
+  }
+
+  main #journal .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  main #journal .journal-card {
+    border-radius: 21px;
+  }
+
+  main #journal .journal-copy {
+    padding: 22px 20px 25px;
+  }
+}
