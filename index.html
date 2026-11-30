@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-48">
+<link rel="stylesheet" href="style.css?v=20261130-49">
   
 </head>
 
@@ -1848,12 +1848,15 @@ img { display: block; max-width: 100%; }
 <section class="product-page" id="productPage" aria-label="პროდუქტის დეტალები" aria-hidden="true">
   <div class="product-page-top">
     <a class="logo latin" href="#" aria-label="COFFEEWAY მთავარი">COFFEE<span>WAY</span></a>
-    <button class="product-page-back" id="productPageBack" type="button">
-      <span aria-hidden="true">←</span> უკან დაბრუნება
-    </button>
+    <button class="product-page-back" id="productPageBack" type="button">უკან დაბრუნება</button>
   </div>
   <div class="product-page-content">
-    <div class="product-page-image" id="productDetailImage"></div>
+    <div class="product-page-image">
+      <div class="product-page-image-media" id="productDetailImage"></div>
+      <button class="fav-button product-page-fav-button" id="productDetailFavorite" type="button" aria-label="რჩეულებში დამატება" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.8 2.5Z"/></svg>
+      </button>
+    </div>
     <div class="product-page-info">
       <p class="product-page-category" id="productDetailCategory"></p>
       <h1 id="productDetailName"></h1>
@@ -1869,9 +1872,6 @@ img { display: block; max-width: 100%; }
         </div>
       </div>
       <button class="product-page-add" id="productDetailAdd" type="button">კალათაში დამატება</button>
-      <button class="product-page-favorite" id="productDetailFavorite" type="button">
-        <span aria-hidden="true">♡</span> რჩეულებში დამატება
-      </button>
       <p class="product-page-note">COFFEEWAY — COFFEE, YOUR WAY.</p>
     </div>
   </div>
@@ -2833,7 +2833,7 @@ function openProductDetail(card) {
   $("productDetailDescription").textContent = activeProduct.description;
   $("productDetailQuantity").textContent = detailQuantity;
   $("productDetailFavorite").classList.toggle("active", favorites.includes(activeProduct.id));
-  $("productDetailFavorite").querySelector("span").textContent = favorites.includes(activeProduct.id) ? "♥" : "♡";
+  $("productDetailFavorite").setAttribute("aria-pressed", String(favorites.includes(activeProduct.id)));
 
   closeSearch();
   $("productPage").classList.add("show");
