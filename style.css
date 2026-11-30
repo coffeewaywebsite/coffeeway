@@ -2575,10 +2575,10 @@ main #about > h2 {
 }
 
 main #about > p:not(.eyebrow) {
-  margin-top: 15px;
+  margin-top: 9px;
   color: var(--cw-section-muted);
   font-size: 14px;
-  line-height: 2.15;
+  line-height: 1.85;
 }
 
 main #about > .about-tagline {
