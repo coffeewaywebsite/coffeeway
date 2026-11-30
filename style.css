@@ -746,7 +746,8 @@ img { display: block; max-width: 100%; }
   transform: translateY(-2px);
 }
 
-.hero .button { margin-top: 30px; }
+.hero .eyebrow { margin-bottom: 0; }
+.hero .button { margin-top: 24px; }
 
 .hero-image {
   min-height: 590px;
