@@ -3683,3 +3683,8 @@ main .hero .button {
     max-width: 520px;
   }
 }
+
+/* HERO — subtle COFFEEWAY green photo tint (test) */
+main .hero-card::after {
+  background: rgba(38, 59, 44, .22) !important;
+}
