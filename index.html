@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-57">
+<link rel="stylesheet" href="style.css?v=20261130-58">
   
 </head>
 
@@ -2804,6 +2804,7 @@ function updateAccountUI() {
   }
 
   const name = user.user_metadata?.full_name || "მომხმარებელი";
+  const isPhoneAccount = Boolean(user.phone);
   const contact = user.email || user.phone || "";
 
   $("accountLabel").textContent = name;
@@ -2823,15 +2824,21 @@ function updateAccountUI() {
         <form id="profileForm" class="account-profile-form">
           <label for="profileName">სახელი და გვარი</label>
           <input id="profileName" value="${escapeHTML(name)}" required maxlength="80">
-          <label>ელფოსტა</label>
-          <div class="account-readonly">${escapeHTML(user.email || "")}</div>
+          <label for="profileEmail">ელფოსტა</label>
+          ${isPhoneAccount
+            ? `<input id="profileEmail" type="email" value="${escapeHTML(user.email || "")}" maxlength="254" placeholder="name@example.com">`
+            : `<div class="account-readonly">${escapeHTML(user.email || "")}</div>`}
           <label for="profilePhone">საკონტაქტო ნომერი</label>
-          <input id="profilePhone" type="tel" value="${escapeHTML(user.user_metadata?.contact_phone || user.phone || "")}" maxlength="30" placeholder="+995 5XX XX XX XX">
+          ${isPhoneAccount
+            ? `<div class="account-readonly">${escapeHTML(user.phone || "")}</div>`
+            : `<input id="profilePhone" type="tel" value="${escapeHTML(user.user_metadata?.contact_phone || "")}" maxlength="30" placeholder="+995 5XX XX XX XX">`}
           <label for="profileAddress">მიწოდების ძირითადი მისამართი</label>
           <input id="profileAddress" value="${escapeHTML(savedAddresses[0] || "")}" maxlength="240" placeholder="ქალაქი, ქუჩა, სახლის ნომერი">
           <button class="auth-submit" type="submit">მონაცემების შენახვა</button>
         </form>
-        <p class="account-sync-note">შენი ინფორმაცია ინახება პირად ანგარიშში.</p>
+        <p class="account-sync-note">${isPhoneAccount
+          ? "ტელეფონის ნომერი დადასტურებულია და უცვლელია. ელფოსტის შეცვლას დადასტურება დასჭირდება."
+          : "ელფოსტა დადასტურებულია და უცვლელია. შეგიძლია შეცვალო საკონტაქტო ნომერი."}</p>
       </section>
 
       <section class="account-panel" data-account-panel="favorites" hidden>
@@ -2860,19 +2867,42 @@ function updateAccountUI() {
     const updatedName = $("profileName").value.trim();
     if (updatedName.length < 2) return toast("შეიყვანე სახელი და გვარი.");
 
-    const updatedPhone = $("profilePhone").value.trim();
     const updatedAddress = $("profileAddress").value.trim();
+    const updatedPhone = isPhoneAccount ? (user.phone || "") : normalizePhone($("profilePhone").value.trim());
+    const updatedEmail = isPhoneAccount ? $("profileEmail").value.trim().toLowerCase() : "";
+
+    if (!isPhoneAccount && updatedPhone && !/^\\+[1-9]\\d{7,14}$/.test(updatedPhone)) {
+      return toast("შეიყვანე სწორი ტელეფონის ნომერი საერთაშორისო ფორმატით.");
+    }
+    if (isPhoneAccount && updatedEmail && !validEmail(updatedEmail)) {
+      return toast("შეიყვანე სწორი ელფოსტის მისამართი.");
+    }
+
     savedAddresses = updatedAddress
       ? [updatedAddress, ...savedAddresses.filter(address => address !== updatedAddress)].slice(0, 5)
       : [];
-    const { data, error } = await sb.auth.updateUser({ data: { full_name: updatedName, contact_phone: updatedPhone } });
+
+    const profileUpdate = { data: { full_name: updatedName } };
+    if (!isPhoneAccount) profileUpdate.data.contact_phone = updatedPhone;
+
+    const { data, error } = await sb.auth.updateUser(profileUpdate);
     if (error) return toast(error.message || "მონაცემები ვერ შეინახა.");
 
     currentSession.user = data.user;
+
+    let emailNeedsConfirmation = false;
+    if (isPhoneAccount && updatedEmail && updatedEmail !== (user.email || "").toLowerCase()) {
+      const { error: emailError } = await sb.auth.updateUser({ email: updatedEmail });
+      if (emailError) return toast(emailError.message || "ელფოსტის ცვლილება ვერ გაიგზავნა.");
+      emailNeedsConfirmation = true;
+    }
+
     try {
       await persistAccountData();
       updateAccountUI();
-      toast("პროფილი განახლდა.");
+      toast(emailNeedsConfirmation
+        ? "პროფილი განახლდა. ახალი ელფოსტის გასააქტიურებლად დაადასტურე წერილი."
+        : "პროფილი განახლდა.");
     } catch (syncError) {
       toast("პროფილი შეიცვალა, მაგრამ მონაცემთა ბაზასთან სინქრონიზაცია ვერ მოხერხდა.");
       console.error(syncError);
