@@ -3684,7 +3684,7 @@ main .hero .button {
   }
 }
 
-/* ACCOUNT + CART — centered text inside fields and content areas */
+/* ACCOUNT — centered text and precise vertical alignment */
 .auth-card {
   text-align: center;
 }
@@ -3709,32 +3709,12 @@ main .hero .button {
 
 .auth-card .field input {
   text-align: center;
+  padding-top: 3px;
+  padding-bottom: 0;
 }
 
 .auth-card .field input.password-input {
   padding-left: 75px;
   padding-right: 75px;
-}
-
-.drawer-head h3 {
-  flex: 1;
-  text-align: center;
-}
-
-.cart-item > div:not(.cart-item-media) {
-  text-align: center;
-}
-
-.cart-item .quantity {
-  justify-content: center;
-}
-
-.cart-item .remove {
-  text-align: center;
-}
-
-.total-row {
-  justify-content: center;
-  gap: 12px;
 }
 
