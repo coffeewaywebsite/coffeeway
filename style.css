@@ -911,7 +911,7 @@ img { display: block; max-width: 100%; }
   gap: 20px;
 }
 
-.product { min-width: 0; }
+.product { min-width: 0; cursor: pointer; }
 
 .product-photo {
   position: relative;
