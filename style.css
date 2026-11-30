@@ -3792,7 +3792,7 @@ button.latin,
 /* HERO — keep eyebrow high and place CTA directly beneath it */
 main .hero .eyebrow {
   position: absolute;
-  top: clamp(80px, 7.5vw, 108px);
+  top: calc(clamp(80px, 7.5vw, 108px) + 10px);
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -3800,7 +3800,7 @@ main .hero .eyebrow {
 
 main .hero .button {
   position: absolute;
-  top: calc(clamp(80px, 7.5vw, 108px) + 44px);
+  top: calc(clamp(80px, 7.5vw, 108px) + 54px);
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
