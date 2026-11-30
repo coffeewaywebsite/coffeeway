@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-53">
+<link rel="stylesheet" href="style.css?v=20261130-54">
   
 </head>
 
@@ -2110,18 +2110,22 @@ function escapeHTML(value) {
 
 function showMessage(message, error = false) {
   const el = $("authMessage");
+  if (!el) return;
   el.textContent = message;
   el.classList.toggle("error", error);
   el.classList.add("show");
 }
 
 function clearMessage() {
-  $("authMessage").classList.remove("show", "error");
+  const el = $("authMessage");
+  if (el) el.classList.remove("show", "error");
 }
 
 function setBusy(busy) {
-  $("authSubmit").disabled = busy;
-  $("authSubmit").textContent = busy ? "მოითმინე..." : submitLabel();
+  const submit = $("authSubmit");
+  if (!submit) return;
+  submit.disabled = busy;
+  submit.textContent = busy ? "მოითმინე..." : submitLabel();
 }
 
 function readStorage(key, fallback = []) {
@@ -2837,9 +2841,14 @@ function updateAccountUI() {
     if (error) return toast(error.message || "მონაცემები ვერ შეინახა.");
 
     currentSession.user = data.user;
-    await persistAccountData();
-    updateAccountUI();
-    toast("პროფილი განახლდა.");
+    try {
+      await persistAccountData();
+      updateAccountUI();
+      toast("პროფილი განახლდა.");
+    } catch (syncError) {
+      toast("პროფილი შეიცვალა, მაგრამ მონაცემთა ბაზასთან სინქრონიზაცია ვერ მოხერხდა.");
+      console.error(syncError);
+    }
   };
 
   renderAccountFavorites();
