@@ -3039,7 +3039,7 @@ main .hero .button:hover {
 /* COFFEEWAY HERO — user's uploaded photograph */
 main .hero-image,
 main .hero-image.media-empty {
-  background-image: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/A2A247D6-8C19-4CFF-87A8-1631EC3C7F26.PNG");
+  background-image: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/A2A247D6-8C19-4CFF-87A8-1631EC3C7F26.PNG?v=2");
   background-size: cover;
   background-position: center 54%;
   background-repeat: no-repeat;
