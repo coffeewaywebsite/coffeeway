@@ -2203,12 +2203,28 @@ function saveCart() {
   if (currentSession?.user) persistAccountData().catch(error => console.error("Cart sync error:", error));
 }
 
-function addToCart(productId = PRODUCT.id, quantity = 1) {
-  const product = PRODUCT;
+function addToCart(productId = PRODUCT.id, quantity = 1, productData = null) {
+  const card = [...document.querySelectorAll("[data-product]")].find(element =>
+    element.querySelector("[data-add]")?.dataset.add === productId
+  );
+
+  const cardPrice = card?.querySelector(".product-price")?.textContent || "";
+  const product = {
+    ...PRODUCT,
+    ...(card ? {
+      name: card.dataset.name || card.querySelector(".product-details h3")?.textContent || PRODUCT.name,
+      price: Number(cardPrice.replace(/[^0-9.]/g, "")) || PRODUCT.price,
+      description: card.dataset.description || PRODUCT.description,
+      image: card.querySelector(".product-photo img")?.getAttribute("src") || ""
+    } : {}),
+    ...(productData || {}),
+    id: productId
+  };
+
   const item = cart.find(x => x.id === productId);
 
   if (item) item.quantity += quantity;
-  else cart.push({ ...product, id: productId, quantity });
+  else cart.push({ ...product, quantity });
 
   saveCart();
   toast("პროდუქტი დაემატა კალათაში");
@@ -2402,10 +2418,8 @@ function refreshFavoriteButtons() {
   }
 }
 
-document.querySelectorAll("[data-add]").forEach(button => {
-  button.onclick = () => addToCart(button.dataset.add);
-});
-
+// კალათაში დამატება დელეგირებულია, რათა Supabase-იდან ჩატვირთულ
+// და დინამიკურად დამატებულ პროდუქტებზეც ყოველთვის იმუშაოს.
 document.querySelectorAll("[data-fav]").forEach(button => {
   const id = button.dataset.fav;
   button.classList.toggle("active", favorites.includes(id));
@@ -3044,7 +3058,7 @@ $("productQuantityPlus").onclick = () => {
   $("productDetailQuantity").textContent = detailQuantity;
 };
 $("productDetailAdd").onclick = () => {
-  if (activeProduct) addToCart(activeProduct.id, detailQuantity);
+  if (activeProduct) addToCart(activeProduct.id, detailQuantity, activeProduct);
 };
 $("productDetailFavorite").onclick = () => {
   if (activeProduct) toggleFavorite(activeProduct.id);
@@ -3053,6 +3067,14 @@ $("productDetailFavorite").onclick = () => {
 const productGrid = document.querySelector("#products .products");
 if (productGrid) {
   productGrid.addEventListener("click", event => {
+    const addButton = event.target.closest("[data-add]");
+    if (addButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      addToCart(addButton.dataset.add);
+      return;
+    }
+
     if (event.target.closest("button, a")) return;
     const card = event.target.closest("[data-product]");
     if (card) openProductDetail(card);
