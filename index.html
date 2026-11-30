@@ -1728,6 +1728,16 @@ img { display: block; max-width: 100%; }
 .payment-copy small{color:#92998f;font-size:9px}
 .payment-soon{margin-left:auto;color:#92998f;font-size:8px;white-space:nowrap}
 .checkout-payment-note{margin-top:10px;color:#92998f;font-size:9px;line-height:1.75}
+
+/* Private manager and Messenger */
+.manager-nav{display:none!important}.manager-nav.visible{display:inline-flex!important}
+.manager-shell{position:fixed;inset:0;z-index:120;background:#f7f8f6;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.2s}.manager-shell.show{opacity:1;visibility:visible}
+.manager-top{height:64px;padding:0 24px;background:#fff;border-bottom:1px solid #e8ebe6;display:flex;align-items:center;justify-content:space-between}.manager-top strong{font:800 17px var(--latin)}.manager-top strong span{color:#718675}.manager-top small{display:block;margin-top:4px;color:#92998f;font-size:9px}.manager-close{border:1px solid #e7ebe5;background:#fff;border-radius:25px;padding:9px 14px;font-size:10px}
+.manager-body{min-height:0;flex:1;display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px;padding:12px;max-width:1500px;width:100%;margin:auto}.manager-sidebar,.manager-content{background:#fff;border:1px solid #e9ece7;border-radius:17px;min-height:0}.manager-sidebar{padding:15px 9px}.manager-sidebar h2{padding:4px 10px 13px;font-size:13px}.manager-navitem{width:100%;border:0;background:transparent;text-align:left;padding:11px;border-radius:10px;font-size:10px;color:#697267;display:flex;justify-content:space-between}.manager-navitem.active,.manager-navitem:hover{background:#f0f4ef;color:#304535}.manager-content{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);overflow:hidden}.manager-list{border-right:1px solid #edf0eb;display:flex;flex-direction:column;min-width:0;min-height:0}.manager-list-head{padding:16px;border-bottom:1px solid #edf0eb}.manager-list-head h3{font-size:14px}.manager-list-head p{margin-top:5px;color:#92998f;font-size:9px}.manager-search{width:100%;height:36px;margin-top:11px;padding:0 10px;border:1px solid #e9ece7;border-radius:10px;font:inherit;font-size:10px}.manager-conversations{overflow:auto;min-height:0;padding:7px}.manager-conversation{width:100%;border:0;background:#fff;border-radius:11px;text-align:left;padding:10px 8px;display:grid;grid-template-columns:33px minmax(0,1fr) auto;gap:8px;align-items:center}.manager-conversation:hover,.manager-conversation.active{background:#f2f5f1}.manager-avatar{width:33px;height:33px;border-radius:50%;background:#e9efe8;color:#3e5742;display:grid;place-items:center;font-size:12px}.manager-conv-copy{min-width:0}.manager-conv-copy strong,.manager-conv-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.manager-conv-copy strong{font-size:10px}.manager-conv-copy small{margin-top:5px;color:#92998f;font-size:8px}.manager-conv-meta{font:8px var(--latin);color:#9aa196}.manager-unread{display:block;margin-top:5px;color:#354b3c}
+.manager-chat{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fcfdfb}.manager-chat-head{padding:15px 17px;border-bottom:1px solid #edf0eb;background:#fff;display:flex;justify-content:space-between;gap:10px}.manager-chat-head strong{font-size:12px}.manager-chat-head small{display:block;margin-top:5px;color:#90988e;font-size:9px}.manager-chat-actions{display:flex;gap:5px;flex-wrap:wrap}.manager-action{border:1px solid #e6eae4;background:#fff;color:#596257;border-radius:18px;padding:7px 9px;font-size:8px}.manager-messages{flex:1;min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:9px}.manager-message{max-width:78%;padding:10px 13px;border-radius:13px;background:#f0f2ee;color:#354035;align-self:flex-start;font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.manager-message.admin{align-self:flex-end;background:#354b3c;color:#fff}.manager-message small{display:block;margin-top:5px;font:8px var(--latin);opacity:.65;text-align:right}.manager-reply{display:flex;gap:8px;padding:11px 14px;border-top:1px solid #edf0eb;background:#fff}.manager-reply textarea{flex:1;min-width:0;min-height:42px;max-height:110px;resize:vertical;border:1px solid #e6eae4;border-radius:11px;padding:10px;font:inherit;font-size:10px}.manager-reply button{border:0;border-radius:11px;padding:0 17px;background:#354b3c;color:#fff;font-size:10px}.manager-empty{margin:auto;padding:22px;color:#92998f;text-align:center;font-size:10px;line-height:2}
+.chat-body{padding:0;display:flex;flex-direction:column;min-height:280px}.chat-identity-form{padding:0 20px 20px}.chat-intro{margin:15px 18px 12px}.chat-thread{height:255px;max-height:42vh;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#fbfcfa}.chat-bubble{max-width:85%;align-self:flex-start;padding:9px 11px;border-radius:12px;background:#eef2ec;color:#354035;font-size:10px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.admin{align-self:flex-end;background:#354b3c;color:#fff}.chat-bubble small{display:block;margin-top:4px;font:8px var(--latin);opacity:.65;text-align:right}.chat-closed-note{padding:9px 15px;color:#8c9489;font-size:9px;text-align:center}.chat-restart{margin:0 auto 12px;border:1px solid #e6eae4;border-radius:18px;padding:7px 12px;background:#fff;font-size:9px}
+@media(max-width:800px){.manager-body{grid-template-columns:1fr;padding:7px;gap:7px}.manager-sidebar{padding:7px}.manager-sidebar h2{display:none}.manager-sidebar nav{display:flex;overflow:auto;gap:4px}.manager-navitem{white-space:nowrap;width:auto;padding:9px}.manager-content{grid-template-columns:minmax(115px,38%) minmax(0,1fr)}.manager-list-head{padding:10px 8px}.manager-list-head p{display:none}.manager-list-head h3{font-size:11px}.manager-search{height:31px}.manager-conversation{grid-template-columns:27px minmax(0,1fr);padding:8px 4px;gap:5px}.manager-avatar{width:27px;height:27px}.manager-conv-meta{display:none}.manager-chat-head{padding:10px 8px}.manager-chat-head strong{font-size:10px}.manager-action{padding:6px;font-size:7px}.manager-messages{padding:9px 7px}.manager-message{max-width:94%;font-size:9px}.manager-reply{padding:7px}.manager-reply button{padding:0 9px}.manager-top{padding:0 10px}}
+
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
@@ -1752,6 +1762,7 @@ img { display: block; max-width: 100%; }
         <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
       </button>
 
+      <button class="nav-button manager-nav" id="managerBtn" type="button">მენეჯერი</button>
       <button class="nav-button" id="accountBtn" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.5-4 3.2-6.2 7.5-6.2s7 2.2 7.5 6.2"/></svg>
         <span class="nav-label" id="accountLabel">ანგარიში</span>
@@ -2036,33 +2047,8 @@ img { display: block; max-width: 100%; }
   </section>
 </div>
 
-<!-- CHAT -->
-<section class="chat-window" id="chatWindow" aria-label="COFFEEWAY Live Chat">
-  <div class="chat-head">
-    <div>
-      <strong>COFFEEWAY Support</strong>
-      <small>მოგესალმებით ჩვენს ჩატში</small>
-    </div>
-    <button class="chat-close" id="chatClose" type="button" aria-label="ჩატის დახურვა">×</button>
-  </div>
-
-  <div class="chat-body">
-    <div class="chat-intro" id="chatIntro">მიმოწერის დასაწყებად შეავსე სახელი და ტელეფონის ნომერი.</div>
-    <form class="chat-identity-form" id="chatIdentityForm">
-      <input id="chatName" type="text" placeholder="სახელი და გვარი" autocomplete="name" required>
-      <input id="chatPhone" type="tel" placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
-      <button type="submit">ჩატის დაწყება</button>
-      <div class="chat-identity-message" id="chatIdentityMessage" role="status" aria-live="polite"></div>
-    </form>
-    <form class="chat-form" id="chatForm" hidden>
-      <input id="chatMessage" type="text" placeholder="დაწერე შეტყობინება..." autocomplete="off" required>
-      <button type="submit" aria-label="გაგზავნა">+</button>
-    </form>
-  </div>
-
-  <div class="chat-foot">სატესტო ჩატის ინტერფეისი · შეტყობინებების ოპერატორთან მიწოდება ჯერ არ არის დაკავშირებული.</div>
-</section>
-
+<section class="manager-shell" id="managerShell" aria-label="COFFEEWAY მენეჯერი" aria-hidden="true"><header class="manager-top"><div><strong>COFFEE<span>WAY</span> MANAGER</strong><small>პირადი მართვის სივრცე · v.zumbadze@icloud.com</small></div><button class="manager-close" id="managerClose" type="button">მთავარ გვერდზე დაბრუნება</button></header><div class="manager-body"><aside class="manager-sidebar"><h2>მართვის პანელი</h2><nav><button class="manager-navitem active" data-manager-folder="inbox" type="button">შემოსული <b id="managerInboxCount">0</b></button><button class="manager-navitem" data-manager-folder="archive" type="button">არქივი</button><button class="manager-navitem" data-manager-folder="trash" type="button">წაშლილი</button></nav></aside><section class="manager-content"><div class="manager-list"><div class="manager-list-head"><h3 id="managerFolderTitle">შემოსული შეტყობინებები</h3><p>მომხმარებლებთან მიმოწერა</p><input class="manager-search" id="managerSearch" placeholder="ძიება..." type="search"></div><div class="manager-conversations" id="managerConversations"><div class="manager-empty">იტვირთება...</div></div></div><section class="manager-chat"><div class="manager-chat-head"><div><strong id="managerChatName">აირჩიე საუბარი</strong><small id="managerChatInfo">მომხმარებლის მიმოწერა</small></div><div class="manager-chat-actions" id="managerChatActions" hidden><button class="manager-action" id="managerCloseConversation" type="button">დახურვა</button><button class="manager-action" id="managerArchiveConversation" type="button">არქივი</button><button class="manager-action" id="managerDeleteConversation" type="button">წაშლა</button></div></div><div class="manager-messages" id="managerMessages"><div class="manager-empty">აქ გამოჩნდება მიმოწერა.</div></div><form class="manager-reply" id="managerReply" hidden><textarea id="managerReplyText" rows="1" maxlength="2000" placeholder="დაწერე პასუხი..."></textarea><button type="submit">გაგზავნა</button></form></section></section></div></section>
+<section class="chat-window" id="chatWindow" aria-label="COFFEEWAY Live Chat"><div class="chat-head"><div><strong>COFFEEWAY Support</strong><small id="chatStatusText">მოგვწერე ნებისმიერ დროს</small></div><button class="chat-close" id="chatClose" type="button" aria-label="დახურვა">×</button></div><div class="chat-body"><div class="chat-intro" id="chatIntro">მოგვწერე და ჩვენი გუნდი დაგეხმარება.</div><form class="chat-identity-form" id="chatIdentityForm"><input id="chatName" type="text" placeholder="სახელი და გვარი" maxlength="80" autocomplete="name" required><input id="chatPhone" type="tel" placeholder="+995 5XX XX XX XX" autocomplete="tel" required><button type="submit">ჩატის დაწყება</button><div class="chat-identity-message" id="chatIdentityMessage" role="status"></div></form><div class="chat-thread" id="chatThread" hidden></div><form class="chat-form" id="chatForm" hidden><input id="chatMessage" type="text" placeholder="დაწერე შეტყობინება..." maxlength="2000" autocomplete="off" required><button type="submit" aria-label="გაგზავნა">➤</button></form><div class="chat-closed-note" id="chatClosedNote" hidden>საუბარი დასრულებულია.</div><button class="chat-restart" id="chatRestart" type="button" hidden>ახალი საუბრის დაწყება</button></div><div class="chat-foot">COFFEEWAY · მომხმარებელთა მხარდაჭერა</div></section>
 <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Live Chat-ის გახსნა" aria-expanded="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25a8.75 8.75 0 0 0-7.1 13.86L4 20.75l3.85-1.2A8.75 8.75 0 1 0 12 3.25Z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.6"/></svg>
 </button>
@@ -2889,6 +2875,7 @@ async function initAuth() {
     if (error) throw error;
 
     currentSession = data.session;
+    refreshManagerAccess();
 
     if (currentSession) {
       updateAccountUI();
@@ -2897,6 +2884,7 @@ async function initAuth() {
 
     sb.auth.onAuthStateChange((event, session) => {
       currentSession = session;
+      refreshManagerAccess();
 
       if (session) {
         updateAccountUI();
@@ -3131,68 +3119,41 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* LIVE CHAT */
 
-function unlockChat() {
-  const savedName = sessionStorage.getItem("cw_chat_name");
-  const savedPhone = sessionStorage.getItem("cw_chat_phone");
-  if (!savedName || !savedPhone) return false;
+/* LIVE CHAT / PRIVATE MANAGER */
+const CHAT_ADMIN_EMAIL="v.zumbadze@icloud.com";
+let chatToken=sessionStorage.getItem("cw_chat_token")||"",chatConversationId=null,chatPollTimer=null,managerPollTimer=null,managerMessagesPoll=null,managerFolder="inbox",managerConversations=[],managerActiveConversation=null;
+function chatUUID(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)})}
+function ensureChatToken(){if(!chatToken){chatToken=chatUUID();sessionStorage.setItem("cw_chat_token",chatToken)}return chatToken}
+function isChatAdmin(){return(currentSession?.user?.email||"").toLowerCase()===CHAT_ADMIN_EMAIL}
+function refreshManagerAccess(){const ok=isChatAdmin();$("managerBtn").classList.toggle("visible",ok);if(!ok&&$("managerShell").classList.contains("show"))closeManager()}
+function chatTime(v){try{return new Date(v).toLocaleString("ka-GE",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}catch(_){return""}}
+function renderChatMessages(ms){const el=$("chatThread"),near=el.scrollHeight-el.scrollTop-el.clientHeight<70;el.innerHTML=(ms||[]).map(m=>'<div class="chat-bubble '+(m.sender==="admin"?"admin":"")+'">'+escapeHTML(m.body)+'<small>'+chatTime(m.created_at)+'</small></div>').join("");if(near)el.scrollTop=el.scrollHeight}
+async function loadCustomerChat(){if(!sb||!chatToken||!chatConversationId)return;const{data,error}=await sb.rpc("cw_chat_customer_history",{p_token:chatToken});if(error){console.error(error);return}if(!data)return;renderChatMessages(data.messages||[]);const closed=data.conversation?.status==="closed";$("chatForm").hidden=closed;$("chatClosedNote").hidden=!closed;$("chatRestart").hidden=!closed;$("chatStatusText").textContent=closed?"საუბარი დახურულია":"მიმოწერა აქტიურია"}
+function startCustomerChatPolling(){clearInterval(chatPollTimer);loadCustomerChat();chatPollTimer=setInterval(loadCustomerChat,2500)}
+function unlockChat(){const n=sessionStorage.getItem("cw_chat_name");if(!n||!chatToken)return;$("chatIdentityForm").hidden=true;$("chatThread").hidden=false;$("chatForm").hidden=false;$("chatIntro").textContent="გამარჯობა, "+n+". შეგიძლია მოგვწერო."}
+async function restoreCustomerChat(){const n=sessionStorage.getItem("cw_chat_name"),p=sessionStorage.getItem("cw_chat_phone");if(!n||!p||!chatToken||!sb)return;const{data,error}=await sb.rpc("cw_chat_start",{p_token:chatToken,p_name:n,p_phone:p});if(!error){chatConversationId=data;unlockChat();startCustomerChatPolling()}}
+$("chatLauncher").onclick=()=>{const v=$("chatWindow").classList.toggle("show");$("chatLauncher").setAttribute("aria-expanded",String(v));if(v&&chatConversationId)loadCustomerChat()};
+$("chatClose").onclick=()=>{$("chatWindow").classList.remove("show");$("chatLauncher").setAttribute("aria-expanded","false")};
+$("chatIdentityForm").onsubmit=async e=>{e.preventDefault();const name=$("chatName").value.trim(),phone=normalizePhone($("chatPhone").value.trim()),msg=$("chatIdentityMessage");msg.classList.remove("show");if(name.length<2){msg.textContent="გთხოვ, მიუთითე სახელი და გვარი.";msg.classList.add("show");return}if(!/^\+9955\d{8}$/.test(phone)){msg.textContent="მიუთითე სწორი ქართული მობილურის ნომერი.";msg.classList.add("show");return}if(!sb){msg.textContent="ჩატის სერვისი დროებით მიუწვდომელია.";msg.classList.add("show");return}const{data,error}=await sb.rpc("cw_chat_start",{p_token:ensureChatToken(),p_name:name,p_phone:phone});if(error){console.error(error);msg.textContent="ჩატის გახსნა ვერ მოხერხდა.";msg.classList.add("show");return}chatConversationId=data;sessionStorage.setItem("cw_chat_name",name);sessionStorage.setItem("cw_chat_phone",phone);unlockChat();startCustomerChatPolling();$("chatMessage").focus()};
+$("chatForm").onsubmit=async e=>{e.preventDefault();const body=$("chatMessage").value.trim();if(!body||!sb)return;$("chatMessage").disabled=true;const{error}=await sb.rpc("cw_chat_customer_send",{p_token:chatToken,p_body:body});$("chatMessage").disabled=false;if(error){toast("შეტყობინება ვერ გაიგზავნა");return}$("chatMessage").value="";loadCustomerChat()};
+$("chatRestart").onclick=()=>{clearInterval(chatPollTimer);chatToken="";chatConversationId=null;["cw_chat_token","cw_chat_name","cw_chat_phone"].forEach(k=>sessionStorage.removeItem(k));$("chatThread").innerHTML="";$("chatIdentityForm").reset();$("chatIdentityForm").hidden=false;$("chatThread").hidden=true;$("chatForm").hidden=true;$("chatClosedNote").hidden=true;$("chatRestart").hidden=true;$("chatIntro").textContent="მოგვწერე და ჩვენი გუნდი დაგეხმარება."};
+function managerEscape(v){return escapeHTML(String(v??""))}
+function setManagerFolder(folder){managerFolder=folder;document.querySelectorAll("[data-manager-folder]").forEach(x=>x.classList.toggle("active",x.dataset.managerFolder===folder));$("managerFolderTitle").textContent=folder==="archive"?"არქივი":folder==="trash"?"წაშლილი საუბრები":"შემოსული შეტყობინებები";managerActiveConversation=null;$("managerChatName").textContent="აირჩიე საუბარი";$("managerChatInfo").textContent="მომხმარებლის მიმოწერა";$("managerChatActions").hidden=true;$("managerReply").hidden=true;$("managerMessages").innerHTML='<div class="manager-empty">აირჩიე საუბარი.</div>';loadManagerConversations()}
+async function loadManagerConversations(){if(!isChatAdmin()||!sb)return;const{data,error}=await sb.rpc("cw_chat_admin_list",{p_folder:managerFolder});if(error){console.error(error);$("managerConversations").innerHTML='<div class="manager-empty">ჩატების ჩატვირთვა ვერ მოხერხდა. გაუშვი SQL მიგრაცია.</div>';return}managerConversations=Array.isArray(data)?data:[];$("managerInboxCount").textContent=managerFolder==="inbox"?managerConversations.filter(x=>x.admin_unread).length:managerConversations.length;const q=$("managerSearch").value.trim().toLocaleLowerCase("ka"),items=managerConversations.filter(c=>[c.customer_name,c.phone,c.last_message].join(" ").toLocaleLowerCase("ka").includes(q));$("managerConversations").innerHTML=items.length?items.map(c=>'<button class="manager-conversation '+(managerActiveConversation===c.id?"active":"")+'" data-manager-chat="'+c.id+'" type="button"><span class="manager-avatar">'+managerEscape((c.customer_name||"?").slice(0,1))+'</span><span class="manager-conv-copy"><strong>'+managerEscape(c.customer_name)+'</strong><small>'+managerEscape(c.last_message||"ახალი საუბარი")+'</small></span><span class="manager-conv-meta">'+chatTime(c.last_message_at)+(c.admin_unread?'<i class="manager-unread">●</i>':"")+'</span></button>').join(""):'<div class="manager-empty">საუბრები ჯერ არ არის.</div>';$("managerConversations").querySelectorAll("[data-manager-chat]").forEach(x=>x.onclick=()=>openManagerConversation(x.dataset.managerChat))}
+async function openManagerConversation(id){managerActiveConversation=id;const c=managerConversations.find(x=>x.id===id);if(!c)return;$("managerChatName").textContent=c.customer_name;$("managerChatInfo").textContent=(c.phone||"")+" · "+(c.status==="closed"?"დახურული":"აქტიური");$("managerChatActions").hidden=false;$("managerReply").hidden=managerFolder==="trash"||c.status==="closed";$("managerCloseConversation").textContent=c.status==="closed"?"ხელახლა გახსნა":"დახურვა";$("managerArchiveConversation").textContent=managerFolder==="archive"?"არქივიდან დაბრუნება":"არქივი";$("managerDeleteConversation").textContent=managerFolder==="trash"?"სამუდამოდ წაშლა":"წაშლა";await loadManagerMessages();clearInterval(managerMessagesPoll);managerMessagesPoll=setInterval(loadManagerMessages,2500)}
+async function loadManagerMessages(){if(!isChatAdmin()||!managerActiveConversation||!sb)return;const{data,error}=await sb.rpc("cw_chat_admin_history",{p_conversation:managerActiveConversation});if(error){console.error(error);return}const el=$("managerMessages"),near=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=(data||[]).map(m=>'<div class="manager-message '+(m.sender==="admin"?"admin":"")+'">'+managerEscape(m.body)+'<small>'+chatTime(m.created_at)+'</small></div>').join("")||'<div class="manager-empty">ჯერ შეტყობინებები არ არის.</div>';if(near)el.scrollTop=el.scrollHeight;$("managerReply").hidden=managerFolder==="trash"||managerConversations.find(c=>c.id===managerActiveConversation)?.status==="closed";loadManagerConversations()}
+$("managerReply").onsubmit=async e=>{e.preventDefault();const body=$("managerReplyText").value.trim();if(!body||!managerActiveConversation)return;$("managerReplyText").disabled=true;const{error}=await sb.rpc("cw_chat_admin_send",{p_conversation:managerActiveConversation,p_body:body});$("managerReplyText").disabled=false;if(error){toast("პასუხის გაგზავნა ვერ მოხერხდა");return}$("managerReplyText").value="";loadManagerMessages()};
+async function managerAction(action){if(!managerActiveConversation)return;const{error}=await sb.rpc("cw_chat_admin_action",{p_conversation:managerActiveConversation,p_action:action});if(error){toast("მოქმედება ვერ შესრულდა");return}clearInterval(managerMessagesPoll);managerActiveConversation=null;$("managerChatActions").hidden=true;$("managerReply").hidden=true;$("managerMessages").innerHTML='<div class="manager-empty">მოქმედება შესრულებულია.</div>';loadManagerConversations()}
+$("managerCloseConversation").onclick=()=>managerAction(managerFolder==="trash"?"reopen":managerConversations.find(c=>c.id===managerActiveConversation)?.status==="closed"?"reopen":"close");
+$("managerArchiveConversation").onclick=()=>managerAction(managerFolder==="archive"?"unarchive":"archive");
+$("managerDeleteConversation").onclick=()=>managerAction(managerFolder==="trash"?"purge":"trash");
+$("managerSearch").addEventListener("input",loadManagerConversations);
+document.querySelectorAll("[data-manager-folder]").forEach(x=>x.onclick=()=>setManagerFolder(x.dataset.managerFolder));
+function openManager(){if(!isChatAdmin()){toast("წვდომა შეზღუდულია.");return}$("managerShell").classList.add("show");$("managerShell").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setManagerFolder("inbox");clearInterval(managerPollTimer);managerPollTimer=setInterval(loadManagerConversations,5000)}
+function closeManager(){$("managerShell").classList.remove("show");$("managerShell").setAttribute("aria-hidden","true");document.body.style.overflow="";clearInterval(managerPollTimer);clearInterval(managerMessagesPoll)}
+$("managerBtn").onclick=openManager;$("managerClose").onclick=closeManager;restoreCustomerChat();refreshManagerAccess();
 
-  $("chatIdentityForm").hidden = true;
-  $("chatForm").hidden = false;
-  $("chatIntro").textContent = "მადლობა, " + savedName + ". შეგიძლია მოგვწერო შეტყობინება.";
-  return true;
-}
-
-unlockChat();
-
-$("chatLauncher").onclick = () => {
-  const isOpen = $("chatWindow").classList.toggle("show");
-  $("chatLauncher").setAttribute("aria-expanded", String(isOpen));
-};
-
-$("chatClose").onclick = () => {
-  $("chatWindow").classList.remove("show");
-  $("chatLauncher").setAttribute("aria-expanded", "false");
-};
-
-$("chatIdentityForm").onsubmit = event => {
-  event.preventDefault();
-
-  const name = $("chatName").value.trim();
-  const phone = normalizePhone($("chatPhone").value.trim());
-  const message = $("chatIdentityMessage");
-
-  message.classList.remove("show");
-  message.textContent = "";
-
-  if (name.length < 2) {
-    message.textContent = "გთხოვ, მიუთითე სახელი და გვარი.";
-    message.classList.add("show");
-    return;
-  }
-
-  if (!/^\+9955\d{8}$/.test(phone)) {
-    message.textContent = "გთხოვ, მიუთითე სწორი ქართული მობილურის ნომერი.";
-    message.classList.add("show");
-    return;
-  }
-
-  sessionStorage.setItem("cw_chat_name", name);
-  sessionStorage.setItem("cw_chat_phone", phone);
-  unlockChat();
-  $("chatMessage").focus();
-};
-
-$("chatForm").onsubmit = event => {
-  event.preventDefault();
-
-  const value = $("chatMessage").value.trim();
-  if (!value) return;
-
-  toast("ჩატი ჯერ არ არის დაკავშირებული ოპერატორთან");
-  $("chatMessage").value = "";
-};
 
 /* MOBILE MENU */
 
