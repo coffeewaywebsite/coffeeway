@@ -3046,10 +3046,10 @@ main .hero-image.media-empty {
 }
 
 
-/* CUSTOM GEORGIAN FONT — BPG LE Studio 02 */
+/* CUSTOM GEORGIAN FONT — BPG Nino Mtavruli */
 @font-face {
   font-family: "CW Georgian";
-  src: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/BPG%20LE%20Studio%2002%20-%20Regular.ttf?v=2") format("truetype");
+  src: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
