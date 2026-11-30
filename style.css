@@ -3204,11 +3204,6 @@ main #products .product-filter {
   text-align: center;
   vertical-align: middle;
   line-height: 1.2;
-  padding: 0 21px;
-}
-
-main #products .product-filter.coming-soon {
-  padding: 0 21px;
 }
 
 /* Center the close glyph itself, not just its button box. */
