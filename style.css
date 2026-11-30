@@ -4045,3 +4045,194 @@ main #products .product-price {
   border: 1px solid var(--line);
   -webkit-tap-highlight-color: transparent;
 }
+
+
+/* CUSTOMER ACCOUNT — private profile, favorites and order history */
+.account-state {
+  text-align: center;
+}
+.account-contact {
+  overflow-wrap: anywhere;
+}
+.account-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 24px 0 18px;
+  padding: 4px;
+  border-radius: 18px;
+  background: #f3f5f1;
+}
+.account-state .account-tabs button {
+  min-height: 39px;
+  margin: 0;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #747c72;
+  font: 500 10px var(--font);
+}
+.account-state .account-tabs button.active {
+  background: #fff;
+  color: #354b3c;
+  box-shadow: 0 2px 8px rgba(30,45,30,.06);
+}
+.account-panel {
+  padding: 18px;
+  border: 1px solid #edf0eb;
+  border-radius: 18px;
+  text-align: left;
+}
+.account-profile-form {
+  display: grid;
+  gap: 8px;
+}
+.account-profile-form label {
+  margin-top: 5px;
+  color: #697267;
+  font-size: 10px;
+  font-weight: 600;
+}
+.account-profile-form input,
+.account-readonly {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #e8ece6;
+  border-radius: 12px;
+  background: #fbfcfa;
+  color: #30382f;
+  font: 11px var(--font);
+  outline: 0;
+}
+.account-profile-form input:focus {
+  border-color: #829784;
+  background: #fff;
+}
+.account-readonly {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  color: #7c8479;
+}
+.account-profile-form .auth-submit {
+  margin-top: 12px;
+}
+.account-sync-note,
+.account-empty {
+  margin: 14px 0 2px !important;
+  color: #92998f !important;
+  font-size: 9px !important;
+  line-height: 1.8;
+  text-align: center;
+}
+.account-list {
+  display: grid;
+  gap: 10px;
+}
+.account-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0eb;
+}
+.account-list-row:last-child {
+  border-bottom: 0;
+}
+.account-list-row strong,
+.account-order strong {
+  display: block;
+  color: #30382f;
+  font-size: 11px;
+  font-weight: 600;
+}
+.account-list-row small,
+.account-order small {
+  display: block;
+  margin-top: 5px;
+  color: #92998f;
+  font-size: 9px;
+}
+.account-state .account-list-row button {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #e7ebe4;
+  border-radius: 20px;
+  background: #fff;
+  color: #6f796d;
+  font: 9px var(--font);
+}
+.account-order {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0eb;
+}
+.account-order:last-child {
+  border-bottom: 0;
+}
+.account-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.account-order-top span {
+  color: #718675;
+  font-size: 9px;
+}
+.account-order p {
+  margin: 9px 0 7px !important;
+  color: #777f74 !important;
+  font-size: 9px !important;
+  line-height: 1.7;
+}
+.account-order b {
+  color: #354b3c;
+  font: 700 12px var(--latin);
+}
+.account-state .account-logout {
+  margin-top: 18px;
+}
+
+/* CHECKOUT */
+.checkout-card h2 {
+  margin-bottom: 0;
+}
+.checkout-form .field textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid #e9ece6;
+  border-radius: 14px;
+  background: #fbfcfa;
+  color: var(--ink);
+  font: 11px var(--font);
+  outline: 0;
+}
+.checkout-form .field textarea:focus {
+  border-color: #829784;
+  background: #fff;
+}
+.checkout-footnote {
+  margin-top: 13px;
+  color: #92998f;
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: center;
+}
+.checkout-card {
+  width: min(500px, 100%);
+}
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+  .account-panel {
+    padding: 14px;
+  }
+}
