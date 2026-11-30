@@ -3644,3 +3644,42 @@ main #contact > a:hover {
     font-size: 12px;
   }
 }
+
+
+/* HERO — centered text layout (test) */
+main .hero-content {
+  align-items: center;
+  text-align: center;
+}
+
+main .hero .eyebrow,
+main .hero h1,
+main .hero-description {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+main .hero h1 {
+  max-width: 760px;
+}
+
+main .hero-description {
+  max-width: 650px;
+}
+
+main .hero .button {
+  align-self: center;
+}
+
+@media (max-width: 650px) {
+  main .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  main .hero-description {
+    max-width: 520px;
+  }
+}
