@@ -3186,11 +3186,6 @@ main #products .product[hidden] {
   display: none !important;
 }
 
-main #products .products.is-filtered-single {
-  grid-template-columns: minmax(0, 410px);
-  justify-content: center;
-}
-
 main #products .product {
   border-radius: 30px;
 }
@@ -3221,9 +3216,6 @@ main #products .add-button {
     font-size: 12px;
   }
 
-  main #products .products.is-filtered-single {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 
