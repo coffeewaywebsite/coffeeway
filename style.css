@@ -3162,3 +3162,34 @@ main #products .add-button {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* COMING SOON — diagonal category ribbons */
+main #products .product-filter.coming-soon {
+  position: relative;
+  overflow: hidden;
+  padding-right: 21px;
+}
+
+main #products .product-filter.coming-soon::after {
+  content: "COMING SOON";
+  position: absolute;
+  top: 7px;
+  right: -31px;
+  width: 108px;
+  padding: 3px 0;
+  transform: rotate(35deg);
+  transform-origin: center;
+  background: #3d5142;
+  color: #fff;
+  font: 800 7px/1.2 var(--cw-latin);
+  letter-spacing: 1.1px;
+  text-align: center;
+  pointer-events: none;
+}
+
+main #products .product-filter.coming-soon.active::after,
+main #products .product-filter.coming-soon:hover::after {
+  background: #fff;
+  color: #3d5142;
+}
