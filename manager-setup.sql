@@ -71,3 +71,10 @@ set category='outin',
     description=coalesce(nullif(description,''),'პორტატული ესპრესოს აპარატი, რომელიც ყავის მომზადებას ნებისმიერ ადგილას გაძლევს.'),
     image_url=coalesce(image_url,'https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/0E429C53-C753-4DE7-B9E1-C755000CCFBD.jpg?v=1')
 where id='outin';
+
+-- Until a real bank payment callback is integrated, prevent creation or display of unpaid orders.
+drop policy if exists "Customers can view their own orders" on public.customer_orders;
+create policy "Customers can view their own paid orders" on public.customer_orders
+ for select to authenticated
+ using (auth.uid()=user_id and payment_status='paid');
+revoke all on function public.create_customer_order(jsonb,text,text,text,text,text) from public,anon,authenticated;
