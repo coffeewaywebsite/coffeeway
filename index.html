@@ -1743,7 +1743,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-62">
+<link rel="stylesheet" href="style.css?v=20261130-63">
   
 </head>
 
@@ -2340,6 +2340,7 @@ $("checkoutForm").addEventListener("submit", async event => {
   submit.textContent = "იგზავნება...";
 
   try {
+    throw new Error("ონლაინ გადახდა ჯერ არ არის ჩართული. შეკვეთის დადასტურება დროებით შეჩერებულია.");
     const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
     if (!["tbc", "bog"].includes(paymentMethod)) throw new Error("აირჩიე გადახდის მეთოდი.");
     if (!currentSession?.user) throw new Error("შეკვეთის გასაფორმებლად საჭიროა ანგარიშში შესვლა.");
@@ -2868,7 +2869,7 @@ async function loadAccountData(user) {
     refreshFavoriteButtons();
 
     const { data: orders, error: ordersError } = await sb.from("customer_orders")
-      .select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+      .select("*").eq("user_id", user.id).eq("payment_status", "paid").order("created_at", { ascending: false });
     if (ordersError) throw ordersError;
 
     currentOrders = orders || [];
