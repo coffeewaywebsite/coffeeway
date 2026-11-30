@@ -3561,3 +3561,18 @@ main #delivery.delivery-section > p:not(.eyebrow) {
 main .liquid-track {
   gap: 34px;
 }
+
+
+/* OUTIN NANO PHOTO — full-bleed, static image */
+main #products .product-photo img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  transition: none !important;
+  transform: none !important;
+}
+
+main #products .product:hover .product-photo img {
+  transform: none !important;
+}
