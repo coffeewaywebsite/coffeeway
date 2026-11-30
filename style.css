@@ -4417,3 +4417,9 @@ main #contact > .contact-chat-note {
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
+
+/* Match category filter labels to the product title typeface. */
+main #products .product-filters .product-filter {
+  font-family: "CW Georgian", "FiraGO", sans-serif !important;
+  font-weight: 600;
+}
