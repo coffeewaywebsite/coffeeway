@@ -3538,3 +3538,20 @@ main .quantity button:first-child {
   top: -1px;
   font-weight: 300;
 }
+
+
+/* DELIVERY — EXACT ABOUT SECTION SPACING */
+main #delivery.delivery-section > .eyebrow {
+  margin: 0 auto 25px !important;
+  line-height: 1.4;
+}
+
+main #delivery.delivery-section > h2 {
+  margin-top: 0 !important;
+  margin-bottom: 28px;
+}
+
+main #delivery.delivery-section > p:not(.eyebrow) {
+  margin-top: 9px;
+  line-height: 1.85;
+}
