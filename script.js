@@ -797,7 +797,7 @@ function openSearch() {
   searchBackdrop.classList.add("show");
   document.body.style.overflow = "hidden";
   setTimeout(() => searchInput.focus(), 100);
-  renderSearchResults("");
+  renderSearchResults(searchInput.value);
 }
 
 function closeSearch() {
@@ -808,6 +808,13 @@ function closeSearch() {
 
 function renderSearchResults(query) {
   const term = query.trim().toLocaleLowerCase("ka");
+
+  if (!term) {
+    searchResults.innerHTML =
+      '<div class="search-empty">დაიწყე აკრეფა პროდუქტის მოსაძებნად.</div>';
+    return;
+  }
+
   const products = [...document.querySelectorAll("[data-product]")];
 
   const matches = products.filter(product => {
@@ -830,10 +837,13 @@ function renderSearchResults(query) {
     const name = product.dataset.name || "პროდუქტი";
     const category = product.querySelector(".product-category")?.textContent || "";
     const price = product.querySelector(".product-price")?.textContent || "";
+    const image = product.querySelector(".product-photo img")?.getAttribute("src") || "";
 
     return `
       <button class="search-result" type="button" data-search-index="${index}">
-        <span class="search-result-media" aria-hidden="true"></span>
+        <span class="search-result-media" aria-hidden="true">
+          ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(name)}">` : ""}
+        </span>
         <span>
           <strong>${escapeHTML(name)}</strong>
           <small>${escapeHTML(category)}</small>
