@@ -1707,6 +1707,27 @@ img { display: block; max-width: 100%; }
     transform: none;
   }
 }
+
+/* CHECKOUT PAYMENT OPTIONS — prepared, payment processing intentionally inactive */
+.checkout-summary{margin:2px 0 18px;padding:14px 15px;border:1px solid #edf0eb;border-radius:15px;background:#fbfcfa}
+.checkout-summary>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;color:#70796d;font-size:10px}
+.checkout-summary>div strong{color:#354b3c;font:700 11px var(--latin);white-space:nowrap}
+.checkout-summary .checkout-summary-total{margin-top:8px;padding-top:12px;border-top:1px solid #e8ece6;color:#30382f;font-size:11px;font-weight:700}
+.checkout-summary .checkout-summary-total strong{font-size:14px}
+.checkout-payment{margin:18px 0 16px}
+.checkout-payment-title{display:block;margin-bottom:10px;color:#697267;font-size:10px;font-weight:600}
+.payment-options{display:grid;gap:9px}
+.payment-option{position:relative;min-height:65px;padding:10px 12px;display:flex;align-items:center;gap:11px;border:1px solid #e8ece6;border-radius:15px;background:#fff;cursor:pointer;transition:border-color .18s,background .18s}
+.payment-option:has(input:checked){border-color:#829784;background:#f8faf7}
+.payment-option input{width:15px;height:15px;accent-color:#354b3c;flex:0 0 auto}
+.payment-brand{width:43px;height:34px;display:grid;place-items:center;border-radius:8px;font:800 11px var(--latin);flex:0 0 auto}
+.payment-tbc{background:#e8f2ff;color:#1764b0}
+.payment-bog{background:#fbe9e9;color:#d13b43;font-size:20px}
+.payment-copy{display:grid;gap:4px;min-width:0}
+.payment-copy strong{color:#30382f;font-size:10px;font-weight:700}
+.payment-copy small{color:#92998f;font-size:9px}
+.payment-soon{margin-left:auto;color:#92998f;font-size:8px;white-space:nowrap}
+.checkout-payment-note{margin-top:10px;color:#92998f;font-size:9px;line-height:1.75}
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
@@ -1940,10 +1961,19 @@ img { display: block; max-width: 100%; }
     <h2>შეკვეთის გაფორმება</h2>
     <p class="auth-description">შეავსე მიწოდების ინფორმაცია შეკვეთის დასადასტურებლად.</p>
     <form id="checkoutForm" class="checkout-form">
-      <div class="field"><label for="checkoutName">სახელი და გვარი</label><input id="checkoutName" required autocomplete="name"></div>
-      <div class="field"><label for="checkoutPhone">ტელეფონის ნომერი</label><input id="checkoutPhone" type="tel" required autocomplete="tel" placeholder="+995 5XX XX XX XX"></div>
-      <div class="field"><label for="checkoutAddress">მიწოდების მისამართი</label><input id="checkoutAddress" required autocomplete="street-address" placeholder="ქალაქი, ქუჩა, სახლის ნომერი"></div>
-      <div class="field"><label for="checkoutNote">დამატებითი ინფორმაცია</label><textarea id="checkoutNote" rows="3" placeholder="სურვილისამებრ"></textarea></div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <div class="field"><label for="checkoutName">სახელი და გვარი</label><input id="checkoutName" required autocomplete="name" maxlength="80"></div>
+      <div class="field"><label for="checkoutPhone">ტელეფონის ნომერი</label><input id="checkoutPhone" type="tel" required autocomplete="tel" placeholder="+995 5XX XX XX XX" maxlength="30"></div>
+      <div class="field"><label for="checkoutAddress">მიწოდების მისამართი</label><input id="checkoutAddress" required autocomplete="street-address" placeholder="ქალაქი, ქუჩა, სახლის ნომერი" maxlength="240"></div>
+      <div class="field"><label for="checkoutNote">დამატებითი ინფორმაცია</label><textarea id="checkoutNote" rows="3" placeholder="სურვილისამებრ" maxlength="1000"></textarea></div>
+      <div class="checkout-payment">
+        <label class="checkout-payment-title">გადახდის მეთოდი</label>
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="tbc" required><span class="payment-brand payment-tbc">TBC</span><span class="payment-copy"><strong>TBC Bank</strong><small>ბარათით გადახდა</small></span><span class="payment-soon">მალე</span></label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="bog" required><span class="payment-brand payment-bog">B</span><span class="payment-copy"><strong>Bank of Georgia</strong><small>ბარათით გადახდა</small></span><span class="payment-soon">მალე</span></label>
+        </div>
+        <p class="checkout-payment-note">ონლაინ გადახდა ჯერ არ არის გააქტიურებული. შეკვეთა დაფიქსირდება თანხის ჩამოჭრის გარეშე.</p>
+      </div>
       <button class="auth-submit" id="checkoutSubmit" type="submit">შეკვეთის დადასტურება</button>
       <p class="checkout-footnote">შეკვეთის დადასტურების შემდეგ ის გამოჩნდება შენს ანგარიშში.</p>
     </form>
@@ -2237,16 +2267,34 @@ $("cartBtn").onclick = openCart;
 $("closeCart").onclick = closeCart;
 $("overlay").onclick = closeCart;
 
+function updateCheckoutSummary() {
+  const summary = $("checkoutSummary");
+  if (!summary) return;
+  const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0), 0);
+  const rows = cart.map(item => '<div><span>' + escapeHTML(item.name) + ' × ' + Number(item.quantity) + '</span><strong>' + (Number(item.price) * Number(item.quantity)).toLocaleString("ka-GE") + ' ₾</strong></div>').join("");
+  summary.innerHTML = rows + '<div class="checkout-summary-total"><span>ჯამი</span><strong>' + total.toLocaleString("ka-GE") + ' ₾</strong></div>';
+}
+
+function resumePendingCheckout() {
+  if (!checkoutPending || !currentSession?.user) return;
+  checkoutPending = false;
+  closeAuth();
+  openCheckout();
+}
+
 function openCheckout() {
+  if (!cart.length) return;
   if (!currentSession?.user) {
+    checkoutPending = true;
     closeCart();
     openAuth();
-    toast("შეკვეთის გასაფორმებლად ჯერ შედი შენს ანგარიშში.");
+    toast("შეკვეთის გასაგრძელებლად გაიარე რეგისტრაცია ან შედი შენს ანგარიშში.");
     return;
   }
   $("checkoutName").value = currentSession.user.user_metadata?.full_name || "";
-  $("checkoutPhone").value = currentSession.user.phone || "";
+  $("checkoutPhone").value = currentSession.user.user_metadata?.contact_phone || currentSession.user.phone || "";
   $("checkoutAddress").value = savedAddresses[0] || "";
+  updateCheckoutSummary();
   $("checkoutModal").classList.add("show");
 }
 
@@ -2269,22 +2317,17 @@ $("checkoutForm").addEventListener("submit", async event => {
   submit.textContent = "იგზავნება...";
 
   try {
-    const items = cart.map(item => ({
-      id: item.id,
-      name: item.name,
-      price: Number(item.price),
-      quantity: Number(item.quantity)
-    }));
-    const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const { data, error } = await sb.from("customer_orders").insert({
-      user_id: currentSession.user.id,
-      items,
-      total,
-      customer_name: $("checkoutName").value.trim(),
-      phone: normalizePhone($("checkoutPhone").value.trim()),
-      address: $("checkoutAddress").value.trim(),
-      note: $("checkoutNote").value.trim() || null
-    }).select().single();
+    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+    if (!["tbc", "bog"].includes(paymentMethod)) throw new Error("აირჩიე გადახდის მეთოდი.");
+    if (!currentSession?.user) throw new Error("შეკვეთის გასაფორმებლად საჭიროა ანგარიშში შესვლა.");
+    const { data, error } = await sb.rpc("create_customer_order", {
+      p_items: cart.map(item => ({ id: item.id, quantity: Number(item.quantity) })),
+      p_customer_name: $("checkoutName").value.trim(),
+      p_phone: normalizePhone($("checkoutPhone").value.trim()),
+      p_address: $("checkoutAddress").value.trim(),
+      p_note: $("checkoutNote").value.trim() || null,
+      p_payment_method: paymentMethod
+    });
 
     if (error) throw error;
 
@@ -2298,7 +2341,7 @@ $("checkoutForm").addEventListener("submit", async event => {
     $("checkoutForm").reset();
     closeCheckout();
     closeCart();
-    toast("შეკვეთა მიღებულია. ნომერი: " + data.order_number);
+    toast("შეკვეთა მიღებულია. ნომერი: " + data.order_number + ". გადახდა ჯერ არ ჩამოჭრილა.");
     if ($("authModal").classList.contains("show") && currentSession?.user) updateAccountUI();
   } catch (error) {
     console.error("Checkout error:", error);
@@ -2352,6 +2395,7 @@ renderCart();
 let authView = "login";
 let authMode = "normal";
 let currentSession = null;
+let checkoutPending = false;
 let accountDataReady = false;
 let currentOrders = [];
 let savedAddresses = [];
@@ -2523,6 +2567,7 @@ $("authForm").addEventListener("submit", async event => {
         currentSession = data.session;
         updateAccountUI();
         await loadAccountData(currentSession.user);
+        resumePendingCheckout();
       }
 
       showMessage("რეგისტრაცია წარმატებულია. თუ ელფოსტის დადასტურება ჩართულია, შეამოწმე შენი ფოსტა.");
@@ -2540,7 +2585,8 @@ $("authForm").addEventListener("submit", async event => {
     updateAccountUI();
     await loadAccountData(currentSession.user);
     showMessage("შესვლა წარმატებულია.");
-    setTimeout(closeAuth, 900);
+    if (checkoutPending) resumePendingCheckout();
+    else setTimeout(closeAuth, 900);
 
   } catch (error) {
     showMessage(error.message || "მოხდა შეცდომა. სცადე ხელახლა.", true);
@@ -2749,7 +2795,9 @@ function renderAccountOrders() {
     const date = order.created_at ? new Date(order.created_at).toLocaleDateString("ka-GE") : "";
     const items = Array.isArray(order.items) ? order.items : [];
     const summary = items.map(item => `${escapeHTML(item.name)} × ${Number(item.quantity || 1)}`).join(", ");
-    return `<article class="account-order"><div class="account-order-top"><strong>${escapeHTML(order.order_number || "შეკვეთა")}</strong><span>${escapeHTML(order.status || "მიღებულია")}</span></div><small>${escapeHTML(date)}</small><p>${summary}</p><b>${Number(order.total || 0).toLocaleString("ka-GE")} ₾</b></article>`;
+    const paymentLabel = order.payment_method === "tbc" ? "TBC Bank" : order.payment_method === "bog" ? "Bank of Georgia" : "—";
+    const paymentState = order.payment_status === "inactive" ? "გადახდა გამორთულია" : order.payment_status || "—";
+    return `<article class="account-order"><div class="account-order-top"><strong>${escapeHTML(order.order_number || "შეკვეთა")}</strong><span>${escapeHTML(order.status || "მიღებულია")}</span></div><small>${escapeHTML(date)} · ${paymentLabel}</small><p>${summary}</p><b>${Number(order.total || 0).toLocaleString("ka-GE")} ₾</b><small>${paymentState}</small></article>`;
   }).join("");
 }
 
