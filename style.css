@@ -3637,7 +3637,7 @@ main #products .product:hover .product-photo img {
 
 /* CONTACT — refined COFFEEWAY brand treatment */
 main #contact.contact-section {
-  padding: clamp(82px, 9vw, 118px) 24px clamp(56px, 6vw, 78px);
+  padding: clamp(82px, 9vw, 118px) 24px clamp(96px, 8vw, 118px);
   background: var(--cw-section-green);
   text-align: center;
 }
@@ -3690,7 +3690,7 @@ main #contact > a:hover {
 
 @media (max-width: 620px) {
   main #contact.contact-section {
-    padding: 72px 20px 48px;
+    padding: 72px 20px 88px;
   }
 
   main #contact > h2 {
