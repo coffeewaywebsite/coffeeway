@@ -3530,3 +3530,11 @@ main #delivery.delivery-section > .eyebrow {
 main #delivery.delivery-section > h2 {
   margin-top: 0 !important;
 }
+
+
+/* CART QUANTITY — refine minus to match the plus */
+main .quantity button:first-child {
+  position: relative;
+  top: -1px;
+  font-weight: 300;
+}
