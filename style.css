@@ -3193,3 +3193,43 @@ main #products .product-filter.coming-soon:hover::after {
   background: #fff;
   color: #3d5142;
 }
+
+/* PRECISE ALIGNMENT — modal, drawer, search and chat controls */
+.search-close,
+.chat-close,
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.auth-tabs button,
+.method-tabs button,
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+.search-top,
+.drawer-head,
+.auth-top,
+.chat-head {
+  align-items: center;
+}
+
