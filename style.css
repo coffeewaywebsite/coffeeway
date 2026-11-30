@@ -3805,3 +3805,192 @@ main .hero .button {
   transform: translateX(-50%);
   margin: 0;
 }
+
+
+/* COFFEEWAY PRODUCT DETAIL PAGE */
+.product-page {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+}
+.product-page.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.product-page-top {
+  min-height: 72px;
+  padding: 0 clamp(22px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeeea;
+  background: rgba(255,255,255,.94);
+}
+.product-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  color: #626b60;
+  font: 500 11px var(--font);
+}
+.product-page-back span {
+  font: 20px var(--latin);
+  line-height: 1;
+}
+.product-page-content {
+  width: min(1320px, calc(100% - 80px));
+  min-height: calc(100vh - 72px);
+  margin: 0 auto;
+  padding: clamp(42px, 7vw, 90px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  align-items: center;
+  gap: clamp(45px, 8vw, 120px);
+}
+.product-page-image {
+  min-height: min(64vw, 680px);
+  max-height: 720px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #f4f5f1;
+}
+.product-page-image img {
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.product-page-info { max-width: 500px; }
+.product-page-category {
+  color: #879184;
+  font: 700 9px var(--latin);
+  letter-spacing: 2px;
+}
+.product-page-info h1 {
+  margin-top: 19px;
+  color: #20231f;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -1.2px;
+}
+.product-page-price {
+  margin-top: 22px;
+  color: #354b3c;
+  font-size: 25px;
+  font-weight: 800;
+}
+.product-page-description {
+  margin-top: 26px;
+  color: #737b71;
+  font-size: 12px;
+  line-height: 2.15;
+}
+.product-page-divider {
+  height: 1px;
+  margin: 30px 0 24px;
+  background: #e9ece6;
+}
+.product-page-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  color: #51594f;
+  font-size: 11px;
+}
+.product-page-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.product-page-quantity-control button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e5e8e2;
+  border-radius: 50%;
+  background: #fff;
+  color: #354b3c;
+  font-size: 16px;
+}
+.product-page-quantity-control span {
+  min-width: 15px;
+  text-align: center;
+  font: 700 12px var(--latin);
+}
+.product-page-add,
+.product-page-favorite {
+  width: 100%;
+  min-height: 51px;
+  border-radius: 30px;
+  font: 600 11px var(--font);
+  transition: .2s ease;
+}
+.product-page-add {
+  border: 1px solid #354b3c;
+  background: #354b3c;
+  color: #fff;
+}
+.product-page-add:hover {
+  background: #26382d;
+  border-color: #26382d;
+}
+.product-page-favorite {
+  margin-top: 11px;
+  border: 1px solid #e5e8e2;
+  background: #fff;
+  color: #424b41;
+}
+.product-page-favorite span {
+  margin-right: 8px;
+  font: 19px var(--latin);
+  vertical-align: -1px;
+}
+.product-page-favorite.active {
+  border-color: #d8bcbc;
+  color: #985454;
+  background: #fffafa;
+}
+.product-page-note {
+  margin-top: 35px;
+  color: #a0a69d;
+  text-align: center;
+  font: 700 8px var(--latin);
+  letter-spacing: 2px;
+}
+@media(max-width: 760px) {
+  .product-page-top { min-height: 62px; padding: 0 20px; }
+  .product-page-content {
+    width: calc(100% - 40px);
+    min-height: 0;
+    padding: 28px 0 55px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .product-page-image {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    max-height: 520px;
+  }
+  .product-page-info { max-width: none; }
+  .product-page-info h1 { margin-top: 13px; font-size: 34px; }
+  .product-page-price { margin-top: 15px; font-size: 22px; }
+  .product-page-description { margin-top: 18px; }
+  .product-page-divider { margin: 23px 0 18px; }
+}
+@media(max-width: 420px) {
+  .product-page-top .logo { font-size: 19px; }
+  .product-page-back { font-size: 10px; }
+  .product-page-content { width: calc(100% - 30px); }
+}
