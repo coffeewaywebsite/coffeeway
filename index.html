@@ -2912,7 +2912,7 @@ $("chatIdentityForm").onsubmit = event => {
     return;
   }
 
-  if (!/^\\+9955\\d{8}$/.test(phone)) {
+  if (!/^\+9955\d{8}$/.test(phone)) {
     message.textContent = "გთხოვ, მიუთითე სწორი ქართული მობილურის ნომერი.";
     message.classList.add("show");
     return;
