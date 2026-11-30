@@ -3612,7 +3612,7 @@ main #contact > p {
 
 main #contact > a {
   min-height: 50px;
-  padding: 0 25px;
+  padding: 0 25px 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
