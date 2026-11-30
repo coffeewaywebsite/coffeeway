@@ -4426,7 +4426,7 @@ main #products .product-filters .product-filter {
 }
 main #products .product-filters .filter-latin {
   font-family: "Nunito", var(--font) !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 
