@@ -2235,7 +2235,7 @@ function toggleFavorite(id) {
     if (button.dataset.fav === id) button.classList.toggle("active", favorites.includes(id));
   });
   $("productDetailFavorite").classList.toggle("active", favorites.includes(id));
-  $("productDetailFavorite").querySelector("span").textContent = favorites.includes(id) ? "♥" : "♡";
+  $("productDetailFavorite").setAttribute("aria-pressed", String(favorites.includes(id)));
 }
 
 document.querySelectorAll("[data-add]").forEach(button => {
