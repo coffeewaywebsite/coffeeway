@@ -3555,3 +3555,9 @@ main #delivery.delivery-section > p:not(.eyebrow) {
   margin-top: 9px;
   line-height: 1.85;
 }
+
+
+/* TICKER — keep the ending dot clear of the next repeated phrase */
+main .liquid-track {
+  gap: 34px;
+}
