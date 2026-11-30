@@ -3519,3 +3519,14 @@ main .quantity span {
   line-height: 1;
   text-align: center;
 }
+
+
+/* DELIVERY TITLE — tighten label-to-heading spacing */
+main #delivery.delivery-section > .eyebrow {
+  margin-bottom: 0 !important;
+  line-height: 1.2;
+}
+
+main #delivery.delivery-section > h2 {
+  margin-top: 0 !important;
+}
