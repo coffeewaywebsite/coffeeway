@@ -4428,3 +4428,9 @@ main #products .product-filters .filter-latin {
   font-family: "Nunito", var(--font) !important;
   font-weight: 600;
 }
+
+
+/* Add clear spacing between the Georgian and Latin parts of Plus package. */
+main #products .product-filter[data-filter="packages"] .filter-latin {
+  margin-left: 4px;
+}
