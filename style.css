@@ -23,7 +23,7 @@ html {
 body {
   background: var(--white);
   color: var(--ink);
-  font-family: var(--font);
+  font-family: "Nunito", var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -3767,4 +3767,22 @@ main .quantity button:first-child {
 
 main .quantity button:last-child {
   color: var(--ink);
+}
+
+
+/* NUMERALS — rounded Nunito figures throughout the site; Georgian glyphs keep the brand font */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Nunito", var(--font);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.latin,
+button.latin,
+.latin button {
+  font-family: var(--latin);
 }
