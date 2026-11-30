@@ -59,5 +59,9 @@ create policy "Customers can create their own orders"
   on public.customer_orders for insert
   with check (auth.uid() = user_id);
 
+-- Explicitly deny anonymous access; authenticated users remain restricted by RLS.
+revoke all on table public.customer_accounts from anon;
+revoke all on table public.customer_orders from anon;
+
 grant select, insert, update on public.customer_accounts to authenticated;
 grant select, insert on public.customer_orders to authenticated;
