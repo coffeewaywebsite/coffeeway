@@ -2251,6 +2251,7 @@ function openCheckout() {
   }
   $("checkoutName").value = currentSession.user.user_metadata?.full_name || "";
   $("checkoutPhone").value = currentSession.user.phone || "";
+  $("checkoutAddress").value = savedAddresses[0] || "";
   $("checkoutModal").classList.add("show");
 }
 
@@ -2293,6 +2294,10 @@ $("checkoutForm").addEventListener("submit", async event => {
     if (error) throw error;
 
     currentOrders.unshift(data);
+    const deliveredAddress = $("checkoutAddress").value.trim();
+    if (deliveredAddress && !savedAddresses.includes(deliveredAddress)) {
+      savedAddresses = [deliveredAddress, ...savedAddresses].slice(0, 5);
+    }
     cart = [];
     saveCart();
     $("checkoutForm").reset();
@@ -2355,6 +2360,7 @@ let authMode = "normal";
 let currentSession = null;
 let accountDataReady = false;
 let currentOrders = [];
+let savedAddresses = [];
 
 function submitLabel() {
   if (authMode === "forgot") return "აღდგენის გაგრძელება";
@@ -2806,6 +2812,8 @@ function updateAccountUI() {
           <input id="profileName" value="${escapeHTML(name)}" required maxlength="80">
           <label>საკონტაქტო ინფორმაცია</label>
           <div class="account-readonly">${escapeHTML(contact)}</div>
+          <label for="profileAddress">მიწოდების ძირითადი მისამართი</label>
+          <input id="profileAddress" value="${escapeHTML(savedAddresses[0] || "")}" maxlength="240" placeholder="ქალაქი, ქუჩა, სახლის ნომერი">
           <button class="auth-submit" type="submit">მონაცემების შენახვა</button>
         </form>
         <p class="account-sync-note">შენი ინფორმაცია ინახება პირად ანგარიშში.</p>
@@ -2837,6 +2845,10 @@ function updateAccountUI() {
     const updatedName = $("profileName").value.trim();
     if (updatedName.length < 2) return toast("შეიყვანე სახელი და გვარი.");
 
+    const updatedAddress = $("profileAddress").value.trim();
+    savedAddresses = updatedAddress
+      ? [updatedAddress, ...savedAddresses.filter(address => address !== updatedAddress)].slice(0, 5)
+      : [];
     const { data, error } = await sb.auth.updateUser({ data: { full_name: updatedName } });
     if (error) return toast(error.message || "მონაცემები ვერ შეინახა.");
 
@@ -2863,6 +2875,7 @@ function updateAccountUI() {
       cart = [];
       favorites = [];
       currentOrders = [];
+      savedAddresses = [];
       accountDataReady = false;
       localStorage.removeItem("cw_cart");
       localStorage.removeItem("cw_favorites");
@@ -2934,6 +2947,7 @@ async function persistAccountData() {
     phone: user.phone || null,
     favorites,
     cart,
+    addresses: savedAddresses,
     updated_at: new Date().toISOString()
   }, { onConflict: "user_id" });
 
@@ -2954,9 +2968,11 @@ async function loadAccountData(user) {
     if (data) {
       cart = Array.isArray(data.cart) ? data.cart : [];
       favorites = Array.isArray(data.favorites) ? data.favorites : [];
+      savedAddresses = Array.isArray(data.addresses) ? data.addresses : [];
     } else {
       cart = readStorage("cw_cart");
       favorites = readStorage("cw_favorites");
+      savedAddresses = [];
       await persistAccountData();
     }
 
