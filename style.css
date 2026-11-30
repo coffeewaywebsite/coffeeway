@@ -3194,23 +3194,49 @@ main #products .product-filter.coming-soon:hover::after {
   color: #3d5142;
 }
 
-/* PRECISE ALIGNMENT — modal, drawer, search and chat controls */
-.search-close,
-.chat-close,
-.close {
+/* PRECISE ALIGNMENT — category tabs and all popup controls */
+
+/* Keep every category label mathematically centered in its own pill. */
+main #products .product-filter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.2;
+  padding: 0 21px;
+}
+
+main #products .product-filter.coming-soon {
+  padding: 0 21px;
+}
+
+/* Center the close glyph itself, not just its button box. */
+.search-close,
+.chat-close,
+.close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
   padding: 0;
   line-height: 1;
   text-align: center;
-  flex: 0 0 auto;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: normal;
 }
 
+/* Center text vertically and horizontally in the remaining popup actions. */
 .auth-tabs button,
 .method-tabs button,
-.auth-submit {
-  display: flex;
+.auth-submit,
+.password-toggle,
+.add-button,
+.button,
+.newsletter-form button,
+.chat-form button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -3218,12 +3244,8 @@ main #products .product-filter.coming-soon:hover::after {
 }
 
 .password-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
   line-height: 1;
-  text-align: center;
 }
 
 .search-top,
