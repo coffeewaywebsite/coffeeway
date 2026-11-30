@@ -2814,7 +2814,7 @@ main #newsletter .newsletter-form input {
   height: 49px;
   padding: 0 16px;
   border: 1px solid rgba(53,75,60,.2);
-  border-radius: 2px;
+  border-radius: 12px;
   background: #fff;
   color: var(--cw-section-ink);
   font-family: var(--cw-font);
@@ -2825,7 +2825,7 @@ main #newsletter .newsletter-form button {
   min-height: 49px;
   padding: 0 23px;
   border: 1px solid #3d5142;
-  border-radius: 2px;
+  border-radius: 12px;
   background: #3d5142;
   color: #fff;
   font-family: var(--cw-font);
