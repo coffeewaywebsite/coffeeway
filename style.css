@@ -4364,3 +4364,52 @@ body textarea,
 .manager-chat-workspace{padding:0;height:calc(100% - 116px)}
 .manager-chat-panel{height:100%;min-height:0}
 @media(max-width:800px){.manager-product-layout,.manager-hero-editor{grid-template-columns:1fr}.manager-orders{grid-template-columns:1fr}.manager-section-heading{align-items:flex-start;flex-direction:column}.manager-workspace{height:calc(100% - 112px)}}
+
+
+/* CONTACT DETAILS — plain centered text, one item per line */
+main #contact > a.contact-email,
+main #contact > a.contact-phone {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0 auto 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #354b3c;
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  transform: none;
+}
+main #contact > a.contact-email { font-family: var(--cw-latin); }
+main #contact > a.contact-phone {
+  font-family: "Nunito", sans-serif;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+main #contact > a.contact-email:hover,
+main #contact > a.contact-phone:hover {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  color: #788b7b;
+  text-decoration: underline;
+}
+main #contact > .contact-chat-note {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  color: var(--cw-section-muted);
+  font-family: var(--cw-font);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
