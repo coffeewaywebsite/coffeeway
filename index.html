@@ -1755,8 +1755,15 @@ img { display: block; max-width: 100%; }
       <p>თანამედროვე ყავის ტექნიკა და აქსესუარები შენი ყოველდღიური რიტუალისთვის.</p>
     </div>
 
+    <div class="product-filters" role="group" aria-label="პროდუქციის კატეგორიები">
+      <button class="product-filter active" type="button" data-filter="all" aria-pressed="true">ყველა</button>
+      <button class="product-filter" type="button" data-filter="outin" aria-pressed="false">OutIn Nano</button>
+      <button class="product-filter" type="button" data-filter="accessories" aria-pressed="false">ყავის აქსესუარები</button>
+      <button class="product-filter" type="button" data-filter="coffee" aria-pressed="false">ყავა</button>
+    </div>
+
     <div class="products">
-      <article class="product" data-product data-name="OutIn Nano" data-keywords="outin nano პორტატული ესპრესო ყავის აპარატი portable espresso">
+      <article class="product" data-product data-category="outin" data-name="OutIn Nano" data-keywords="outin nano პორტატული ესპრესო ყავის აპარატი portable espresso">
         <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი">
           <span class="product-label">FEATURED</span>
           <button class="fav-button" data-fav="outin" type="button" aria-label="რჩეულებში დამატება">
@@ -1773,7 +1780,7 @@ img { display: block; max-width: 100%; }
         </div>
       </article>
 
-      <article class="product" data-product data-name="ყავის აქსესუარები" data-keywords="ყავის აქსესუარები accessories coffee">
+      <article class="product" data-product data-category="accessories" data-name="ყავის აქსესუარები" data-keywords="ყავის აქსესუარები accessories coffee">
         <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი">
           <span class="product-label">COMING SOON</span>
         </div>
@@ -1784,7 +1791,7 @@ img { display: block; max-width: 100%; }
         </div>
       </article>
 
-      <article class="product" data-product data-name="სპეციალური ყავა" data-keywords="ყავა specialty coffee მარცვლები">
+      <article class="product" data-product data-category="coffee" data-name="სპეციალური ყავა" data-keywords="ყავა specialty coffee მარცვლები">
         <div class="product-photo media-empty" aria-label="პროდუქტის ფოტოს ადგილი">
           <span class="product-label">COMING SOON</span>
         </div>
