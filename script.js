@@ -774,7 +774,6 @@ const productCards = [...document.querySelectorAll("#products [data-product]")];
 productFilterButtons.forEach(button => {
   button.addEventListener("click", () => {
     const selected = button.dataset.filter;
-    const isComingSoon = ["accessories", "coffee", "packages"].includes(selected);
 
     productFilterButtons.forEach(item => {
       const active = item === button;
@@ -783,14 +782,12 @@ productFilterButtons.forEach(button => {
     });
 
     const visibleCards = productCards.filter(card => {
-      const visible = !isComingSoon && (selected === "all" || card.dataset.category === selected);
+      const visible = selected === "all" || card.dataset.category === selected;
       card.hidden = !visible;
       return visible;
     });
 
-    const comingSoonMessage = $("productsComingSoon");
-    if (comingSoonMessage) comingSoonMessage.hidden = !isComingSoon;
-    productGrid.classList.toggle("is-filtered-single", !isComingSoon && visibleCards.length === 1);
+    productGrid.classList.toggle("is-filtered-single", visibleCards.length === 1);
   });
 });
 
