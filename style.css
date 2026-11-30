@@ -3163,7 +3163,7 @@ main #products .product-filters {
 }
 
 main #products .product-filter {
-  font-family: var(--cw-latin);
+  font-family: var(--cw-font);
   min-height: 44px;
   padding: 0 21px;
   border: 1px solid rgba(53, 75, 60, .18);
