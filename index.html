@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-58">
+<link rel="stylesheet" href="style.css?v=20261130-59">
   
 </head>
 
@@ -1967,12 +1967,6 @@ img { display: block; max-width: 100%; }
         <button type="button" data-view="register">რეგისტრაცია</button>
       </div>
 
-      <div class="method-tabs" id="methodTabs">
-        <button class="active" type="button" data-method="phone">ტელეფონი</button>
-        <button type="button" data-method="email">ელფოსტა</button>
-        <button type="button" data-method="otp">SMS კოდი</button>
-      </div>
-
       <form id="authForm">
         <div class="field" id="nameField" hidden>
           <label for="authName">სახელი და გვარი</label>
@@ -2000,24 +1994,12 @@ img { display: block; max-width: 100%; }
           </div>
         </div>
 
-        <div class="field" id="otpField" hidden>
-          <label for="authOtp">SMS კოდი</label>
-          <input id="authOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="შეიყვანე მიღებული კოდი">
-        </div>
-
         <button class="auth-submit" type="submit" id="authSubmit">შესვლა</button>
       </form>
 
       <div class="auth-links" id="authLinks">
         <button type="button" id="forgotBtn">დაგავიწყდა პაროლი?</button>
-        <button type="button" id="sendOtpBtn">კოდით შესვლა</button>
       </div>
-
-      <div class="auth-divider" id="authDivider">ან გააგრძელე</div>
-
-      <button class="google-button" id="googleBtn" type="button">
-        <span class="google-g">G</span> Google-ით გაგრძელება
-      </button>
 
       <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
     </div>
@@ -2368,7 +2350,6 @@ renderCart();
 /* AUTHENTICATION UI */
 
 let authView = "login";
-let authMethod = "phone";
 let authMode = "normal";
 let currentSession = null;
 let accountDataReady = false;
@@ -2377,8 +2358,6 @@ let savedAddresses = [];
 
 function submitLabel() {
   if (authMode === "forgot") return "აღდგენის გაგრძელება";
-  if (authMode === "otp-verify") return "კოდის დადასტურება";
-  if (authMode === "otp-send") return "SMS კოდის მიღება";
   if (authMode === "new-password") return "პაროლის შეცვლა";
   if (authView === "register") return "ანგარიშის შექმნა";
   return "შესვლა";
@@ -2387,43 +2366,28 @@ function submitLabel() {
 function updateAuthUI() {
   const isRegister = authView === "register";
   const isForgot = authMode === "forgot";
-  const isOtpVerify = authMode === "otp-verify";
-  const isOtpSend = authMode === "otp-send";
   const isNewPassword = authMode === "new-password";
-  const isOtp = authMethod === "otp";
 
-  $("authTabs").hidden = isForgot || isOtpVerify || isNewPassword;
-  $("methodTabs").hidden = isForgot || isOtpVerify || isNewPassword;
-  $("nameField").hidden = !isRegister || isForgot || isOtpVerify;
-  $("passwordField").hidden = isForgot || isOtp || isOtpVerify;
-  $("confirmField").hidden = (!isRegister && !isNewPassword) || isForgot || isOtp;
-  $("otpField").hidden = !isOtpVerify;
-  $("authLinks").hidden = isRegister || isForgot || isOtpVerify || isOtpSend || isNewPassword;
-  $("authDivider").hidden = isForgot || isOtpVerify || isOtpSend || isNewPassword;
-  $("googleBtn").hidden = isForgot || isOtpVerify || isOtpSend || isNewPassword;
+  $("authTabs").hidden = isForgot || isNewPassword;
+  $("nameField").hidden = !isRegister || isForgot || isNewPassword;
+  $("passwordField").hidden = isForgot;
+  $("confirmField").hidden = (!isRegister && !isNewPassword) || isForgot;
+  $("authLinks").hidden = isRegister || isForgot || isNewPassword;
 
   $("authTitle").textContent =
     isForgot ? "პაროლის აღდგენა" :
-    isOtpVerify ? "დაადასტურე ნომერი" :
-    isOtpSend ? "შესვლა SMS კოდით" :
     isNewPassword ? "ახალი პაროლი" :
     isRegister ? "შექმენი ანგარიში" : "მოგესალმები.";
 
   $("authDescription").textContent =
-    isForgot ? "მიუთითე შენი ელფოსტა ან ტელეფონის ნომერი პაროლის აღსადგენად." :
-    isOtpVerify ? "შეიყვანე SMS-ით მიღებული ერთჯერადი კოდი." :
-    isOtpSend ? "გამოგიგზავნით ერთჯერად კოდს ტელეფონის ნომერზე." :
+    isForgot ? "მიუთითე შენი ელფოსტა პაროლის აღსადგენად." :
     isNewPassword ? "შექმენი ახალი უსაფრთხო პაროლი." :
     isRegister ? "შექმენი COFFEEWAY ანგარიში და მართე შენი შეკვეთები." :
     "შედი შენს ანგარიშზე და განაგრძე COFFEEWAY-ის სამყაროს აღმოჩენა.";
 
-  $("identityLabel").textContent =
-    authMethod === "email" ? "ელფოსტა" : "ტელეფონის ნომერი";
-
-  $("authIdentity").type = authMethod === "email" ? "email" : "tel";
-  $("authIdentity").placeholder =
-    authMethod === "email" ? "name@example.com" : "+995 5XX XX XX XX";
-
+  $("identityLabel").textContent = "ელფოსტა";
+  $("authIdentity").type = "email";
+  $("authIdentity").placeholder = "name@example.com";
   $("authPassword").autocomplete = isRegister ? "new-password" : "current-password";
   $("authSubmit").textContent = submitLabel();
 
@@ -2431,32 +2395,12 @@ function updateAuthUI() {
     button.classList.toggle("active", button.dataset.view === authView);
   });
 
-  document.querySelectorAll("[data-method]").forEach(button => {
-    button.classList.toggle("active", button.dataset.method === authMethod);
-  });
-
   clearMessage();
 }
 
 function setAuthView(view) {
   authView = view;
-
-  if (authMethod === "otp" && view === "register") {
-    authMethod = "phone";
-  }
-
   authMode = "normal";
-  $("authForm").reset();
-  updateAuthUI();
-}
-
-function setAuthMethod(method) {
-  if (method === "otp" && authView === "register") {
-    authView = "login";
-  }
-
-  authMethod = method;
-  authMode = method === "otp" ? "otp-send" : "normal";
   $("authForm").reset();
   updateAuthUI();
 }
@@ -2465,18 +2409,8 @@ document.querySelectorAll("[data-view]").forEach(button => {
   button.onclick = () => setAuthView(button.dataset.view);
 });
 
-document.querySelectorAll("[data-method]").forEach(button => {
-  button.onclick = () => setAuthMethod(button.dataset.method);
-});
-
 $("forgotBtn").onclick = () => {
   authMode = "forgot";
-  updateAuthUI();
-};
-
-$("sendOtpBtn").onclick = () => {
-  authMethod = "phone";
-  authMode = "otp-send";
   updateAuthUI();
 };
 
@@ -2504,20 +2438,11 @@ $("toggleConfirm").onclick = () => {
 function getIdentity() {
   const value = $("authIdentity").value.trim();
 
-  if (authMethod === "email") {
-    if (!validEmail(value)) {
-      throw new Error("შეიყვანე სწორი ელფოსტის მისამართი.");
-    }
-    return value.toLowerCase();
+  if (!validEmail(value)) {
+    throw new Error("შეიყვანე სწორი ელფოსტის მისამართი.");
   }
 
-  const phone = normalizePhone(value);
-
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    throw new Error("შეიყვანე სწორი ტელეფონის ნომერი საერთაშორისო ფორმატით.");
-  }
-
-  return phone;
+  return value.toLowerCase();
 }
 
 function requireSupabase() {
@@ -2526,27 +2451,7 @@ function requireSupabase() {
   }
 }
 
-async function sendPhoneOtp(phone, shouldCreateUser = false) {
-  const { error } = await sb.auth.signInWithOtp({
-    phone,
-    options: { shouldCreateUser }
-  });
-
-  if (error) throw error;
-}
-
-async function verifyPhoneOtp(phone, token, type = "sms") {
-  const { data, error } = await sb.auth.verifyOtp({
-    phone,
-    token,
-    type
-  });
-
-  if (error) throw error;
-  return data;
-}
-
-/* AUTH SUBMIT */
+/* EMAIL-ONLY AUTH */
 
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -2558,7 +2463,7 @@ $("authForm").addEventListener("submit", async event => {
 
     const identity = getIdentity();
 
-    if (authMode === "forgot" && authMethod === "email") {
+    if (authMode === "forgot") {
       const { error } = await sb.auth.resetPasswordForEmail(identity, {
         redirectTo: window.location.origin + window.location.pathname
       });
@@ -2566,84 +2471,6 @@ $("authForm").addEventListener("submit", async event => {
       if (error) throw error;
 
       showMessage("პაროლის აღდგენის ბმული გამოგზავნილია ელფოსტაზე.");
-      return;
-    }
-
-    if (authMode === "forgot" && authMethod === "phone") {
-      await sendPhoneOtp(identity, false);
-
-      authMode = "otp-verify";
-      authView = "forgot";
-
-      $("authDescription").textContent =
-        "შეიყვანე მიღებული SMS კოდი. კოდის დადასტურების შემდეგ შეძლებ ახალი პაროლის დაყენებას.";
-      $("authTitle").textContent = "დაადასტურე ნომერი";
-      $("authTabs").hidden = true;
-      $("methodTabs").hidden = true;
-      $("nameField").hidden = true;
-      $("passwordField").hidden = true;
-      $("confirmField").hidden = true;
-      $("otpField").hidden = false;
-      $("authLinks").hidden = true;
-      $("authDivider").hidden = true;
-      $("googleBtn").hidden = true;
-      $("authSubmit").textContent = "კოდის დადასტურება";
-
-      showMessage("SMS კოდი გამოგზავნილია.");
-      return;
-    }
-
-    if (authMode === "otp-verify") {
-      const token = $("authOtp").value.trim();
-
-      if (!token) throw new Error("შეიყვანე SMS კოდი.");
-
-      const result = await verifyPhoneOtp(identity, token);
-
-      if (authView === "register") {
-        showMessage("ტელეფონი დადასტურებულია. ანგარიში შექმნილია.");
-      } else if (authView === "login") {
-        showMessage("შესვლა წარმატებულია.");
-      } else {
-        authMode = "new-password";
-        $("authTitle").textContent = "ახალი პაროლი";
-        $("authDescription").textContent = "შექმენი ახალი უსაფრთხო პაროლი.";
-        $("otpField").hidden = true;
-        $("passwordField").hidden = false;
-        $("confirmField").hidden = false;
-        $("authSubmit").textContent = "პაროლის შეცვლა";
-        showMessage("ნომერი დადასტურებულია.");
-        return;
-      }
-
-      if (result.session) {
-        currentSession = result.session;
-        updateAccountUI();
-        await loadAccountData(currentSession.user);
-        setTimeout(closeAuth, 1000);
-      }
-
-      return;
-    }
-
-    if (authMode === "otp-send" || authMethod === "otp") {
-      await sendPhoneOtp(identity, false);
-
-      authMode = "otp-verify";
-      authView = "login";
-
-      $("authTabs").hidden = true;
-      $("methodTabs").hidden = true;
-      $("passwordField").hidden = true;
-      $("otpField").hidden = false;
-      $("authLinks").hidden = true;
-      $("authDivider").hidden = true;
-      $("googleBtn").hidden = true;
-      $("authTitle").textContent = "შეიყვანე SMS კოდი";
-      $("authDescription").textContent = "ერთჯერადი კოდი გამოგზავნილია შენს ნომერზე.";
-      $("authSubmit").textContent = "კოდის დადასტურება";
-
-      showMessage("SMS კოდი გამოგზავნილია.");
       return;
     }
 
@@ -2660,7 +2487,6 @@ $("authForm").addEventListener("submit", async event => {
       }
 
       const { error } = await sb.auth.updateUser({ password });
-
       if (error) throw error;
 
       authMode = "normal";
@@ -2674,95 +2500,42 @@ $("authForm").addEventListener("submit", async event => {
       throw new Error("პაროლი მინიმუმ 8 სიმბოლოს უნდა შეიცავდეს.");
     }
 
-    /* REGISTRATION */
-
     if (authView === "register") {
       if (password !== $("authConfirm").value) {
         throw new Error("პაროლები ერთმანეთს არ ემთხვევა.");
       }
 
       const name = $("authName").value.trim();
-
       if (!name) throw new Error("შეიყვანე სახელი და გვარი.");
 
-      if (authMethod === "phone") {
-        const { data, error } = await sb.auth.signUp({
-          phone: identity,
-          password,
-          options: {
-            data: { full_name: name }
-          }
-        });
-
-        if (error) throw error;
-
-        if (data.session) {
-          currentSession = data.session;
-          updateAccountUI();
-          await loadAccountData(currentSession.user);
-          showMessage("ანგარიში შეიქმნა.");
-        } else {
-          authMode = "otp-verify";
-          authView = "register";
-
-          $("authTabs").hidden = true;
-          $("methodTabs").hidden = true;
-          $("nameField").hidden = true;
-          $("passwordField").hidden = true;
-          $("confirmField").hidden = true;
-          $("otpField").hidden = false;
-          $("authLinks").hidden = true;
-          $("authDivider").hidden = true;
-          $("googleBtn").hidden = true;
-          $("authTitle").textContent = "დაადასტურე ტელეფონი";
-          $("authDescription").textContent = "შეიყვანე რეგისტრაციისას მიღებული SMS კოდი.";
-          $("authSubmit").textContent = "კოდის დადასტურება";
-
-          showMessage("დადასტურების კოდი გამოგზავნილია.");
+      const { data, error } = await sb.auth.signUp({
+        email: identity,
+        password,
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: window.location.origin + window.location.pathname
         }
-      } else {
-        const { data, error } = await sb.auth.signUp({
-          email: identity,
-          password,
-          options: {
-            data: { full_name: name },
-            emailRedirectTo: window.location.origin + window.location.pathname
-          }
-        });
+      });
 
-        if (error) throw error;
+      if (error) throw error;
 
-        if (data.session) {
-          currentSession = data.session;
-          updateAccountUI();
-          await loadAccountData(currentSession.user);
-        }
-
-        showMessage("რეგისტრაცია წარმატებულია. თუ ელფოსტის დადასტურება ჩართულია, შეამოწმე შენი ფოსტა.");
+      if (data.session) {
+        currentSession = data.session;
+        updateAccountUI();
+        await loadAccountData(currentSession.user);
       }
 
+      showMessage("რეგისტრაცია წარმატებულია. თუ ელფოსტის დადასტურება ჩართულია, შეამოწმე შენი ფოსტა.");
       return;
     }
 
-    /* LOGIN */
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: identity,
+      password
+    });
 
-    if (authMethod === "phone") {
-      const { data, error } = await sb.auth.signInWithPassword({
-        phone: identity,
-        password
-      });
-
-      if (error) throw error;
-      currentSession = data.session;
-    } else {
-      const { data, error } = await sb.auth.signInWithPassword({
-        email: identity,
-        password
-      });
-
-      if (error) throw error;
-      currentSession = data.session;
-    }
+    if (error) throw error;
+    currentSession = data.session;
 
     updateAccountUI();
     await loadAccountData(currentSession.user);
@@ -2775,25 +2548,6 @@ $("authForm").addEventListener("submit", async event => {
     setBusy(false);
   }
 });
-
-/* GOOGLE LOGIN */
-
-$("googleBtn").onclick = async () => {
-  try {
-    requireSupabase();
-
-    const { error } = await sb.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + window.location.pathname
-      }
-    });
-
-    if (error) throw error;
-  } catch (error) {
-    showMessage(error.message, true);
-  }
-};
 
 /* ACCOUNT SESSION */
 
