@@ -4418,7 +4418,12 @@ main #contact > .contact-chat-note {
   overflow-wrap: anywhere;
 }
 
-/* Use the exact product-title typeface only for English category text. */
+/* Keep Georgian category labels at their original weight and font;
+   apply the product-title Latin typeface only to English words. */
+main #products .product-filters .product-filter {
+  font-family: var(--cw-font);
+  font-weight: 500;
+}
 main #products .product-filters .filter-latin {
   font-family: "Nunito", var(--font) !important;
   font-weight: 600;
