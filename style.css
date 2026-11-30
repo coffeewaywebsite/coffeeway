@@ -4418,8 +4418,8 @@ main #contact > .contact-chat-note {
   overflow-wrap: anywhere;
 }
 
-/* Match category filter labels to the product title typeface. */
+/* Match English category labels to the exact Latin font used by product names. */
 main #products .product-filters .product-filter {
-  font-family: "CW Georgian", "FiraGO", sans-serif !important;
+  font-family: "Nunito", sans-serif !important;
   font-weight: 600;
 }
