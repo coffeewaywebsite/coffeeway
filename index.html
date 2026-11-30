@@ -1710,7 +1710,7 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261130-45">
+<link rel="stylesheet" href="style.css?v=20261130-46">
   
 </head>
 
@@ -1843,6 +1843,39 @@ img { display: block; max-width: 100%; }
 
 
 </main>
+
+<!-- PRODUCT DETAIL PAGE -->
+<section class="product-page" id="productPage" aria-label="პროდუქტის დეტალები" aria-hidden="true">
+  <div class="product-page-top">
+    <a class="logo latin" href="#" aria-label="COFFEEWAY მთავარი">COFFEE<span>WAY</span></a>
+    <button class="product-page-back" id="productPageBack" type="button">
+      <span aria-hidden="true">←</span> უკან დაბრუნება
+    </button>
+  </div>
+  <div class="product-page-content">
+    <div class="product-page-image" id="productDetailImage"></div>
+    <div class="product-page-info">
+      <p class="product-page-category" id="productDetailCategory"></p>
+      <h1 id="productDetailName"></h1>
+      <div class="product-page-price latin" id="productDetailPrice"></div>
+      <p class="product-page-description" id="productDetailDescription"></p>
+      <div class="product-page-divider"></div>
+      <div class="product-page-quantity">
+        <span>რაოდენობა</span>
+        <div class="product-page-quantity-control">
+          <button type="button" id="productQuantityMinus" aria-label="რაოდენობის შემცირება">−</button>
+          <span id="productDetailQuantity">1</span>
+          <button type="button" id="productQuantityPlus" aria-label="რაოდენობის გაზრდა">+</button>
+        </div>
+      </div>
+      <button class="product-page-add" id="productDetailAdd" type="button">კალათაში დამატება</button>
+      <button class="product-page-favorite" id="productDetailFavorite" type="button">
+        <span aria-hidden="true">♡</span> რჩეულებში დამატება
+      </button>
+      <p class="product-page-note">COFFEEWAY — COFFEE, YOUR WAY.</p>
+    </div>
+  </div>
+</section>
 
 <footer class="page footer" id="footer">
   <div class="footer-grid">
@@ -2085,7 +2118,8 @@ function readStorage(key, fallback = []) {
 const PRODUCT = {
   id: "outin",
   name: "OutIn Nano",
-  price: 499
+  price: 499,
+  description: "კომპაქტური პორტატული ესპრესოს აპარატი მათთვის, ვისაც საყვარელი ყავის მომზადება სახლში, ოფისში ან მოგზაურობისას სურს. თავისუფლება, ხარისხი და ყავის შენი ყოველდღიური რიტუალი — სადაც არ უნდა იყო."
 };
 
 let cart = readStorage("cw_cart");
@@ -2096,11 +2130,12 @@ function saveCart() {
   renderCart();
 }
 
-function addToCart() {
-  const item = cart.find(x => x.id === PRODUCT.id);
+function addToCart(productId = PRODUCT.id, quantity = 1) {
+  const product = PRODUCT;
+  const item = cart.find(x => x.id === productId);
 
-  if (item) item.quantity++;
-  else cart.push({ ...PRODUCT, quantity: 1 });
+  if (item) item.quantity += quantity;
+  else cart.push({ ...product, id: productId, quantity });
 
   saveCart();
   toast("პროდუქტი დაემატა კალათაში");
@@ -2186,28 +2221,31 @@ $("checkoutBtn").onclick = () => {
   toast("შეკვეთის რეალური გაფორმება შემდეგ ეტაპზე დაემატება");
 };
 
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+    toast("რჩეულებიდან წაიშალა");
+  } else {
+    favorites.push(id);
+    toast("დაემატა რჩეულებში");
+  }
+
+  localStorage.setItem("cw_favorites", JSON.stringify(favorites));
+  document.querySelectorAll("[data-fav]").forEach(button => {
+    if (button.dataset.fav === id) button.classList.toggle("active", favorites.includes(id));
+  });
+  $("productDetailFavorite").classList.toggle("active", favorites.includes(id));
+  $("productDetailFavorite").querySelector("span").textContent = favorites.includes(id) ? "♥" : "♡";
+}
+
 document.querySelectorAll("[data-add]").forEach(button => {
-  button.onclick = addToCart;
+  button.onclick = () => addToCart(button.dataset.add);
 });
 
 document.querySelectorAll("[data-fav]").forEach(button => {
   const id = button.dataset.fav;
-
-  if (favorites.includes(id)) button.classList.add("active");
-
-  button.onclick = () => {
-    if (favorites.includes(id)) {
-      favorites = favorites.filter(item => item !== id);
-      button.classList.remove("active");
-      toast("რჩეულებიდან წაიშალა");
-    } else {
-      favorites.push(id);
-      button.classList.add("active");
-      toast("დაემატა რჩეულებში");
-    }
-
-    localStorage.setItem("cw_favorites", JSON.stringify(favorites));
-  };
+  button.classList.toggle("active", favorites.includes(id));
+  button.onclick = () => toggleFavorite(id);
 });
 
 renderCart();
@@ -2766,6 +2804,78 @@ async function initAuth() {
 
 initAuth();
 
+/* PRODUCT DETAIL PAGE */
+
+let activeProduct = null;
+let detailQuantity = 1;
+let productReturnScroll = 0;
+
+function openProductDetail(card) {
+  if (!card) return;
+
+  activeProduct = {
+    id: card.querySelector("[data-add]")?.dataset.add || "outin",
+    name: card.dataset.name || card.querySelector(".product-details h3")?.textContent || "პროდუქტი",
+    category: card.querySelector(".product-category")?.textContent || "",
+    price: Number((card.querySelector(".product-price")?.textContent || "0").replace(/[^0-9.]/g, "")),
+    image: card.querySelector(".product-photo img")?.getAttribute("src") || "",
+    description: PRODUCT.description
+  };
+
+  productReturnScroll = window.scrollY;
+  detailQuantity = 1;
+  $("productDetailImage").innerHTML = activeProduct.image
+    ? `<img src="${escapeHTML(activeProduct.image)}" alt="${escapeHTML(activeProduct.name)}">`
+    : "";
+  $("productDetailCategory").textContent = activeProduct.category;
+  $("productDetailName").textContent = activeProduct.name;
+  $("productDetailPrice").textContent = activeProduct.price.toLocaleString("ka-GE") + " ₾";
+  $("productDetailDescription").textContent = activeProduct.description;
+  $("productDetailQuantity").textContent = detailQuantity;
+  $("productDetailFavorite").classList.toggle("active", favorites.includes(activeProduct.id));
+  $("productDetailFavorite").querySelector("span").textContent = favorites.includes(activeProduct.id) ? "♥" : "♡";
+
+  closeSearch();
+  $("productPage").classList.add("show");
+  $("productPage").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  window.scrollTo(0, 0);
+}
+
+function closeProductDetail() {
+  const page = $("productPage");
+  if (!page.classList.contains("show")) return;
+  page.classList.remove("show");
+  page.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  window.scrollTo(0, productReturnScroll);
+}
+
+$("productPageBack").onclick = closeProductDetail;
+$("productQuantityMinus").onclick = () => {
+  detailQuantity = Math.max(1, detailQuantity - 1);
+  $("productDetailQuantity").textContent = detailQuantity;
+};
+$("productQuantityPlus").onclick = () => {
+  detailQuantity++;
+  $("productDetailQuantity").textContent = detailQuantity;
+};
+$("productDetailAdd").onclick = () => {
+  if (activeProduct) addToCart(activeProduct.id, detailQuantity);
+};
+$("productDetailFavorite").onclick = () => {
+  if (activeProduct) toggleFavorite(activeProduct.id);
+};
+
+const productGrid = document.querySelector("#products .products");
+if (productGrid) {
+  productGrid.addEventListener("click", event => {
+    if (event.target.closest("button, a")) return;
+    const card = event.target.closest("[data-product]");
+    if (card) openProductDetail(card);
+  });
+}
+
 /* PRODUCT SEARCH */
 
 const searchPanel = $("searchPanel");
@@ -2837,8 +2947,7 @@ function renderSearchResults(query) {
 
   searchResults.querySelectorAll("[data-search-index]").forEach((button, index) => {
     button.onclick = () => {
-      matches[index].scrollIntoView({ behavior: "smooth", block: "center" });
-      closeSearch();
+      openProductDetail(matches[index]);
       searchInput.value = "";
     };
   });
@@ -2854,6 +2963,7 @@ searchInput.addEventListener("input", event => {
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
+    closeProductDetail();
     closeSearch();
     closeCart();
     $("chatWindow").classList.remove("show");
