@@ -3060,3 +3060,105 @@ main .hero-image.media-empty {
   --font: "CW Georgian", "FiraGO", sans-serif;
   --cw-font: "CW Georgian", "FiraGO", sans-serif;
 }
+
+
+/* COFFEEWAY PRODUCTS — rounded cards, centered intro and category filters */
+:root {
+  --cw-font: "CW Georgian", "FiraGO", sans-serif;
+}
+
+main #products .section-heading {
+  display: block;
+  text-align: center;
+  margin: 0 auto 28px;
+}
+
+main #products .section-heading > div {
+  width: 100%;
+}
+
+main #products .section-heading .eyebrow,
+main #products .section-heading h2,
+main #products .section-heading p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main #products .section-heading p {
+  max-width: 620px;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+main #products .product-filters {
+  max-width: 1300px;
+  margin: 0 auto 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+main #products .product-filter {
+  min-height: 44px;
+  padding: 0 21px;
+  border: 1px solid rgba(53, 75, 60, .18);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--cw-section-ink);
+  font: 500 13px var(--cw-font);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+main #products .product-filter:hover,
+main #products .product-filter.active {
+  border-color: #3d5142;
+  background: #3d5142;
+  color: #fff;
+}
+
+main #products .product[hidden] {
+  display: none !important;
+}
+
+main #products .products.is-filtered-single {
+  grid-template-columns: minmax(0, 410px);
+  justify-content: center;
+}
+
+main #products .product {
+  border-radius: 30px;
+}
+
+main #products .product-photo {
+  border-radius: 0;
+}
+
+main #products .product-label {
+  border-radius: 20px;
+}
+
+main #products .add-button {
+  border-radius: 16px;
+  font-family: var(--cw-font);
+}
+
+@media (max-width: 650px) {
+  main #products .product-filters {
+    margin-bottom: 30px;
+    gap: 8px;
+  }
+
+  main #products .product-filter {
+    min-height: 41px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  main #products .products.is-filtered-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
