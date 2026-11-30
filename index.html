@@ -2810,8 +2810,10 @@ function updateAccountUI() {
         <form id="profileForm" class="account-profile-form">
           <label for="profileName">სახელი და გვარი</label>
           <input id="profileName" value="${escapeHTML(name)}" required maxlength="80">
-          <label>საკონტაქტო ინფორმაცია</label>
-          <div class="account-readonly">${escapeHTML(contact)}</div>
+          <label>ელფოსტა</label>
+          <div class="account-readonly">${escapeHTML(user.email || "")}</div>
+          <label for="profilePhone">საკონტაქტო ნომერი</label>
+          <input id="profilePhone" type="tel" value="${escapeHTML(user.user_metadata?.contact_phone || user.phone || "")}" maxlength="30" placeholder="+995 5XX XX XX XX">
           <label for="profileAddress">მიწოდების ძირითადი მისამართი</label>
           <input id="profileAddress" value="${escapeHTML(savedAddresses[0] || "")}" maxlength="240" placeholder="ქალაქი, ქუჩა, სახლის ნომერი">
           <button class="auth-submit" type="submit">მონაცემების შენახვა</button>
@@ -2845,11 +2847,12 @@ function updateAccountUI() {
     const updatedName = $("profileName").value.trim();
     if (updatedName.length < 2) return toast("შეიყვანე სახელი და გვარი.");
 
+    const updatedPhone = $("profilePhone").value.trim();
     const updatedAddress = $("profileAddress").value.trim();
     savedAddresses = updatedAddress
       ? [updatedAddress, ...savedAddresses.filter(address => address !== updatedAddress)].slice(0, 5)
       : [];
-    const { data, error } = await sb.auth.updateUser({ data: { full_name: updatedName } });
+    const { data, error } = await sb.auth.updateUser({ data: { full_name: updatedName, contact_phone: updatedPhone } });
     if (error) return toast(error.message || "მონაცემები ვერ შეინახა.");
 
     currentSession.user = data.user;
@@ -2910,11 +2913,25 @@ function renderAccountFavorites() {
     const id = card.querySelector("[data-fav]")?.dataset.fav || "";
     const title = card.dataset.name || card.querySelector(".product-details h3")?.textContent || "პროდუქტი";
     const price = card.querySelector(".product-price")?.textContent || "";
-    return `<div class="account-list-row"><div><strong>${escapeHTML(title)}</strong><small>${escapeHTML(price)}</small></div><button type="button" data-remove-favorite="${escapeHTML(id)}">წაშლა</button></div>`;
+    const image = card.querySelector(".product-photo img")?.getAttribute("src") || "";
+    return `<article class="account-favorite-card" data-favorite-open="${escapeHTML(id)}">
+      <div class="account-favorite-image">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}">` : ""}</div>
+      <div class="account-favorite-info"><strong>${escapeHTML(title)}</strong><small>${escapeHTML(price)}</small></div>
+      <button type="button" class="account-favorite-remove" data-remove-favorite="${escapeHTML(id)}">წაშლა</button>
+    </article>`;
   }).join("");
 
+  target.querySelectorAll("[data-favorite-open]").forEach(item => {
+    item.onclick = event => {
+      if (event.target.closest("[data-remove-favorite]")) return;
+      const sourceCard = saved.find(card => card.querySelector("[data-fav]")?.dataset.fav === item.dataset.favoriteOpen);
+      if (sourceCard) openProductDetail(sourceCard);
+    };
+  });
+
   target.querySelectorAll("[data-remove-favorite]").forEach(button => {
-    button.onclick = () => {
+    button.onclick = event => {
+      event.stopPropagation();
       toggleFavorite(button.dataset.removeFavorite);
       renderAccountFavorites();
     };
@@ -2944,7 +2961,7 @@ async function persistAccountData() {
   const { error } = await sb.from("customer_accounts").upsert({
     user_id: user.id,
     full_name: user.user_metadata?.full_name || null,
-    phone: user.phone || null,
+    phone: user.user_metadata?.contact_phone || user.phone || null,
     favorites,
     cart,
     addresses: savedAddresses,
