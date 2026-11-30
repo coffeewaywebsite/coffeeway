@@ -2455,8 +2455,6 @@ function applyProductFilter(category = "all") {
     const cardCategory = card.dataset.category || "outin";
     card.hidden = category !== "all" && cardCategory !== category;
   });
-  const grid = document.querySelector("#products .products");
-  if (grid) grid.classList.toggle("is-filtered-single", category !== "all");
   document.querySelectorAll("#products .product-filter").forEach(button => {
     const active = button.dataset.filter === category;
     button.classList.toggle("active", active);
