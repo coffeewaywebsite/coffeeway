@@ -4014,3 +4014,23 @@ main #products .product-price {
   font-family: "Nunito", var(--font);
 }
 
+
+
+/* HERO POSITION — desktop slightly lower, mobile slightly higher */
+@media (min-width: 651px) {
+  main .hero .eyebrow {
+    top: calc(clamp(80px, 7.5vw, 108px) + 18px);
+  }
+  main .hero .button {
+    top: calc(clamp(80px, 7.5vw, 108px) + 62px);
+  }
+}
+
+@media (max-width: 650px) {
+  main .hero .eyebrow {
+    top: calc(clamp(80px, 7.5vw, 108px));
+  }
+  main .hero .button {
+    top: calc(clamp(80px, 7.5vw, 108px) + 44px);
+  }
+}
