@@ -3443,3 +3443,16 @@ main #delivery.delivery-section > p strong {
     font-size: 13px;
   }
 }
+
+
+/* DELIVERY EYEBROW — SAME LABEL STYLE AS THE OTHER SECTIONS */
+main #delivery.delivery-section > .eyebrow {
+  display: block;
+  color: #788a78;
+  font: 700 10px var(--cw-latin);
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 auto 25px;
+}
