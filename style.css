@@ -4034,3 +4034,14 @@ main #products .product-price {
     top: calc(clamp(80px, 7.5vw, 108px) + 44px);
   }
 }
+
+
+/* CART QUANTITY — use the same neutral text color on mobile and desktop */
+#cartDrawer .quantity button {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
