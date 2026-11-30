@@ -4236,3 +4236,57 @@ main #products .product-price {
     padding: 14px;
   }
 }
+
+
+/* ACCOUNT FAVORITES — product image and detail-page interaction */
+.account-favorite-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid #edf0eb;
+  cursor: pointer;
+}
+.account-favorite-card:last-child { border-bottom: 0; }
+.account-favorite-image {
+  width: 76px;
+  height: 82px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #f4f5f1;
+}
+.account-favorite-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.account-favorite-info { min-width: 0; }
+.account-favorite-info strong {
+  display: block;
+  color: #30382f;
+  font-size: 11px;
+  font-weight: 600;
+}
+.account-favorite-info small {
+  display: block;
+  margin-top: 6px;
+  color: #92998f;
+  font-size: 9px;
+}
+.account-state .account-favorite-remove {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 3px 0 0;
+  padding: 7px 16px 8px;
+  border: 1px solid #e7ebe4;
+  border-radius: 20px;
+  background: #fff;
+  color: #6f796d;
+  font: 9px var(--font);
+  line-height: 1.4;
+}
+.account-state .account-favorite-remove:hover {
+  background: #f5f7f3;
+}
