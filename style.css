@@ -3836,15 +3836,10 @@ main .hero .button {
 .product-page-back {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   border: 0;
   background: transparent;
   color: #626b60;
   font: 500 11px var(--font);
-}
-.product-page-back span {
-  font: 20px var(--latin);
-  line-height: 1;
 }
 .product-page-content {
   width: min(1320px, calc(100% - 80px));
@@ -3857,19 +3852,31 @@ main .hero .button {
   gap: clamp(45px, 8vw, 120px);
 }
 .product-page-image {
-  min-height: min(64vw, 680px);
-  max-height: 720px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  max-height: none;
   overflow: hidden;
+  border-radius: 28px;
   display: grid;
   place-items: center;
   background: #f4f5f1;
 }
-.product-page-image img {
+.product-page-image-media {
   width: 100%;
   height: 100%;
-  max-height: 720px;
+  display: grid;
+  place-items: center;
+}
+.product-page-image-media img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+.product-page-fav-button {
+  z-index: 2;
 }
 .product-page-info { max-width: 500px; }
 .product-page-category {
@@ -3946,22 +3953,7 @@ main .hero .button {
   background: #26382d;
   border-color: #26382d;
 }
-.product-page-favorite {
-  margin-top: 11px;
-  border: 1px solid #e5e8e2;
-  background: #fff;
-  color: #424b41;
-}
-.product-page-favorite span {
-  margin-right: 8px;
-  font: 19px var(--latin);
-  vertical-align: -1px;
-}
-.product-page-favorite.active {
-  border-color: #d8bcbc;
-  color: #985454;
-  background: #fffafa;
-}
+
 .product-page-note {
   margin-top: 35px;
   color: #a0a69d;
@@ -3981,7 +3973,8 @@ main .hero .button {
   .product-page-image {
     min-height: 0;
     aspect-ratio: 1 / 1;
-    max-height: 520px;
+    max-height: none;
+    border-radius: 22px;
   }
   .product-page-info { max-width: none; }
   .product-page-info h1 { margin-top: 13px; font-size: 34px; }
@@ -3993,4 +3986,30 @@ main .hero .button {
   .product-page-top .logo { font-size: 19px; }
   .product-page-back { font-size: 10px; }
   .product-page-content { width: calc(100% - 30px); }
+}
+
+
+/* PRODUCT DETAIL FAVORITE — same heart control as product cards */
+.product-page-fav-button {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+}
+.product-page-fav-button.active svg {
+  fill: #9b5656;
+  stroke: #9b5656;
+}
+
+/* MATCH PRODUCT CARD TYPOGRAPHY TO THE PRODUCT DETAIL PAGE */
+main #products .product-details h3 {
+  font-family: "Nunito", var(--font);
+}
+main #products .product-price {
+  font-family: "Nunito", var(--font);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+.product-page-info h1,
+.product-page-price {
+  font-family: "Nunito", var(--font);
 }
