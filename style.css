@@ -4290,3 +4290,33 @@ main #products .product-price {
 .account-state .account-favorite-remove:hover {
   background: #f5f7f3;
 }
+
+
+/* ACCOUNT FAVORITES — square thumbnails for square product photos */
+.account-favorite-image {
+  width: 76px;
+  height: 76px;
+  aspect-ratio: 1 / 1;
+}
+.account-favorite-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* TYPOGRAPHY — unify Latin letters and numerals across the site */
+:root {
+  --latin: "Nunito", sans-serif;
+  --cw-latin: "Nunito", sans-serif;
+}
+body,
+body button,
+body input,
+body select,
+body textarea,
+.account-readonly,
+.account-profile-form input {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
