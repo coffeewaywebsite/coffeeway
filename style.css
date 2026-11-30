@@ -4014,24 +4014,3 @@ main #products .product-price {
   font-family: "Nunito", var(--font);
 }
 
-
-/* PRODUCT FILTERS — flexible product layout and coming-soon state */
-main #products .products {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-main #products .products.is-filtered-single {
-  grid-template-columns: minmax(0, 410px);
-  justify-content: center;
-}
-main #products .products-coming-soon {
-  grid-column: 1 / -1;
-  min-height: 220px;
-  display: grid;
-  place-items: center;
-  color: #879184;
-  font: 700 12px var(--latin);
-  letter-spacing: 4px;
-}
-main #products .products-coming-soon[hidden] {
-  display: none !important;
-}
