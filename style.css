@@ -3491,3 +3491,31 @@ main .hero .button {
   padding-top: 2px;
   padding-bottom: 0;
 }
+
+
+/* CART QUANTITY — center minus, number and plus inside their controls */
+main .quantity {
+  align-items: center;
+}
+
+main .quantity button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 25px;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+main .quantity span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 12px;
+  height: 25px;
+  line-height: 1;
+  text-align: center;
+}
