@@ -3735,3 +3735,36 @@ main .hero-card::after {
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
+
+
+/* MOBILE — MATCH SEARCH AND CART CONTROLS TO DESKTOP */
+.search-result {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.search-result strong {
+  color: var(--ink);
+}
+
+main .quantity button {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+main .quantity button:first-child {
+  width: 21px;
+  flex-basis: 21px;
+  height: 25px;
+  top: -2px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+main .quantity button:last-child {
+  color: var(--ink);
+}
