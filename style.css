@@ -4370,23 +4370,27 @@ body textarea,
 @media(max-width:800px){.manager-product-layout,.manager-hero-editor{grid-template-columns:1fr}.manager-orders{grid-template-columns:1fr}.manager-section-heading{align-items:flex-start;flex-direction:column}.manager-workspace{height:calc(100% - 112px)}}
 
 
-/* CONTACT DETAILS — typography only; keep the existing layout unchanged */
+/* CONTACT DETAILS — oval pills matching the product category filters */
 main #contact > a.contact-email,
-main #contact > a.contact-phone {
-  display: block;
-  width: fit-content;
+main #contact > a.contact-phone,
+main #contact > .contact-chat-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: auto;
   max-width: 100%;
-  min-height: 0;
-  margin: 0 auto 7px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
+  min-height: 44px;
+  margin: 0 5px 10px;
+  padding: 0 21px;
+  border: 1px solid rgba(53, 75, 60, .18);
+  border-radius: 30px;
   background: transparent;
-  color: #354b3c;
-  font-size: 14px;
-  line-height: 1.85;
-  font-weight: 600;
-  letter-spacing: .1px;
+  color: var(--cw-section-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0;
   text-decoration: none;
   overflow-wrap: anywhere;
   box-shadow: none;
@@ -4398,26 +4402,25 @@ main #contact > a.contact-phone {
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
 }
+main #contact > .contact-chat-note { font-family: var(--cw-font); }
 main #contact > a.contact-email:hover,
 main #contact > a.contact-phone:hover {
-  background: transparent;
-  border: 0;
+  border-color: #3d5142;
+  background: #3d5142;
+  color: #fff;
+  text-decoration: none;
   box-shadow: none;
   transform: none;
-  color: #788b7b;
-  text-decoration: underline;
 }
-main #contact > .contact-chat-note {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 7px auto 0;
-  color: var(--cw-section-muted);
-  font-family: var(--cw-font);
-  font-size: 12px;
-  line-height: 1.8;
-  font-weight: 400;
-  overflow-wrap: anywhere;
+@media (max-width: 650px) {
+  main #contact > a.contact-email,
+  main #contact > a.contact-phone,
+  main #contact > .contact-chat-note {
+    min-height: 41px;
+    margin: 0 4px 8px;
+    padding: 3px 15px 0;
+    font-size: 12px;
+  }
 }
 
 /* Keep Georgian category labels at their original weight and font;
