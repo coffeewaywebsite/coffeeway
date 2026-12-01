@@ -2812,47 +2812,561 @@ main #contact > p {
 }
 
 main #contact > a {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
+  display: inline-block;
+  color: #354b3c;
+  font: 700 14px var(--cw-latin);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+main #newsletter.newsletter {
+  width: 100%;
+  margin: 0;
+  padding: 28px 24px clamp(76px, 8vw, 105px);
+  border: 0;
+  background: var(--cw-section-green);
+  color: var(--cw-section-ink);
+}
+
+main #newsletter .newsletter-inner {
+  width: 100%;
+  max-width: 760px;
   min-height: 0;
   margin: 0 auto;
-  padding: 5px 0;
+  padding: 22px 0 0;
+  text-align: center;
+}
+
+main #newsletter .eyebrow {
+  margin-bottom: 16px;
+}
+
+main #newsletter h2 {
+  margin: 0 0 12px;
+  color: var(--cw-section-ink);
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.45;
+}
+
+main #newsletter p {
+  margin: 0 auto 24px;
+  color: var(--cw-section-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+main #newsletter .newsletter-form {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  gap: 9px;
+  background: transparent;
   border: 0;
   border-radius: 0;
-  background: transparent;
-  color: #354b3c;
-  font: 600 14px/1.8 var(--cw-latin);
-  text-decoration: none;
-  transition: color .2s ease;
 }
 
-main #contact > a:hover {
-  background: transparent;
-  border: 0;
-  color: #788b7b;
-  transform: none;
-  text-decoration: underline;
-}
-
-main #contact > a.contact-email { font-family: var(--cw-latin); }
-
-main #contact > a.contact-phone {
-  font-family: "Nunito", sans-serif;
-  font-variant-numeric: lining-nums;
-  font-feature-settings: "lnum" 1;
-}
-
-main #contact > .contact-chat-note {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 7px auto 0;
-  color: var(--cw-section-muted);
+main #newsletter .newsletter-form input {
+  min-width: 0;
+  height: 49px;
+  padding: 0 16px;
+  border: 1px solid rgba(53,75,60,.2);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cw-section-ink);
   font-family: var(--cw-font);
   font-size: 12px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+}
+
+main #newsletter .newsletter-form button {
+  min-height: 49px;
+  padding: 0 23px;
+  border: 1px solid #3d5142;
+  border-radius: 12px;
+  background: #3d5142;
+  color: #fff;
+  font-family: var(--cw-font);
+  font-size: 12px;
+}
+
+/* SECTION RESPONSIVENESS */
+@media (max-width: 900px) {
+  main #products .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main #journal .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main #journal .journal-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  main #products {
+    padding: 70px 18px;
+  }
+
+  main #products .section-heading {
+    margin-bottom: 30px;
+    display: block;
+  }
+
+  main #products .section-heading p {
+    margin-top: 14px;
+  }
+
+  main #products .products,
+  main #journal .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  main #journal .journal-card:last-child {
+    grid-column: auto;
+  }
+
+  main #about {
+    padding: 76px 22px;
+  }
+
+  main #about > h2 {
+    font-size: 32px;
+  }
+
+  main #about > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+
+  main #journal {
+    padding: 70px 18px;
+  }
+
+  main #journal > h2 {
+    margin-bottom: 30px;
+  }
+
+  main #delivery {
+    padding: 72px 18px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  main #delivery > .eyebrow,
+  main #delivery > h2 {
+    grid-column: auto;
+  }
+
+  main #delivery > p {
+    min-height: 0;
+    padding: 23px;
+  }
+
+  main #contact {
+    padding: 70px 20px 15px;
+  }
+
+  main #newsletter.newsletter {
+    padding: 22px 20px 70px;
+  }
+
+  main #newsletter .newsletter-form {
+    flex-direction: column;
+  }
+
+  main #newsletter .newsletter-form input,
+  main #newsletter .newsletter-form button {
+    width: 100%;
+  }
+}
+
+
+/* FULL-SCREEN OPENING — one uninterrupted hero image area */
+main .hero {
+  width: 100%;
+  min-height: calc(100svh - 60px);
+  padding: 0;
+}
+
+main .hero-card {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 60px);
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #354b3c;
+}
+
+main .hero-image,
+main .hero-image.media-empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: linear-gradient(115deg, #536b58 0%, #354b3c 55%, #26382d 100%);
+}
+
+main .hero-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+main .hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(18,31,22,.62) 0%, rgba(18,31,22,.25) 48%, rgba(18,31,22,0) 100%);
+}
+
+main .hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: calc(100svh - 60px);
+  max-width: none;
+  padding: clamp(48px, 8vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  color: #fff;
+}
+
+main .hero .eyebrow {
+  color: rgba(255,255,255,.82);
+}
+
+main .hero h1 {
+  max-width: 760px;
+  color: #fff;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.18;
+}
+
+main .hero h1 span {
+  color: #dce8dc;
+}
+
+main .hero-description {
+  color: rgba(255,255,255,.82);
+  font-size: 14px;
+}
+
+main .hero .button {
+  border-color: #fff;
+  background: #fff;
+  color: #354b3c;
+}
+
+main .hero .button:hover {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+@media (max-width: 650px) {
+  main .hero,
+  main .hero-card,
+  main .hero-content {
+    min-height: calc(100svh - 60px);
+  }
+
+  main .hero-content {
+    padding: 42px 25px;
+  }
+
+  main .hero h1 {
+    font-size: clamp(39px, 11vw, 54px);
+  }
+
+  main .hero-card::after {
+    background: linear-gradient(90deg, rgba(18,31,22,.62), rgba(18,31,22,.22));
+  }
+}
+
+
+/* COFFEEWAY HERO — user's uploaded photograph */
+main .hero-image,
+main .hero-image.media-empty {
+  background-image: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/C7E6A01C-E393-4420-AC08-53232311B80A.PNG?v=1");
+  background-size: cover;
+  background-position: center 54%;
+  background-repeat: no-repeat;
+}
+
+
+/* CUSTOM GEORGIAN FONT — BPG Nino Mtavruli */
+@font-face {
+  font-family: "CW Georgian";
+  src: url("https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  --font: "CW Georgian", "FiraGO", sans-serif;
+  --cw-font: "CW Georgian", "FiraGO", sans-serif;
+}
+
+
+/* COFFEEWAY PRODUCTS — rounded cards, centered intro and category filters */
+:root {
+  --cw-font: "CW Georgian", "FiraGO", sans-serif;
+}
+
+main #products .section-heading {
+  display: block;
+  text-align: center;
+  margin: 0 auto 28px;
+}
+
+main #products .section-heading > div {
+  width: 100%;
+}
+
+main #products .section-heading .eyebrow,
+main #products .section-heading h2,
+main #products .section-heading p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main #products .section-heading p {
+  max-width: 620px;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+main #products .product-filters {
+  max-width: 1300px;
+  margin: 0 auto 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+main #products .product-filter {
+  font-family: var(--cw-font);
+  min-height: 44px;
+  padding: 0 21px;
+  border: 1px solid rgba(53, 75, 60, .18);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--cw-section-ink);
+  font: 500 13px var(--cw-font);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+main #products .product-filter:hover,
+main #products .product-filter.active {
+  border-color: #3d5142;
+  background: #3d5142;
+  color: #fff;
+}
+
+main #products .product[hidden] {
+  display: none !important;
+}
+
+main #products .product {
+  border-radius: 30px;
+}
+
+main #products .product-photo {
+  border-radius: 0;
+}
+
+main #products .product-label {
+  border-radius: 20px;
+}
+
+main #products .add-button {
+  border-radius: 16px;
+  font-family: var(--cw-font);
+}
+
+@media (max-width: 650px) {
+  main #products .product-filters {
+    margin-bottom: 30px;
+    gap: 8px;
+  }
+
+  main #products .product-filter {
+    height: 41px;
+    min-height: 41px;
+    padding: 3px 15px 0;
+    font-size: 12px;
+  }
+
+}
+
+
+/* COMING SOON — diagonal category ribbons */
+main #products .product-filter.coming-soon {
+  position: relative;
+  overflow: hidden;
+  padding-right: 21px;
+}
+
+main #products .product-filter.coming-soon::after {
+  content: "COMING SOON";
+  position: absolute;
+  top: 7px;
+  right: -31px;
+  width: 108px;
+  padding: 3px 0;
+  transform: rotate(35deg);
+  transform-origin: center;
+  background: #3d5142;
+  color: #fff;
+  font: 800 7px/1.2 var(--cw-latin);
+  letter-spacing: 1.1px;
+  text-align: center;
+  pointer-events: none;
+}
+
+main #products .product-filter.coming-soon.active::after,
+main #products .product-filter.coming-soon:hover::after {
+  background: #fff;
+  color: #3d5142;
+}
+
+/* PRECISE ALIGNMENT — category tabs and all popup controls */
+
+/* Keep every category label mathematically centered in its own pill. */
+main #products .product-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding-top: 3px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+/* Center the close glyph itself, not just its button box. */
+.search-close,
+.chat-close,
+.close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Center text vertically and horizontally in the remaining popup actions. */
+.auth-tabs button,
+.method-tabs button,
+.auth-submit,
+.password-toggle,
+.add-button,
+.button,
+.newsletter-form button,
+.chat-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.password-toggle {
+  padding: 0;
+  line-height: 1;
+}
+
+.search-top,
+.drawer-head,
+.auth-top,
+.chat-head {
+  align-items: center;
+}
+
+
+
+/* JOURNAL — MATCH THE ABOUT SECTION'S CLEAN, CENTERED STYLE */
+main #journal {
+  background: var(--cw-section-white);
+  text-align: center;
+}
+
+main #journal > .eyebrow,
+main #journal > h2 {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+main #journal > .eyebrow {
+  margin-bottom: 25px;
+}
+
+main #journal > h2 {
+  margin-top: 0;
+  margin-bottom: 42px;
+}
+
+main #journal .journal-grid {
+  max-width: 1120px;
+  gap: 22px;
+  align-items: stretch;
+}
+
+main #journal .journal-card {
+  border: 1px solid rgba(53,75,60,.08);
+  border-radius: 24px;
+  background: #f8faf7;
+  text-align: center;
+}
+
+main #journal .journal-image {
+  aspect-ratio: 1.6 / 1;
+  background: #edf2ed;
+}
+
+main #journal .journal-copy {
+  padding: 25px 24px 29px;
+}
+
+main #journal .journal-copy h3,
+main #journal .journal-copy p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 330px;
+}
+
+@media (max-width: 850px) {
+  main #journal .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 620px) {
