@@ -4370,22 +4370,23 @@ body textarea,
 @media(max-width:800px){.manager-product-layout,.manager-hero-editor{grid-template-columns:1fr}.manager-orders{grid-template-columns:1fr}.manager-section-heading{align-items:flex-start;flex-direction:column}.manager-workspace{height:calc(100% - 112px)}}
 
 
-/* CONTACT DETAILS — plain centered text, one item per line */
+/* CONTACT DETAILS — typography only; keep the existing layout unchanged */
 main #contact > a.contact-email,
 main #contact > a.contact-phone {
   display: block;
   width: fit-content;
   max-width: 100%;
   min-height: 0;
-  margin: 0 auto 9px;
+  margin: 0 auto 7px;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: #354b3c;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.85;
   font-weight: 600;
+  letter-spacing: .1px;
   text-decoration: none;
   overflow-wrap: anywhere;
   box-shadow: none;
@@ -4410,11 +4411,12 @@ main #contact > .contact-chat-note {
   display: block;
   width: 100%;
   max-width: 100%;
-  margin: 0 auto;
+  margin: 7px auto 0;
   color: var(--cw-section-muted);
   font-family: var(--cw-font);
   font-size: 12px;
   line-height: 1.8;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
