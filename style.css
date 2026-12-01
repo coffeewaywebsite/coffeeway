@@ -4402,7 +4402,7 @@ main #contact > a.contact-phone {
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
 }
-main #contact > .contact-chat-note { font-family: var(--cw-font); }
+main #contact > .contact-chat-note { font-family: var(--cw-font); appearance: none; -webkit-appearance: none; cursor: pointer; }
 main #contact > a.contact-email:hover,
 main #contact > a.contact-phone:hover {
   border-color: #3d5142;
