@@ -4421,6 +4421,7 @@ main #contact > a.contact-phone:hover {
     padding: 3px 15px 0;
     font-size: 12px;
   }
+  main #contact > a.contact-email { font-size: 13.5px; }
 }
 
 /* Keep Georgian category labels at their original weight and font;
