@@ -4445,3 +4445,113 @@ main #products .product-filter[data-filter="packages"] .filter-latin {
   line-height: inherit;
   transform: translateY(-1px);
 }
+
+
+/* COFFEEWAY — restrained Christmas atmosphere (seasonal, reversible) */
+.nav-wrap {
+  isolation: isolate;
+}
+
+.nav-wrap::before,
+.nav-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+}
+
+.nav-wrap::before {
+  z-index: 1;
+  height: 1px;
+  top: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(72, 83, 66, .58) 4%,
+    rgba(72, 83, 66, .58) 96%,
+    transparent
+  );
+}
+
+.nav-wrap::after {
+  z-index: 2;
+  opacity: .92;
+  background-image:
+    radial-gradient(circle at 8px 8px, #f4d9a2 0 1.8px, rgba(244,217,162,.24) 2.5px, transparent 6px),
+    radial-gradient(circle at 26px 8px, #dce8d8 0 1.8px, rgba(220,232,216,.22) 2.5px, transparent 6px),
+    radial-gradient(circle at 44px 8px, #d9aaa2 0 1.7px, rgba(217,170,162,.2) 2.5px, transparent 6px),
+    radial-gradient(circle at 62px 8px, #e8d8b6 0 1.8px, rgba(232,216,182,.22) 2.5px, transparent 6px);
+  background-repeat: repeat-x;
+  background-size: 72px 16px;
+  filter: drop-shadow(0 0 3px rgba(240, 213, 160, .24));
+  animation: cwChristmasLights 5.5s ease-in-out infinite alternate;
+}
+
+.nav {
+  position: relative;
+  z-index: 0;
+}
+
+/* Two fine snow layers: low density, slow movement, no interaction blocking. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+body::before {
+  opacity: .34;
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, rgba(255,255,255,.96) 98%, transparent),
+    radial-gradient(1.2px 1.2px at 112px 86px, rgba(255,255,255,.82) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 184px 152px, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(1px 1px at 72px 202px, rgba(255,255,255,.8) 98%, transparent);
+  background-size: 260px 260px;
+  animation: cwSnowDrift 32s linear infinite;
+}
+
+body::after {
+  opacity: .2;
+  background-image:
+    radial-gradient(2px 2px at 48px 62px, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(1.7px 1.7px at 168px 188px, rgba(255,255,255,.86) 98%, transparent),
+    radial-gradient(1.4px 1.4px at 286px 104px, rgba(255,255,255,.8) 98%, transparent);
+  background-size: 360px 360px;
+  animation: cwSnowDrift 48s linear infinite;
+}
+
+@keyframes cwSnowDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 360px, 0); }
+}
+
+@keyframes cwChristmasLights {
+  from { opacity: .76; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 620px) {
+  .nav-wrap::after {
+    background-size: 64px 15px;
+    height: 15px;
+  }
+  .nav-wrap::before { top: 7px; }
+  body::before { opacity: .28; }
+  body::after { opacity: .15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-wrap::after,
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+}
