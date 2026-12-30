@@ -1743,19 +1743,14 @@ img { display: block; max-width: 100%; }
 </style>
 
   <link rel="preload" href="https://raw.githubusercontent.com/coffeewaywebsite/coffeeway/main/bpg-nino-mtv-exp-3b93023e.ttf?v=1" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261230-snow2">
+<link rel="stylesheet" href="style.css?v=20261201-88">
   
 </head>
 
 <body>
-<div class="cw-snow" id="cwSnow" aria-hidden="true"></div>
 
 <header class="nav-wrap">
   <nav class="nav" aria-label="მთავარი ნავიგაცია">
-    <div class="cw-garland" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
     <a class="logo latin" href="#">COFFEE<span>WAY</span></a>
 
     <div class="nav-links">
@@ -3390,24 +3385,5 @@ updateAuthUI();
 })();
 </script>
 
-<script>
-(() => {
-  const layer = document.getElementById("cwSnow");
-  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const count = window.matchMedia("(max-width: 650px)").matches ? 19 : 32;
-  for (let n = 0; n < count; n++) {
-    const flake = document.createElement("span");
-    flake.className = "cw-snowflake";
-    flake.textContent = n % 4 === 0 ? "❅" : "❄";
-    flake.style.left = (Math.random() * 100).toFixed(2) + "%";
-    flake.style.setProperty("--flake-size", (8 + Math.random() * 6).toFixed(1) + "px");
-    flake.style.setProperty("--flake-drift", ((Math.random() * 76) - 38).toFixed(1) + "px");
-    flake.style.setProperty("--flake-duration", (7.5 + Math.random() * 5.5).toFixed(2) + "s");
-    flake.style.setProperty("--flake-opacity", (0.48 + Math.random() * 0.42).toFixed(2));
-    flake.style.animationDelay = (-Math.random() * 13).toFixed(2) + "s";
-    layer.appendChild(flake);
-  }
-})();
-</script>
 </body>
 </html>
