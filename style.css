@@ -4389,7 +4389,7 @@ main #contact > .contact-chat-note {
   color: var(--cw-section-ink);
   font-size: 13px;
   line-height: 1.5;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   text-decoration: none;
   overflow-wrap: anywhere;
