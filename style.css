@@ -4445,3 +4445,29 @@ main #products .product-filter[data-filter="packages"] .filter-latin {
   line-height: inherit;
   transform: translateY(-1px);
 }
+
+/* Registered customer directory */
+.manager-customers-workspace{background:#fbfcfa}
+.manager-customers-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.35fr);gap:18px;align-items:start}
+.manager-customers-list-panel,.manager-customer-detail{min-width:0;border:1px solid #e9eee7;border-radius:17px;background:#fff;padding:14px}
+.manager-customers-list-panel .manager-search{width:100%;margin-bottom:12px}
+.manager-customers-list{display:grid;gap:6px;max-height:calc(100vh - 300px);overflow:auto}
+.manager-customer-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px;border:1px solid transparent;border-radius:12px;background:#fff;color:#263329;text-align:left}
+.manager-customer-row:hover,.manager-customer-row.active{background:#f2f5f0;border-color:#e1e9df}
+.manager-customer-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e9efe8;color:#354b3c;font-weight:700;font-size:14px}
+.manager-customer-avatar.large{width:48px;height:48px;font-size:17px;flex:none}
+.manager-customer-summary{min-width:0}.manager-customer-summary strong,.manager-customer-summary small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manager-customer-summary strong{font-size:11px}.manager-customer-summary small{margin-top:5px;color:#899187;font-size:9px}
+.manager-customer-order-count{font-size:9px;color:#738071;white-space:nowrap}
+.manager-customer-profile-head{display:flex;align-items:center;gap:13px;padding:5px 3px 17px;border-bottom:1px solid #edf0eb}
+.manager-customer-profile-head h3{font-size:15px;color:#273329}.manager-customer-profile-head small{display:block;margin-top:6px;color:#899187;font-size:9px}
+.manager-customer-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 3px}
+.manager-customer-info>div{min-width:0}.manager-customer-info .wide{grid-column:1/-1}
+.manager-customer-info small{display:block;margin-bottom:6px;color:#92998f;font-size:9px}.manager-customer-info strong{display:block;overflow-wrap:anywhere;color:#344136;font-size:10px;font-weight:600;line-height:1.7}
+.manager-customer-orders-head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 12px;padding-top:15px;border-top:1px solid #edf0eb}
+.manager-customer-orders-head h4{font-size:12px}.manager-customer-orders-head b{font-size:10px;color:#71806e}
+.manager-customer-orders{display:grid;gap:8px}
+.manager-customer-order{padding:12px;border:1px solid #edf0eb;border-radius:12px;background:#fcfdfb}
+.manager-customer-order-top{display:flex;justify-content:space-between;gap:12px;font-size:10px}.manager-customer-order-top b{white-space:nowrap}
+.manager-customer-order small{display:block;margin-top:7px;color:#8a9287;font-size:9px}.manager-customer-order p{margin-top:7px;color:#667164;font-size:9px;line-height:1.7}
+@media(max-width:800px){.manager-customers-layout{grid-template-columns:1fr}.manager-customers-list{max-height:270px}.manager-customer-info{grid-template-columns:1fr}.manager-customer-info .wide{grid-column:auto}}
